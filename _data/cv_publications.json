@@ -100,6 +100,7 @@
     "group": "Core",
     "notes_zh": "（录用率 19%，CCF-A 类顶级会议）",
     "id": "grouptom-bench",
+    "featured": true,
     "homepage_note": "Top15%",
     "core_venue": "ACL",
     "short_title": "GroupToM-Bench",
