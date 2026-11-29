@@ -77,7 +77,7 @@
     "url": "https://nus.edu.sg/",
     "logo": "/images/NUS-crest.png",
     "role": "Research Assistant",
-    "advisors_html": "Advised by Prof. <a href=\"https://www.comp.nus.edu.sg/~youy/\">Yang YOU</a>, Prof. <a href=\"https://wangbo-zhao.github.io/\">Wangbo ZHAO</a>, and Dr. <a href=\"https://lancezpf.github.io/\">Pengfei ZHOU</a>.",
+    "advisors_html": "Advised by Prof. <a href=\"https://www.comp.nus.edu.sg/~youy/\">Yang YOU</a>, Dr. <a href=\"https://wangbo-zhao.github.io/\">Wangbo ZHAO</a>, and <a href=\"https://lancezpf.github.io/\">Pengfei ZHOU</a>.",
     "date_start": "10/2024",
     "date_end": "10/2025",
     "details": [
@@ -95,6 +95,6 @@
       "专注于高效 AI 与多模态模型评估，研究不同科研任务中的模型效率和性能。",
       "在协作项目中学习带领研究团队，发展研究思路并推进研究成果发表。"
     ],
-    "advisors_html_zh": "导师：<a href=\"https://www.comp.nus.edu.sg/~youy/\">尤洋</a>教授、<a href=\"https://wangbo-zhao.github.io/\">赵望博</a>教授和<a href=\"https://lancezpf.github.io/\">周鹏飞</a>博士。"
+    "advisors_html_zh": "导师：<a href=\"https://www.comp.nus.edu.sg/~youy/\">尤洋</a>教授、<a href=\"https://wangbo-zhao.github.io/\">赵望博</a>博士和<a href=\"https://lancezpf.github.io/\">周鹏飞</a>。"
   }
 ]
