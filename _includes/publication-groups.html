@@ -1,0 +1,19 @@
+{% assign first_number = 1 %}
+{% for category in site.data.publication_categories %}
+  {% assign papers = site.data.cv_publications | where: 'research_category', category.id %}
+  {% if papers.size == 0 %}{% continue %}{% endif %}
+  {% if category.id == 'evaluation' %}
+    {% assign illustrated_papers = papers | where_exp: 'paper', 'paper.thumbnail' %}
+    {% assign text_papers = papers | where_exp: 'paper', 'paper.thumbnail == nil' | sort: 'author_position' %}
+    {% assign papers = illustrated_papers | concat: text_papers %}
+  {% endif %}
+  {% if include.view == 'cv' %}
+    {% include cv-publication-group.html category=category papers=papers start=first_number %}
+    {% assign first_number = first_number | plus: papers.size %}
+  {% else %}
+    <section class="publication-category" aria-labelledby="publications-{{ category.id }}">
+      <h3 class="publication-category-heading" id="publications-{{ category.id }}">{{ category.name }}</h3>
+      {% for paper in papers %}{% include home-publication.html publication=paper %}{% endfor %}
+    </section>
+  {% endif %}
+{% endfor %}

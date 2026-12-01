@@ -1,0 +1,12 @@
+- id: rsi
+  name: Agent
+  name_zh: 智能体
+- id: evaluation
+  name: Evaluation
+  name_zh: 评测
+- id: efficient-ai
+  name: Efficient AI
+  name_zh: 高效人工智能
+- id: representation-learning
+  name: Representation Learning
+  name_zh: 表征学习
