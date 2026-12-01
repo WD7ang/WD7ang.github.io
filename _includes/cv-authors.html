@@ -2,29 +2,20 @@
 {%- assign names = include.authors | strip_html | replace: '&amp;', '&' -%}
 <p class="cv-paper-authors" id="cv-authors-{{ include.id }}" lang="en" title="{{ names | escape }}">
   <span class="cv-author-list">{{ include.authors }}</span>
-  {%- assign previous = include.authors -%}
-  {%- assign priorities = 'credited,corresponding,first-last' | split: ',' -%}
-  {%- for priority in priorities -%}
-    {%- assign abbreviated = '' -%}
-    {%- assign omitted = false -%}
-    {%- for author in authors -%}
+  {%- assign abbreviated = '' -%}
+  {%- assign omitted = false -%}
+  {%- for author in authors -%}
+    {%- if forloop.first or forloop.last or author contains '<strong>' -%}
       {%- assign item = author -%}
-      {%- if forloop.first or forloop.last or author contains '<strong>' -%}
-        {%- assign omitted = false -%}
-      {%- elsif priority == 'credited' and author contains '<sup>' -%}
-        {%- assign omitted = false -%}
-      {%- elsif priority == 'corresponding' and author contains '†' -%}
-        {%- assign omitted = false -%}
-      {%- elsif omitted -%}
-        {%- continue -%}
-      {%- else -%}
-        {%- assign item = '…' -%}
-        {%- assign omitted = true -%}
-      {%- endif -%}
-      {%- unless forloop.first -%}{%- assign abbreviated = abbreviated | append: ', ' -%}{%- endunless -%}
-      {%- assign abbreviated = abbreviated | append: item -%}
-    {%- endfor -%}
-    {%- unless abbreviated == previous -%}<span class="cv-author-list">{{ abbreviated }}</span>{%- endunless -%}
-    {%- assign previous = abbreviated -%}
+      {%- assign omitted = false -%}
+    {%- elsif omitted -%}
+      {%- continue -%}
+    {%- else -%}
+      {%- assign item = '…' -%}
+      {%- assign omitted = true -%}
+    {%- endif -%}
+    {%- unless forloop.first -%}{%- assign abbreviated = abbreviated | append: ', ' -%}{%- endunless -%}
+    {%- assign abbreviated = abbreviated | append: item -%}
   {%- endfor -%}
+  {%- unless abbreviated == include.authors -%}<span class="cv-author-list">{{ abbreviated }}</span>{%- endunless -%}
 </p>
