@@ -15,7 +15,6 @@
     "education": "Education",
     "experience": "Experience",
     "publications": "Publications",
-    "field": "Field",
     "legend": "* Equal contribution &middot; &dagger; Corresponding author &middot; &Dagger; Project leader",
     "projects": "Selected Projects",
     "project_description": "A lightweight, open-source homepage template for researchers to showcase publications, projects, and academic profiles.",
@@ -57,7 +56,6 @@
     "education": "教育背景",
     "experience": "科研与工作经历",
     "publications": "学术论文",
-    "field": "领域",
     "field_labels": {
       "Omni-modal RSI": "全模态递归自我改进",
       "Routing": "路由",
