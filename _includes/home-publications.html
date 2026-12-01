@@ -7,7 +7,7 @@
       <span>{{ core_papers.size }} papers</span>
     </div>
     <dl class="accepted-papers-grid">
-      {% assign venues = 'arXiv|ACL|CVPR|PRCV' | split: '|' %}
+      {% assign venues = 'Preprint|arXiv|ACL|CVPR|PRCV' | split: '|' %}
       {% for venue in venues %}
       {% assign papers = core_papers | where: 'core_venue', venue %}
       {% if papers.size > 0 %}

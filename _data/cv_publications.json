@@ -1,5 +1,43 @@
 [
   {
+    "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+    "featured": true,
+    "title_url": "https://arxiv.org/abs/2611.38800",
+    "authors_html": "P. Zhou<sup>*</sup>, Y. Ma<sup>*</sup>, <strong>W. Tang<sup>*</sup></strong>, H. Wang<sup>*</sup>, S. Liang, Y. Zhang, R. Qiu, M. Luo, Y. Li, H. Lin, B. Li, J. Pan, Z. Lao, Q. Cao, Z. Zhang, H. Chen, B. Xu, Y. Ren, X. Yang, Y. Xie, J. Pang, S. Wang, C. Yu, S. Ma, J. Luo, J. Lang, R. Liu, L. Wu, S. Li, Z. Yan, D. Peng, X. Cui, Z. Wang, M. Wang, S. Duan, A. Li, J. Wang, Y. Huang, L. Jiang, Y. Qu, W. Zhao, C. Liu, M. Zhang, S. Han, X. Yang, R. Tang, Z. Wan, Y. Jin, K. Zhang, W. Zhao<sup>†</sup>, &amp; Y. You<sup>†</sup>.",
+    "venue": "arXiv preprint, 2026",
+    "notes": null,
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://arxiv.org/abs/2611.38800"
+      },
+      {
+        "label": "Hugging Face",
+        "url": "https://huggingface.co/papers/2611.38800"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/InfRec-Cardinal/AAAWorld"
+      },
+      {
+        "label": "Project Page",
+        "url": "https://bench.cardinal-agi.com/aaaworld/"
+      }
+    ],
+    "group": "Core",
+    "id": "aaaworld",
+    "core_venue": "Preprint",
+    "short_title": "AAAWorld",
+    "research_category": "evaluation",
+    "thumbnail": "/images/aaaworld-figure1.webp",
+    "thumbnail_alt": "AAAWorld game taxonomy surrounded by examples of generated games",
+    "thumbnail_credit": "AAAWorld Team, Figure 1 (arXiv:2611.38800), CC BY 4.0, resized.",
+    "homepage_authors_html": "Pengfei Zhou<sup>*</sup>, Yixing Ma<sup>*</sup>, <strong>Weidong Tang<sup>*</sup></strong>, Hexin Wang<sup>*</sup>, Shuo Liang, Yi Zhang, Ruizhi Qiu, Meng Luo, Yanlin Li, Hongzhan Lin, Bowen Li, Jiancheng Pan, Zhongjie Lao, Qinglong Cao, Zhengfeiyang Zhang, Haoyuan Chen, Bin Xu, Yingxuan Ren, Xiaoda Yang, Yuhui Xie, Jianye Pang, Siyao Wang, Chongbin Yu, Siyuan Ma, Jiachen Luo, Jiaqi Lang, Run Liu, Longtao Wu, Shusheng Li, Zeyu Yan, Da Peng, Xiao Cui, Zhaokai Wang, Mingyang Wang, Suhan Duan, Anqi Li, Jiangming Wang, Yixu Huang, Lekang Jiang, Yaxi Qu, Wentong Zhao, Chunlin Liu, Mo Zhang, Shengrui Han, Xinfeng Yang, Ruilin Tang, Zhenglin Wan, Yeying Jin, Kaipeng Zhang, Wangbo Zhao<sup>†</sup>, &amp; Yang You<sup>†</sup>.",
+    "thumbnail_width": 960,
+    "thumbnail_height": 542,
+    "keyword": "Game Generation"
+  },
+  {
     "title": "The Trinity: Capability-Driven Recursive Self-Improvement for Multimodal Agents",
     "featured": true,
     "title_url": "https://arxiv.org/pdf/2610.36077",
