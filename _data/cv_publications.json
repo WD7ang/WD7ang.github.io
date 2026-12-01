@@ -4,7 +4,7 @@
     "featured": true,
     "title_url": "https://arxiv.org/abs/2611.38800",
     "authors_html": "P. Zhou<sup>*</sup>, Y. Ma<sup>*</sup>, <strong>W. Tang<sup>*</sup></strong>, H. Wang<sup>*</sup>, S. Liang, Y. Zhang, R. Qiu, M. Luo, Y. Li, H. Lin, B. Li, J. Pan, Z. Lao, Q. Cao, Z. Zhang, H. Chen, B. Xu, Y. Ren, X. Yang, Y. Xie, J. Pang, S. Wang, C. Yu, S. Ma, J. Luo, J. Lang, R. Liu, L. Wu, S. Li, Z. Yan, D. Peng, X. Cui, Z. Wang, M. Wang, S. Duan, A. Li, J. Wang, Y. Huang, L. Jiang, Y. Qu, W. Zhao, C. Liu, M. Zhang, S. Han, X. Yang, R. Tang, Z. Wan, Y. Jin, K. Zhang, W. Zhao<sup>†</sup>, &amp; Y. You<sup>†</sup>.",
-    "venue": "arXiv preprint, 2026",
+    "venue": "Under Review",
     "notes": null,
     "links": [
       {
@@ -26,7 +26,7 @@
     ],
     "group": "Core",
     "id": "aaaworld",
-    "core_venue": "Preprint",
+    "core_venue": "arXiv",
     "short_title": "AAAWorld",
     "research_category": "evaluation",
     "thumbnail": "/images/aaaworld-figure1.webp",
