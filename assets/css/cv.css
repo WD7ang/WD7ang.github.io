@@ -59,7 +59,10 @@ sup { font-size: .7em; line-height: 0; }
 .cv-section-title { padding: 0; margin: 27px 0 14px; border: 0; }
 .cv-section-title::after, .cv-category-title::after { content: ""; flex: 1; min-width: 16px; }
 .cv-section-title::after { height: 1px; background: linear-gradient(90deg, #9bbddd, #eaf0f6); }
-.cv-category-title::after { border-top: 1px dashed var(--cv-pale-blue); }
+.cv-category-title::after {
+  height: 1px;
+  background: repeating-linear-gradient(to right, var(--cv-pale-blue) 0 3px, transparent 3px 9px);
+}
 .cv-overview-list { list-style: none; padding: 0; }
 .cv-overview-entry { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; margin-bottom: 15px; }
 .cv-overview-entry:last-child { margin-bottom: 0; }
