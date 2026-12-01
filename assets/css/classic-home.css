@@ -422,12 +422,11 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .accepted-papers-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid #dfe6ec; }
 .page__content .accepted-papers-heading h3 { margin: 0; color: var(--home-muted); font-size: 12.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
 .accepted-papers-heading > span { color: var(--home-muted); font-size: 13px; white-space: nowrap; }
-.page__content .accepted-papers-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; margin: 0; }
-.accepted-venue { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 8px 0; }
-.accepted-venue:nth-child(n+4) { border-top: 1px solid #edf1f5; }
-.accepted-venue dt { flex: none; margin: 0; color: #006cce; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.page__content .accepted-papers-grid { display: grid; grid-auto-flow: column; column-gap: 24px; margin: 0; }
+.accepted-venue { min-width: 0; padding: 10px 0; }
+.accepted-venue dt { margin: 0 0 4px; color: #006cce; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
 .accepted-venue dd { min-width: 0; margin: 0; font-size: 13px; line-height: 1.5; }
-.accepted-venue dd a { color: var(--home-ink); text-decoration: underline !important; text-decoration-color: #aab9c7 !important; text-underline-offset: 2px; }
+.accepted-venue dd a { color: var(--home-ink); white-space: nowrap; text-decoration: underline !important; text-decoration-color: #aab9c7 !important; text-underline-offset: 2px; }
 .accepted-venue dd a:hover { color: var(--home-accent); text-decoration-color: currentColor !important; }
 .page__content .publication-author-key { margin: 12px 0 22px; color: var(--home-muted); font-size: 12.5px; line-height: 1.5; }
 .publication-category { margin: 0 0 26px; }
@@ -452,7 +451,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 }
 @media (max-width: 960px) {
   .home-publications { --home-thumb-width: 130px; }
-  .page__content .accepted-papers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page__content .accepted-papers-grid { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .accepted-venue:nth-child(n+3) { border-top: 1px solid #edf1f5; }
 }
 @media (max-width: 680px) {
