@@ -81,7 +81,10 @@ sup { font-size: .7em; line-height: 0; }
 .cv-publication-number { padding-top: 2px; color: var(--cv-pale-blue); font-size: 13px; line-height: 1.45; font-weight: 600; text-align: center; }
 .cv-publication-body { min-width: 0; }
 .cv-paper-title { display: block; color: var(--cv-ink); font-size: 16px; font-weight: 600; line-height: 1.38; }
-.cv-paper-authors { margin-top: 3px; color: var(--cv-muted); font-size: 14px; line-height: 1.35; }
+.cv-paper-authors { container-type: inline-size; margin-top: 3px; color: var(--cv-muted); font-size: 14px; line-height: 1.35; white-space: nowrap; }
+.cv-author-list { display: none; }
+.cv-author-list:last-child { display: inline; }
+.cv-measure-authors .cv-author-list { display: inline-block !important; position: absolute; visibility: hidden; width: max-content; }
 .cv-paper-authors strong { color: var(--cv-accent); }
 .cv-paper-meta { margin-top: 4px; font-size: 13px; line-height: 1.4; }
 .cv-venue { color: var(--cv-venue); font-style: normal; font-weight: 600; }
