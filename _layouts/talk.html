@@ -25,26 +25,27 @@ layout: default
 
     <div class="page__inner-wrap">
       <div class="talk-entry">
-        {% unless page.header.overlay_color or page.header.overlay_image %}
-          <header>
-            <div class="talk-heading">
+        <div class="talk-body">
+          {% unless page.header.overlay_color or page.header.overlay_image %}
+            <header>
               {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-              {% assign talk_date = page.modified | default: page.date %}
-              {% if talk_date %}<time class="talk-date" datetime="{{ talk_date | date: '%Y-%m-%d' }}">{{ talk_date | date: '%B %d, %Y' }}</time>{% endif %}
-            </div>
-            {% if page.read_time %}
-              <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
-            {% endif %}
-          {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}} {% endif %}
+              {% if page.read_time %}
+                <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
+              {% endif %}
+              {% if page.talk_type %}<p>{{page.talk_type}} at {{ page.venue }},  {{page.location}}</p>{% endif %}
+            </header>
+          {% endunless %}
 
-          </header>
+          <section class="page__content" itemprop="text">
+            {{ content }}
+            {% include talk-organizers.html organizers=page.organizers %}
+            {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
+          </section>
+        </div>
+        {% unless page.header.overlay_color or page.header.overlay_image %}
+          {% assign talk_date = page.modified | default: page.date %}
+          {% if talk_date %}<time class="talk-date" datetime="{{ talk_date | date: '%Y-%m-%d' }}">{{ talk_date | date: '%B %d, %Y' }}</time>{% endif %}
         {% endunless %}
-
-        <section class="page__content" itemprop="text">
-          {{ content }}
-          {% include talk-organizers.html organizers=page.organizers %}
-          {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-        </section>
       </div>
 
       <footer class="page__meta">

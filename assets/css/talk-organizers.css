@@ -1,26 +1,25 @@
 .talk-entry {
+  display: flex;
+  align-items: center;
+  column-gap: 1em;
   box-sizing: border-box;
   padding: 10px 12px;
   border-inline-start: 3px solid #234864;
   background: var(--home-row-fill, linear-gradient(90deg, #f6f7f8, #fbfcfd));
 }
 .talk-entry + .talk-entry { margin-block-start: 10px; }
-.talk-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .15em 1em;
-}
-.talk-heading > :is(h1, h2, h3) { flex: 1 1 18rem; min-width: 0; margin: 0; }
+.talk-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.talk-body :is(.page__title, .archive__item-title, .talk-title) { margin: 0; }
 .talk-date {
-  margin-inline-start: auto;
+  flex: none;
+  text-align: end;
   color: var(--home-muted, var(--cv-muted, #3f4d60));
   font-size: .875em;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.talk-entry > .talk-organizers:last-child { margin-bottom: 0; }
+.talk-body > .talk-organizers:last-child { margin-bottom: 0; }
 @media print {
   .talk-entry { padding-block: 5px; }
 }
@@ -47,4 +46,10 @@
   height: 1.5em;
   margin: 0;
   object-fit: contain;
+}
+@media screen and (max-width: 480px) {
+  .talk-entry { column-gap: .65em; }
+  .talk-date { max-inline-size: 11ch; white-space: normal; }
+  .talk-organizer { max-inline-size: 100%; white-space: normal; }
+  .talk-organizer img { flex: none; }
 }

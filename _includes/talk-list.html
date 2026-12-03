@@ -1,13 +1,13 @@
 {% for talk in site.talks reversed %}
 <div class="talk-entry">
-  <div class="talk-heading">
+  <div class="talk-body">
     <h3 class="talk-title">{% include cv-field.html record=talk key='title' %}</h3>
-    <time class="talk-date" datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: '%d/%m/%Y' }}</time>
+    <p class="talk-details">
+      {% if talk.series %}{% include cv-field.html record=talk key='series' %} · {% endif %}
+      {% if talk.link and talk.link_label %}<a href="{{ talk.link | escape }}">{% include cv-field.html record=talk key='link_label' %}</a>{% else %}<a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a>{% endif %}
+    </p>
+    {% include talk-organizers.html organizers=talk.organizers %}
   </div>
-  <p class="talk-details">
-    {% if talk.series %}{% include cv-field.html record=talk key='series' %} · {% endif %}
-    {% if talk.link and talk.link_label %}<a href="{{ talk.link | escape }}">{% include cv-field.html record=talk key='link_label' %}</a>{% else %}<a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a>{% endif %}
-  </p>
-  {% include talk-organizers.html organizers=talk.organizers %}
+  <time class="talk-date" datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: '%d/%m/%Y' }}</time>
 </div>
 {% endfor %}
