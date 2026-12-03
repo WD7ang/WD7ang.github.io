@@ -333,7 +333,7 @@ Projects
 
 <section class="home-talks" aria-labelledby="talks">
   <h2 id="talks">Talks</h2>
-  <p class="section-empty">To be updated.</p>
+  {% include talk-list.html %}
 </section>
 
 <section class="home-reports" aria-labelledby="reports">

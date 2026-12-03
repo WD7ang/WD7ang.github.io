@@ -1,0 +1,10 @@
+{% for talk in site.talks reversed %}
+<div class="talk-entry">
+  <h3 class="talk-title">{% include cv-field.html record=talk key='title' %}</h3>
+  <p class="talk-details">
+    {% if talk.series %}{% include cv-field.html record=talk key='series' %} · {% endif %}
+    <time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: '%d/%m/%Y' }}</time> ·
+    {% if talk.link and talk.link_label %}<a href="{{ talk.link | escape }}">{% include cv-field.html record=talk key='link_label' %}</a>{% else %}<a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a>{% endif %}
+  </p>
+</div>
+{% endfor %}
