@@ -5,7 +5,21 @@
   background: var(--home-row-fill, linear-gradient(90deg, #f6f7f8, #fbfcfd));
 }
 .talk-entry + .talk-entry { margin-block-start: 10px; }
-.talk-entry > .archive__item-title:first-child { margin-top: 0; }
+.talk-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15em 1em;
+}
+.talk-heading > :is(h1, h2, h3) { flex: 1 1 18rem; min-width: 0; margin: 0; }
+.talk-date {
+  margin-inline-start: auto;
+  color: var(--home-muted, var(--cv-muted, #3f4d60));
+  font-size: .875em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .talk-entry > .talk-organizers:last-child { margin-bottom: 0; }
 @media print {
   .talk-entry { padding-block: 5px; }
