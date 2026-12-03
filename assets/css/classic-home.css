@@ -15,6 +15,7 @@
   --home-portrait-size: 260px;
   --home-row-logo-width: 72px;
   --home-row-logo-height: 58px;
+  --home-row-fill: linear-gradient(90deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .12));
   --home-body-size: 16px;
 }
 @font-face {
@@ -198,7 +199,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   margin-bottom: 10px;
   padding: 10px 12px;
   border-left: 3px solid #234864;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .12));
+  background: var(--home-row-fill);
 }
 .report-date, .award-date, .service-date { color: var(--home-muted); font-size: 14px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 .report-date, .award-date, .service-date { grid-column: 3; justify-self: end; text-align: right; white-space: nowrap; }
@@ -209,7 +210,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .home-talks .talk-title { margin: 0; color: var(--home-ink); font-size: 16px; font-weight: 600; line-height: 1.45; }
 .home-talks .talk-details { margin: 3px 0 0; color: var(--home-muted); font-size: 14px; }
 .page__content .report-list { list-style: none; margin: 0; padding: 0; }
-.report-list li { display: grid; grid-template-columns: var(--home-row-logo-width) minmax(0, 1fr) max-content; align-items: center; gap: 14px; margin-bottom: 10px; padding: 10px 12px; border-left: 3px solid #234864; background: linear-gradient(90deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .12)); }
+.report-list li { display: grid; grid-template-columns: var(--home-row-logo-width) minmax(0, 1fr) max-content; align-items: center; gap: 14px; margin-bottom: 10px; padding: 10px 12px; border-left: 3px solid #234864; background: var(--home-row-fill); }
 .page__content .report-logo, .page__content .award-logo, .page__content .service-logo { display: block; width: var(--home-row-logo-width); height: var(--home-row-logo-height); margin: 0; object-fit: contain; }
 .page__content .award-logo--byd { transform: scale(.75); }
 .page__content .service-logo-link { display: block; width: var(--home-row-logo-width); height: var(--home-row-logo-height); }

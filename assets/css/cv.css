@@ -120,7 +120,7 @@ sup { font-size: .7em; line-height: 0; }
 .cv-compact-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) max-content; align-items: center; column-gap: 8px; }
 .cv-compact-logo { display: block; width: 20px; height: 20px; object-fit: contain; }
 .cv-compact-label { min-width: 0; white-space: nowrap; }
-.talk-entry { padding-inline-start: var(--cv-entry-indent); break-inside: avoid; }
+.cv-page .talk-entry { padding-inline-start: calc(var(--cv-entry-indent) - 3px); break-inside: avoid; }
 .talk-title { color: var(--cv-ink); font-size: 1em; line-height: 1.4; }
 .talk-details { margin-top: 3px; color: var(--cv-muted); font-size: .88em; }
 .talk-details a { text-decoration: underline; text-underline-offset: 2px; }

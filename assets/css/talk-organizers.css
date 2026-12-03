@@ -1,3 +1,16 @@
+.talk-entry {
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-inline-start: 3px solid #234864;
+  background: var(--home-row-fill, linear-gradient(90deg, #f6f7f8, #fbfcfd));
+}
+.talk-entry + .talk-entry { margin-block-start: 10px; }
+.talk-entry > .archive__item-title:first-child { margin-top: 0; }
+.talk-entry > .talk-organizers:last-child { margin-bottom: 0; }
+@media print {
+  .talk-entry { padding-block: 5px; }
+}
+
 .talk-organizers {
   display: flex;
   flex-wrap: wrap;
