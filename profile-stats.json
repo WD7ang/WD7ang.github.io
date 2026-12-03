@@ -1,12 +1,12 @@
 {
-  "github_stars": 197,
-  "github_checked_on": "2026-12-02",
+  "github_stars": 200,
+  "github_checked_on": "2026-12-03",
   "github_user": "WD7ang",
   "github_scope": "owned-and-research",
   "github_repositories": [
     {
       "name": "InfRec-Cardinal/The-Trinity",
-      "stars": 128,
+      "stars": 130,
       "url": "https://github.com/InfRec-Cardinal/The-Trinity",
       "kind": "research"
     },
@@ -36,7 +36,7 @@
     },
     {
       "name": "WD7ang/WowPage",
-      "stars": 27,
+      "stars": 28,
       "url": "https://github.com/WD7ang/WowPage",
       "kind": "owned"
     },
