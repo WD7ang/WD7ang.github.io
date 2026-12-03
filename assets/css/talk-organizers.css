@@ -1,0 +1,23 @@
+.talk-organizers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35em 1em;
+  margin-block: .4em;
+  font-size: .9em;
+  line-height: 1.45;
+}
+.talk-organizers-label { font-weight: 600; }
+.talk-organizer {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  white-space: nowrap;
+}
+.talk-organizer img {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0;
+  object-fit: contain;
+}

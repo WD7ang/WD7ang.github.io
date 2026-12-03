@@ -6,5 +6,6 @@
     <time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: '%d/%m/%Y' }}</time> ·
     {% if talk.link and talk.link_label %}<a href="{{ talk.link | escape }}">{% include cv-field.html record=talk key='link_label' %}</a>{% else %}<a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a>{% endif %}
   </p>
+  {% include talk-organizers.html organizers=talk.organizers %}
 </div>
 {% endfor %}
