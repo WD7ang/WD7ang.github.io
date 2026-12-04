@@ -24,6 +24,13 @@
         "url": "https://bench.cardinal-agi.com/aaaworld/"
       }
     ],
+    "media_links": [
+      {
+        "label": "魔搭ModelScope社区",
+        "url": "https://mp.weixin.qq.com/s/sYPC_00hi-4vuuNj8I7F3w",
+        "logo": "/images/modelscope-wechat.png"
+      }
+    ],
     "group": "Core",
     "id": "aaaworld",
     "core_venue": "arXiv",
