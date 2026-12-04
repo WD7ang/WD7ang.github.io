@@ -40,6 +40,13 @@
   gap: .35em;
   white-space: nowrap;
 }
+.talk-organizer[href] > span {
+  text-decoration: underline;
+  text-decoration-color: #aab9c7;
+  text-underline-offset: 2px;
+}
+.talk-organizer[href]:is(:hover, :focus-visible) > span { text-decoration-color: currentColor; }
+.talk-organizer[href]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .talk-organizer img {
   display: block;
   width: 1.5em;

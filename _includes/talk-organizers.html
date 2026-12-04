@@ -3,10 +3,16 @@
   <div class="talk-organizers" role="group" aria-label="{{ organizers_label }}">
     <span class="talk-organizers-label" aria-hidden="true">{{ organizers_label }}</span>
     {% for organizer in include.organizers %}
-      <span class="talk-organizer">
+      {% capture organizer_label %}
         <img alt="" width="24" height="24" src="{{ organizer.logo | relative_url }}">
         <span>{% include cv-field.html record=organizer key='name' %}</span>
-      </span>
+      {% endcapture %}
+      {% capture organizer_url %}{% include cv-field.html record=organizer key='url' %}{% endcapture %}
+      {% if organizer_url != empty %}
+        <a class="talk-organizer" href="{{ organizer_url | escape }}">{{ organizer_label }}</a>
+      {% else %}
+        <span class="talk-organizer">{{ organizer_label }}</span>
+      {% endif %}
     {% endfor %}
   </div>
 {% endif %}

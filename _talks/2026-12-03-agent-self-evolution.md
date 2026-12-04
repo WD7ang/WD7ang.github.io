@@ -6,14 +6,19 @@ series: Hugging Face Paper Livestream
 series_zh: Hugging Face 论文直播
 organizers:
   - name: Hugging Face
+    url: https://huggingface.co/
     logo: /images/talks/hugging-face.svg
   - name: ModelScope
     name_zh: ModelScope 魔搭社区
+    url: https://www.modelscope.cn/
     logo: /images/talks/modelscope.png
   - name: 机智流
+    url: https://www.ai-insight.org/
     logo: /images/jizhiliu-logo.png
   - name: OMDSH Community
     name_zh: OMDSH 社区
+    url: https://omdsh.dev/en/
+    url_zh: https://omdsh.dev/
     logo: /images/talks/omdsh.png
 link: https://weixin.qq.com/sph/AmiuvWglmY
 link_label: Watch on WeChat Channels
