@@ -7,11 +7,11 @@
 {% endif %}
   <div class="talk-body">
     <h3 class="talk-title">{% include cv-field.html record=talk key='title' %}</h3>
+    {% include talk-organizers.html organizers=talk.organizers %}
     <p class="talk-details">
       {% if talk.series %}{% include cv-field.html record=talk key='series' %} · {% endif %}
       {% if talk.link and talk.link_label %}<a href="{{ talk.link | escape }}">{% include cv-field.html record=talk key='link_label' %}</a>{% else %}<a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a>{% endif %}
     </p>
-    {% include talk-organizers.html organizers=talk.organizers %}
   </div>
   <time class="talk-date" datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: '%d/%m/%Y' }}</time>
 {% if include.numbered %}</li>{% else %}</div>{% endif %}
