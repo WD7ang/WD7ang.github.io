@@ -84,7 +84,7 @@ sup { font-size: .7em; line-height: 0; }
 .cv-publication-legend { margin: -4px 0 13px; padding-inline-start: var(--cv-entry-indent); color: var(--cv-muted); font-size: 12px; }
 .cv-publication-group + .cv-publication-group { margin-top: 20px; }
 .cv-category-title { margin: 0 0 7px; margin-inline-start: var(--cv-entry-indent); }
-.cv-publications { padding: 0; list-style: none; }
+.cv-publications, .cv-talk-list { padding: 0; list-style: none; }
 .cv-publication { display: grid; grid-template-columns: var(--cv-entry-indent) minmax(0, 1fr); margin-bottom: 14px; }
 .cv-publication:last-child { margin-bottom: 0; }
 .cv-publication-number { padding-top: 2px; color: var(--cv-pale-blue); font-size: 13px; line-height: 1.45; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -120,7 +120,17 @@ sup { font-size: .7em; line-height: 0; }
 .cv-compact-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) max-content; align-items: center; column-gap: 8px; }
 .cv-compact-logo { display: block; width: 20px; height: 20px; object-fit: contain; }
 .cv-compact-label { min-width: 0; white-space: nowrap; }
-.cv-page .talk-entry { padding-inline-start: calc(var(--cv-entry-indent) - 3px); break-inside: avoid; }
+.cv-talk-list .talk-entry {
+  display: grid;
+  grid-template-columns: var(--cv-entry-indent) minmax(0, 1fr) auto;
+  column-gap: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  break-inside: avoid;
+}
+.cv-talk-list .cv-publication-number { align-self: start; }
+.cv-talk-list .talk-date { margin-inline-start: .75em; }
 .talk-title { color: var(--cv-ink); font-size: 1em; line-height: 1.4; }
 .talk-details { margin-top: 3px; color: var(--cv-muted); font-size: .88em; }
 .talk-details a { text-decoration: underline; text-underline-offset: 2px; }
