@@ -29,6 +29,10 @@
         "label": "ModelScope",
         "url": "https://mp.weixin.qq.com/s/sYPC_00hi-4vuuNj8I7F3w",
         "logo": "/images/talks/modelscope.png"
+      },
+      {
+        "label": "X",
+        "url": "https://x.com/LanceZPF1/status/2128898910957748645"
       }
     ],
     "group": "Core",
