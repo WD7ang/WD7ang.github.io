@@ -32,7 +32,8 @@
       },
       {
         "label": "X",
-        "url": "https://x.com/LanceZPF1/status/2128898910957748645"
+        "url": "https://x.com/LanceZPF1/status/2128898910957748645",
+        "logo": "/images/x.svg"
       }
     ],
     "group": "Core",

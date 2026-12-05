@@ -189,7 +189,13 @@ redirect_from:
 
     .publication-title-star { display: inline-block; width: 1.1em; height: 1.1em; margin-right: .35em; fill: #dda500; vertical-align: -.14em; }
 
-    .pub-resource-links a + a::before {
+    .pub-resource-links .publication-media-links {
+        display: inline-block;
+        max-width: 100%;
+    }
+
+    .pub-resource-links a + a::before,
+    .pub-resource-links a + .publication-media-links > a:first-child::before {
         content: "\00b7";
         display: inline-block;
         margin: 0 6px;

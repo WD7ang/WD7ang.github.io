@@ -343,7 +343,6 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .profile-icon.fa-envelope { background: #0075a9; }
 .profile-icon.fa-google-scholar { background: #386cdb; }
 .profile-icon.fa-github { background: #654493; }
-.profile-icon.fa-x-twitter { background: #233c51; }
 .profile-icon--rednote { padding: 2px; background: #e72749; }
 .profile-icon.fa-weixin { background: #11834c; }
 .home-profile a:hover { text-decoration: underline !important; text-underline-offset: .18em; }
