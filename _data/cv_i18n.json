@@ -56,7 +56,7 @@
     "experience": "科研与工作经历",
     "publications": "学术论文",
     "field_labels": {
-      "Omni-modal RSI": "全模态递归自我改进",
+      "Multimodal RSI": "多模态递归自我改进",
       "Routing": "路由",
       "Game Generation": "游戏生成",
       "Theory of Mind": "心智理论",
