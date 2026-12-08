@@ -203,9 +203,20 @@ redirect_from:
     }
 
     .pub-tech-report {
-        font-weight: 600;
-        font-style: normal;
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #fff0c7;
+        color: #704500;
+        font-weight: 700;
+        line-height: 1.4;
         white-space: nowrap;
+    }
+
+    .pub-resource-links a:is(:hover, :focus-visible) .pub-tech-report {
+        background: #ffe29a;
+        text-decoration: underline;
+        text-underline-offset: 2px;
     }
 
     .publication-card .pub-venue,
