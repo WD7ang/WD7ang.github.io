@@ -8,7 +8,7 @@
     </div>
     {% endif %}
     <div class="pub-card-body">
-      <h4 class="pub-card-title" id="paper-title-{{ publication.id }}"><a href="{{ publication.title_url }}">{% include publication-title-marker.html publication=publication %}{{ publication.title }}</a></h4>
+      <h4 class="pub-card-title" id="paper-title-{{ publication.id }}"><a href="{{ publication.title_url }}">{{ publication.title }}</a></h4>
       <p class="pub-authors" data-authors-full="{{ publication.homepage_authors_html | default: publication.authors_html | replace: 'W. Tang', 'Weidong Tang' | escape }}">{{ publication.authors_html }}</p>
       <div class="pub-card-meta">
         {% if publication.keyword %}<span class="pub-keyword" lang="en">{{ publication.keyword }}</span>{% endif %}
