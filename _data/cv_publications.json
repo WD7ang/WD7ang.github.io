@@ -279,7 +279,7 @@
     ],
     "thumbnail_width": 693,
     "thumbnail_height": 370,
-    "keyword": "Inference-Time Scaling"
+    "keyword": "Test-Time Scaling"
   },
   {
     "title": "EA-ViT: Efficient Adaptation for Elastic Vision Transformer",
