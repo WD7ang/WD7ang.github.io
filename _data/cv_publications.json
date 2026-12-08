@@ -122,7 +122,7 @@
     "group": "Collaborative",
     "id": "route-anything",
     "short_title": "Route Anything",
-    "research_category": "rsi",
+    "research_category": "efficient-ai",
     "homepage_authors_html": "P. Zhou, Y. Ma, H. Wang<sup>†</sup>, <strong>Weidong Tang</strong>, Z. Wan, W. Zhao, &amp; Y. You<sup>†</sup>.",
     "keyword": "Routing"
   },
@@ -196,7 +196,7 @@
     "research_category": "evaluation",
     "accepted_venue": "ACL",
     "homepage_authors_html": "Tang Da Huang, <strong>Weidong Tang‡</strong>, Wen Qi Xu, Xianpeng Guo†",
-    "keyword": "Language-Guided Vision",
+    "keyword": "Visual Agency",
     "author_position": 2
   },
   {
