@@ -125,7 +125,7 @@ body::before {
 .experience-tab[aria-selected="true"] { color: var(--tab-color); border-color: var(--tab-line); background: var(--tab-soft); }
 .experience-tab:focus-visible, .timeline-org-badge:focus-visible, .timeline-school-link:focus-visible, .timeline-period:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
 .experience-panels { min-width: 0; }
-.timeline-period { --school-logo-size: 48px; display: block; width: 100%; min-width: 0; padding: 0 8px 10px; }
+.timeline-period { --school-logo-size: 64px; display: block; width: 100%; min-width: 0; padding: 0 8px 10px; }
 .timeline-period[hidden] { display: none; }
 .timeline-period--xidian { --period-color: var(--home-highlight); --period-line: #bd6470; --period-soft: #f8eef0; }
 .timeline-period--hkust { --period-color: var(--home-accent); --period-line: #477da5; --period-soft: #edf3f8; }
@@ -180,10 +180,10 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   .experience-tab-date { justify-self: start; }
   .experience-tab-label { grid-column: 1 / -1; }
   .experience-panels { padding-left: 8px; }
-  .timeline-period { --school-logo-size: 40px; position: relative; padding: 0 0 0 22px; border-left: 3px solid var(--period-line); }
+  .timeline-period { --school-logo-size: 48px; position: relative; padding: 0 0 0 22px; border-left: 3px solid var(--period-line); }
   .timeline-axis { display: none; }
   .timeline-school { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "degree" "note" "date"; padding-inline-start: calc(var(--school-logo-size) + 10px); }
-  .timeline-school::before { content: ""; position: absolute; top: 18px; left: -30px; width: 13px; height: 13px; box-sizing: border-box; border: 3px solid var(--period-line); border-radius: 50%; background: #fff; }
+  .timeline-school::before { content: ""; position: absolute; top: calc(4px + (var(--school-logo-size) - 13px) / 2); left: -30px; width: 13px; height: 13px; box-sizing: border-box; border: 3px solid var(--period-line); border-radius: 50%; background: #fff; }
   .home-experience .timeline-school .timeline-date { justify-self: start; }
   .page__content .timeline-placements { display: block; }
   .timeline-placements > .timeline-stage { margin: 0 0 10px; }

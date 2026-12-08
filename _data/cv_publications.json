@@ -121,14 +121,9 @@
     ],
     "group": "Collaborative",
     "id": "route-anything",
-    "core_venue": "arXiv",
     "short_title": "Route Anything",
     "research_category": "rsi",
-    "thumbnail": "/images/route-anything-overview.png",
-    "thumbnail_alt": "Route Anything overview: model and policy routing performance and efficiency",
     "homepage_authors_html": "P. Zhou, Y. Ma, H. Wang<sup>†</sup>, <strong>Weidong Tang</strong>, Z. Wan, W. Zhao, &amp; Y. You<sup>†</sup>.",
-    "thumbnail_width": 1200,
-    "thumbnail_height": 630,
     "keyword": "Routing"
   },
   {
@@ -200,12 +195,9 @@
     "short_title": "MagicBench",
     "research_category": "evaluation",
     "accepted_venue": "ACL",
-    "thumbnail": "/images/MagicBench.png",
-    "thumbnail_alt": "MagicBench overview",
     "homepage_authors_html": "Tang Da Huang, <strong>Weidong Tang‡</strong>, Wen Qi Xu, Xianpeng Guo†",
-    "thumbnail_width": 859,
-    "thumbnail_height": 333,
-    "keyword": "Language-Guided Vision"
+    "keyword": "Language-Guided Vision",
+    "author_position": 2
   },
   {
     "title": "Efficient Video Object Segmentation and Tracking with Recurrent Dynamic Submodel",
