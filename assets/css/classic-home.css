@@ -123,30 +123,40 @@ body::before {
 .experience-tab--phd { --tab-color: var(--home-accent); --tab-line: #b6cbdc; --tab-soft: #edf3f8; color: var(--tab-color); border-color: var(--tab-line); }
 .experience-tab:hover { color: var(--tab-color); background: var(--tab-soft); }
 .experience-tab[aria-selected="true"] { color: var(--tab-color); border-color: var(--tab-line); background: var(--tab-soft); }
-.experience-tab:focus-visible, .timeline-org-badge:focus-visible, .timeline-period:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
+.experience-tab:focus-visible, .timeline-org-badge:focus-visible, .timeline-school-link:focus-visible, .timeline-period:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
 .experience-panels { min-width: 0; }
-.timeline-period { display: block; width: 100%; min-width: 0; padding: 0 8px 10px; }
+.timeline-period { --school-logo-size: 48px; display: block; width: 100%; min-width: 0; padding: 0 8px 10px; }
 .timeline-period[hidden] { display: none; }
 .timeline-period--xidian { --period-color: var(--home-highlight); --period-line: #bd6470; --period-soft: #f8eef0; }
 .timeline-period--hkust { --period-color: var(--home-accent); --period-line: #477da5; --period-soft: #edf3f8; }
-.timeline-school { padding: 4px 20px 10px; text-align: center; }
+.timeline-school {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name date" "degree degree" "note note";
+  align-items: baseline;
+  gap: 3px 16px;
+  padding: 4px 0 14px calc(var(--school-logo-size) + 14px);
+  text-align: start;
+}
 .page__content .timeline-org { margin: 0; font: inherit; line-height: 1.35; }
 .timeline-org-badge { display: flex; align-items: center; gap: 8px; max-width: 100%; color: var(--home-ink); font-size: 14px; font-weight: 500; line-height: 1.35; text-decoration: none; }
 .timeline-org-badge > span { min-width: 0; overflow-wrap: anywhere; }
 a.timeline-org-badge:hover { color: var(--period-color); }
 .page__content .timeline-logo { display: block; flex: 0 0 28px; width: 28px; height: 28px; margin: 0; object-fit: contain; border: 0; border-radius: 0; }
-.timeline-school .timeline-org-badge { justify-content: center; color: var(--period-color); font-size: 16.5px; }
-.page__content .timeline-school .timeline-logo { flex-basis: 36px; width: 36px; height: 36px; }
+.timeline-school .timeline-org { grid-area: name; }
+.timeline-school-link { color: var(--period-color); font-size: 17px; font-weight: 600; }
+.page__content .timeline-school .timeline-logo { position: absolute; top: 4px; left: 0; width: var(--school-logo-size); height: var(--school-logo-size); }
 .home-experience .timeline-role { margin: 5px 0 0; color: var(--home-ink); font-size: 13.5px; font-weight: 500; line-height: 1.5; }
 .home-experience .timeline-description { margin: 6px 0 0; color: var(--home-muted); font-size: 13px; font-weight: 400; line-height: 1.55; overflow-wrap: anywhere; }
-.home-experience .timeline-description a, .home-experience .timeline-role a { color: inherit; }
+.home-experience .timeline-description a, .home-experience .timeline-role a, .home-experience .timeline-degree a { color: inherit; }
 .timeline-description--teleai > span { display: block; white-space: nowrap; }
 .home-experience .timeline-date { margin: 0 0 6px; color: var(--period-color); font-size: 12.5px; font-weight: 500; line-height: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.home-experience .timeline-school .timeline-date { margin: 6px 0 0; font-size: 13px; }
-.home-experience .timeline-school .timeline-description { max-width: 580px; margin: 6px auto 0; }
-.home-experience .timeline-school .timeline-description--emphasis { color: var(--home-ink); font-weight: 600; }
+.home-experience .timeline-school .timeline-date { grid-area: date; justify-self: end; margin: 0; font-size: 13px; }
+.home-experience .timeline-degree { grid-area: degree; margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.home-experience .timeline-school .timeline-description { grid-area: note; margin: 0; }
 .timeline-axis { position: relative; height: 4px; margin-bottom: 18px; border-radius: 2px; background: var(--period-line); }
-.timeline-axis::before { content: ""; position: absolute; top: -5px; left: calc(50% - 7px); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--period-line); border-radius: 50%; background: #fff; }
+.timeline-axis::before { content: ""; position: absolute; top: -5px; left: calc(var(--school-logo-size) / 2 - 7px); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--period-line); border-radius: 50%; background: #fff; }
 .timeline-period--hkust .timeline-axis::after { content: ""; position: absolute; right: -1px; top: -4px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid var(--period-line); }
 .page__content .timeline-placements { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) minmax(0, .95fr) minmax(0, 1.2fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
 .timeline-placements > .timeline-stage { position: relative; min-width: 0; margin: 0; padding: 10px 12px; border: 1px solid #e7dadd; border-radius: 6px; background: rgba(255, 255, 255, .78); }
@@ -170,13 +180,11 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   .experience-tab-date { justify-self: start; }
   .experience-tab-label { grid-column: 1 / -1; }
   .experience-panels { padding-left: 8px; }
-  .timeline-period { position: relative; padding: 0 0 0 22px; border-left: 3px solid var(--period-line); }
+  .timeline-period { --school-logo-size: 40px; position: relative; padding: 0 0 0 22px; border-left: 3px solid var(--period-line); }
   .timeline-axis { display: none; }
-  .timeline-school { position: relative; padding: 0 0 12px; text-align: left; }
-  .timeline-school::before { content: ""; position: absolute; top: 14px; left: -30px; width: 13px; height: 13px; box-sizing: border-box; border: 3px solid var(--period-line); border-radius: 50%; background: #fff; }
-  .timeline-school .timeline-org-badge { justify-content: flex-start; font-size: 16px; }
-  .page__content .timeline-school .timeline-logo { flex-basis: 32px; width: 32px; height: 32px; }
-  .home-experience .timeline-school .timeline-description { margin: 8px 0 0; }
+  .timeline-school { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "degree" "note" "date"; padding-inline-start: calc(var(--school-logo-size) + 10px); }
+  .timeline-school::before { content: ""; position: absolute; top: 18px; left: -30px; width: 13px; height: 13px; box-sizing: border-box; border: 3px solid var(--period-line); border-radius: 50%; background: #fff; }
+  .home-experience .timeline-school .timeline-date { justify-self: start; }
   .page__content .timeline-placements { display: block; }
   .timeline-placements > .timeline-stage { margin: 0 0 10px; }
   .timeline-placements > .timeline-stage:last-child { margin-bottom: 0; }
