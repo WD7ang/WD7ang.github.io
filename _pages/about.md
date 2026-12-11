@@ -391,6 +391,7 @@ Awards
     <div class="award-details">
       <span class="award-title">BYD Scholarship</span>
       <span class="award-meta">Xidian University · Sponsored by BYD</span>
+      <span class="award-meta">The scholarship funds support poverty relief in rural communities.</span>
     </div>
     <span class="award-date">2026</span>
   </li>
