@@ -391,7 +391,7 @@ Awards
     <div class="award-details">
       <span class="award-title">BYD Scholarship</span>
       <span class="award-meta">Xidian University · Sponsored by BYD</span>
-      <span class="award-meta">I donated my scholarship funds to help people living in poverty in rural areas.</span>
+      <span class="award-meta">I donated my scholarship funds to support left-behind children in impoverished rural areas.</span>
     </div>
     <span class="award-date">2026</span>
   </li>
