@@ -289,18 +289,22 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   --photo-gap: 6px;
   --row-height: max(4.8vw, clamp(86px, 8vw, 124px));
   --wall-fade: linear-gradient(90deg,
-    #0006 max(0px, 50% - 820px), #0002 calc(50% - 540px), #00000013 50%,
-    #0002 calc(50% + 540px), #0006 min(100%, 50% + 820px));
+    #f3f7fb99 max(0px, 50% - 820px), #f3f7fbdd calc(50% - 540px), #f3f7fbec 50%,
+    #f3f7fbdd calc(50% + 540px), #f3f7fb99 min(100%, 50% + 820px));
   position: absolute;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
   pointer-events: none;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  -webkit-mask-image: var(--wall-fade);
-  mask-image: var(--wall-fade);
+}
+/* Let .home-profile clip the photos and overlay together at fractional zoom. */
+.profile-wall::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  background: var(--wall-fade);
 }
 .profile-wall.is-loading { visibility: hidden; }
 .profile-wall-row {
@@ -320,8 +324,32 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   width: auto;
   height: calc(var(--row-height) - var(--photo-gap));
   max-width: none;
+  object-fit: cover;
   margin: 0 var(--photo-gap) var(--photo-gap) 0;
+  border: 0;
   border-radius: 6px;
+}
+/* Per-photo framing in the original 240px thumbnail coordinates. */
+.profile-wall img[src$="/a02.webp"] { aspect-ratio: 178 / 215; object-position: center 6%; }
+.profile-wall img[src$="/a04.webp"] { aspect-ratio: 212 / 240; object-position: 6% center; }
+.profile-wall img[src$="/a09.webp"] { aspect-ratio: 390 / 240; }
+.profile-wall img[src$="/a10.webp"] { aspect-ratio: 180 / 162; object-position: center 40%; }
+.profile-wall img[src$="/a12.webp"] { aspect-ratio: 243 / 236; object-position: center bottom; }
+.profile-wall img[src$="/a14.webp"] { aspect-ratio: 180 / 140; object-position: center 57%; }
+.profile-wall img[src$="/a16.webp"] { aspect-ratio: 194 / 188; object-position: center 25%; }
+.profile-wall img[src$="/a17.webp"] { aspect-ratio: 234 / 240; object-position: right center; }
+.profile-wall img[src$="/a18.webp"] { aspect-ratio: 150 / 240; object-position: left center; }
+.profile-wall img[src$="/a19.webp"] { aspect-ratio: 228 / 240; object-position: left center; }
+.profile-wall img[src$="/b01.webp"] { aspect-ratio: 246 / 240; object-position: 80% center; }
+.profile-wall img[src$="/b07.webp"] { aspect-ratio: 259 / 236; object-position: center bottom; }
+.profile-wall img[src$="/b08.webp"] { aspect-ratio: 246 / 240; object-position: 35% center; }
+.profile-wall img[src$="/b12.webp"] { aspect-ratio: 240 / 207; object-position: center bottom; }
+.profile-wall img[src$="/b18.webp"] { aspect-ratio: 175 / 220; object-position: center 76%; }
+.profile-wall img[src$="/b19.webp"] { aspect-ratio: 275 / 220; object-position: center 20%; }
+/* Trim both axes where supported. The one-axis crops above remain the fallback. */
+@supports (object-view-box: inset(0)) {
+  .profile-wall img[src$="/a18.webp"] { aspect-ratio: auto; object-view-box: inset(74px 68px 10px 0); }
+  .profile-wall img[src$="/b19.webp"] { aspect-ratio: auto; object-view-box: inset(4px 18px 16px 22px); }
 }
 @keyframes profile-scroll {
   to { transform: translateX(-50%); }
@@ -577,7 +605,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   }
   .page__content h2 { font-size: 23px; margin-top: 28px; margin-bottom: 14px; }
   .home-experience #experience { margin: 0; }
-  .profile-wall { --photo-gap: 4px; --wall-fade: linear-gradient(#0005, #0002 220px, #00000014 390px); }
+  .profile-wall { --photo-gap: 4px; --wall-fade: linear-gradient(#f3f7fbaa, #f3f7fbdd 220px, #f3f7fbeb 390px); }
   .profile-wall-row { animation-duration: 98s; }
   .profile-wall-row:nth-child(even) { animation-duration: 108s; }
   .profile-overview {
