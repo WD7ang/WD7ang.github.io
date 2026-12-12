@@ -140,6 +140,10 @@
       {
         "label": "Dataset",
         "url": "https://huggingface.co/datasets/Twwwd/GroupToM-Bench"
+      },
+      {
+        "label": "Project Page",
+        "url": "https://grouptom-bench-research.almondtoast1024.chatgpt.site/"
       }
     ],
     "group": "Core",
@@ -166,6 +170,10 @@
       {
         "label": "Dataset",
         "url": "https://huggingface.co/datasets/Twwwd/GroupToM-Bench"
+      },
+      {
+        "label": "Project Page",
+        "url": "https://grouptom-bench-research.almondtoast1024.chatgpt.site/"
       }
     ],
     "thumbnail_width": 2115,
