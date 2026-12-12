@@ -279,38 +279,50 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   --profile-link-hover: #003875;
   position: relative;
   isolation: isolate;
-  padding: calc(2em + clamp(10px, 2vw, 28px)) 0 clamp(18px, 2.5vw, 32px);
+  overflow: clip;
+  margin-inline: calc(50% - 50vw);
+  padding: calc(2em + clamp(10px, 2vw, 28px)) calc(50vw - 50%) clamp(18px, 2.5vw, 32px);
+  background-color: #f3f7fb;
   font-family: var(--home-font);
 }
-/* Keep the full-width scene inside the profile as its biography opens and closes. */
+/* Clip the scene at the profile's lower edge. The crop must never depend on the bio height. */
 .home-profile::before,
 .home-profile::after {
   position: absolute;
-  inset: 0 calc(50% - 50vw);
+  inset: 0 0 auto;
+  height: var(--scene-height, 1400px);
   z-index: -1;
   pointer-events: none;
 }
 .home-profile::before {
   content: "";
   background:
-    linear-gradient(#f1f6fba6, #f1f6fbd9 48%, #f1f6fbce),
-    var(--profile-scene) 30% 38% / cover no-repeat;
+    linear-gradient(#f3f7fbcd, #f3f7fbe5 340px),
+    var(--profile-scene) 30% -130px / auto 100% no-repeat;
 }
-/* Frame the walker in the left margin without cropping the summit on wide screens. */
+.home-profile::after {
+  -webkit-mask-image: var(--profile-fade);
+  mask-image: var(--profile-fade);
+}
+/* Align both crops at the horizon, independent of the selected language. */
 @media (min-width: 1280px) {
+  .home-profile::before,
+  .home-profile::after {
+    top: calc(480px - var(--scene-height) / 2);
+  }
   .home-profile::before {
+    --scene-height: max(1100px, 75vw);
     background:
-      linear-gradient(90deg, #f1f6fb 34%, #f1f6fbcc 50%, #f1f6fbcc calc(50% + 532px), #f1f6fb26),
-      var(--profile-scene) center 40% / cover no-repeat;
+      linear-gradient(90deg, #f3f7fb 34%, #f3f7fbe5 50%, #f3f7fbe5 calc(50% + 532px), #f3f7fb9e),
+      var(--profile-scene) center top / auto 100% no-repeat;
   }
   .home-profile::after {
     content: "";
     right: 50%;
+    --scene-height: max(1100px, 45vw);
+    --profile-fade: linear-gradient(90deg, #0006 max(0px, 100% - 778px), #0002 calc(100% - 532px), transparent);
     /* The walker is 30% across the photo. Center that point in the left gutter. */
-    background: var(--profile-scene) calc(30% + 10vw - 260px) 35% / auto max(100%, clamp(45vw, 62vw, 1050px)) no-repeat;
-    --profile-fade: linear-gradient(90deg, #000c max(0px, 100% - 778px), #0003 calc(100% - 532px), transparent);
-    -webkit-mask-image: var(--profile-fade);
-    mask-image: var(--profile-fade);
+    background: var(--profile-scene) calc(30% + 10vw - 260px) top / auto 100% no-repeat;
   }
 }
 .profile-overview {
@@ -529,9 +541,15 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   .page__content h2 { font-size: 23px; margin-top: 28px; margin-bottom: 14px; }
   .home-experience #experience { margin: 0; }
   .home-profile::before {
-    background:
-      linear-gradient(#f1f6fb30, #f1f6fb66 150px, #f1f6fbc9 225px, #f1f6fb 490px),
-      var(--profile-scene) calc(16% - 122px) -134px / 860px auto no-repeat;
+    --scene-height: 2300px;
+    background: linear-gradient(#f3f7fbee, #f3f7fbe5 640px),
+      var(--profile-scene) 77% top / auto 100% no-repeat;
+  }
+  .home-profile::after {
+    content: "";
+    --scene-height: 500px;
+    --profile-fade: linear-gradient(#0006, #0005 150px, #0002 240px, transparent 490px);
+    background: var(--profile-scene) calc(16% - 122px) -134px / 860px auto no-repeat;
   }
   .profile-overview {
     grid-template-columns: minmax(0, 1fr);
@@ -574,6 +592,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 }
 @media print {
   body::before, .home-profile::before, .home-profile::after { display: none; }
+  .home-profile { margin-inline: 0; padding-inline: 0; background: none; overflow: visible; }
   #main { display: block; }
   .experience-tabs { display: none; }
   .timeline-period[hidden] { display: block; }
