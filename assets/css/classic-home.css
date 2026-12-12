@@ -47,7 +47,7 @@ strong, b { font-weight: 600; }
 .page__footer { font-size: 13.5px; }
 .page__footer-copyright,
 .page__footer-follow li { font-family: var(--home-font); font-size: 13.5px; line-height: 1.65; }
-body { color: var(--home-ink); background-color: #fff; isolation: isolate; padding-top: 0; overflow-x: clip; }
+body { color: var(--home-ink); background-color: #fff; isolation: isolate; padding-top: 0; }
 body::before {
   content: "";
   position: fixed;
@@ -234,7 +234,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .report-featured .report-title { color: var(--home-highlight); font-weight: 700; }
 
 /* Center a compact reading canvas while allowing narrower viewports to reflow. */
-#main,
+#main > .page,
 .masthead__inner-wrap,
 .page__footer footer {
   max-width: 1120px;
@@ -244,8 +244,8 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   padding-left: var(--home-gutter);
   padding-right: var(--home-gutter);
 }
-#main { margin-top: 0; }
-#main > .page { float: none; width: auto; min-width: 0; margin: 0; padding: 0; container: home-content / inline-size; }
+#main { max-width: none; margin-top: 0; padding-inline: 0; overflow-x: clip; }
+#main > .page { float: none; min-width: 0; container: home-content / inline-size; }
 .page__content > p { max-width: 100ch; }
 .page__content .publication-card,
 .page__content .project-card { padding: 9px 8px; font-size: 14px; line-height: 1.5; }
@@ -274,7 +274,6 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   object-fit: contain;
 }
 .home-profile {
-  --profile-scene: url("../../images/profile-summit.jpg");
   --profile-link: #004eae;
   --profile-link-hover: #003875;
   position: relative;
@@ -285,45 +284,83 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   background-color: #f3f7fb;
   font-family: var(--home-font);
 }
-/* Clip the scene at the profile's lower edge. The crop must never depend on the bio height. */
-.home-profile::before,
-.home-profile::after {
+/* Fixed-height rows let the biography reveal more photos without rescaling the wall. */
+.profile-wall {
+  --photo-gap: 6px;
+  --row-height: max(4.8vw, clamp(86px, 8vw, 124px));
+  --wall-fade: linear-gradient(90deg,
+    #0006 max(0px, 50% - 820px), #0002 calc(50% - 540px), #00000013 50%,
+    #0002 calc(50% + 540px), #0006 min(100%, 50% + 820px));
   position: absolute;
-  inset: 0 0 auto;
-  height: var(--scene-height, 1400px);
+  inset: 0;
   z-index: -1;
+  overflow: hidden;
   pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  -webkit-mask-image: var(--wall-fade);
+  mask-image: var(--wall-fade);
 }
-.home-profile::before {
+.profile-wall.is-loading { visibility: hidden; }
+.profile-wall-row {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  width: max-content;
+  min-width: 200%;
+  height: var(--row-height);
+  animation: profile-scroll 162s linear infinite paused;
+}
+.profile-wall-row:nth-child(even) { animation-direction: reverse; animation-duration: 148s; }
+.profile-wall:not(.is-paused) .profile-wall-row.is-visible { animation-play-state: running; }
+.profile-wall img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: calc(var(--row-height) - var(--photo-gap));
+  max-width: none;
+  margin: 0 var(--photo-gap) var(--photo-gap) 0;
+  border-radius: 6px;
+}
+@keyframes profile-scroll {
+  to { transform: translateX(-50%); }
+}
+.profile-wall-toggle {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #20496725;
+  border-radius: 50%;
+  background: #ffffffcc;
+  color: var(--home-accent);
+  cursor: pointer;
+}
+.profile-wall-toggle[hidden] { display: none; }
+.profile-wall-toggle:hover { background: #fff; }
+.profile-wall-toggle::before {
   content: "";
-  background:
-    linear-gradient(#f3f7fbcd, #f3f7fbe5 340px),
-    var(--profile-scene) 30% -130px / auto 100% no-repeat;
+  width: 9px;
+  height: 11px;
+  border-inline: 3px solid;
+  box-sizing: border-box;
 }
-.home-profile::after {
-  -webkit-mask-image: var(--profile-fade);
-  mask-image: var(--profile-fade);
+.profile-wall.is-paused + .profile-wall-toggle::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid;
 }
-/* Align both crops at the horizon, independent of the selected language. */
-@media (min-width: 1280px) {
-  .home-profile::before,
-  .home-profile::after {
-    top: calc(480px - var(--scene-height) / 2);
-  }
-  .home-profile::before {
-    --scene-height: max(1100px, 75vw);
-    background:
-      linear-gradient(90deg, #f3f7fb 34%, #f3f7fbe5 50%, #f3f7fbe5 calc(50% + 532px), #f3f7fb9e),
-      var(--profile-scene) center top / auto 100% no-repeat;
-  }
-  .home-profile::after {
-    content: "";
-    right: 50%;
-    --scene-height: max(1100px, 45vw);
-    --profile-fade: linear-gradient(90deg, #0006 max(0px, 100% - 778px), #0002 calc(100% - 532px), transparent);
-    /* The walker is 30% across the photo. Center that point in the left gutter. */
-    background: var(--profile-scene) calc(30% + 10vw - 260px) top / auto 100% no-repeat;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .profile-wall-row { animation-play-state: paused !important; }
+  .profile-wall-toggle { display: none; }
 }
 .profile-overview {
   display: grid;
@@ -540,17 +577,9 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   }
   .page__content h2 { font-size: 23px; margin-top: 28px; margin-bottom: 14px; }
   .home-experience #experience { margin: 0; }
-  .home-profile::before {
-    --scene-height: 2300px;
-    background: linear-gradient(#f3f7fbee, #f3f7fbe5 640px),
-      var(--profile-scene) 77% top / auto 100% no-repeat;
-  }
-  .home-profile::after {
-    content: "";
-    --scene-height: 500px;
-    --profile-fade: linear-gradient(#0006, #0005 150px, #0002 240px, transparent 490px);
-    background: var(--profile-scene) calc(16% - 122px) -134px / 860px auto no-repeat;
-  }
+  .profile-wall { --photo-gap: 4px; --wall-fade: linear-gradient(#0005, #0002 220px, #00000014 390px); }
+  .profile-wall-row { animation-duration: 98s; }
+  .profile-wall-row:nth-child(even) { animation-duration: 108s; }
   .profile-overview {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "photo" "name" "roles" "intro" "links";
@@ -591,7 +620,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   :root { --home-thumb-width: 80px; --home-row-logo-width: 56px; --home-row-logo-height: 40px; }
 }
 @media print {
-  body::before, .home-profile::before, .home-profile::after { display: none; }
+  body::before, .profile-wall, .profile-wall-toggle { display: none; }
   .home-profile { margin-inline: 0; padding-inline: 0; background: none; overflow: visible; }
   #main { display: block; }
   .experience-tabs { display: none; }

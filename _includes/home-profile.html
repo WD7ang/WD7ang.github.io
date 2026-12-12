@@ -1,5 +1,10 @@
 {% assign profile = site.author %}
 <section class="home-profile" id="about" aria-labelledby="profile-name">
+  <div class="profile-wall" aria-hidden="true">
+    {% assign photos = site.static_files | where_exp: "photo", "photo.path contains '/images/profile-wall/'" | sort: "name" %}
+    {% for photo in photos %}<img src="{{ photo.path | relative_url }}" alt="" decoding="async" fetchpriority="low">{% endfor %}
+  </div>
+  <button type="button" class="profile-wall-toggle" aria-label="Pause photos / 暂停照片滚动" title="Pause photos / 暂停照片滚动" hidden></button>
   <div class="profile-overview">
     <h1 id="profile-name">{{ profile.name_lines[0] }} <span lang="zh-CN">({{ profile.name_lines[1] }})</span></h1>
     <div class="profile-roles">
@@ -51,3 +56,4 @@
   </details>
 </section>
 <script src="{{ '/assets/js/profile-languages.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/profile-wall.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
