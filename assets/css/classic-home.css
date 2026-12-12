@@ -289,20 +289,14 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   padding: calc(2em + clamp(10px, 2vw, 28px)) var(--profile-bleed) var(--profile-bottom);
   font-family: var(--home-font);
 }
-/* Keep the overview backing behind the photos and let the biography share the page sky. */
-.home-profile::before,
+/* Keep the solid backing inside the wall so the page sky shows wherever the photos end. */
 .profile-wall {
   position: absolute;
   grid-row-end: 2;
   inset: 0 0 calc(0px - var(--summary-gap) - var(--summary-height) - var(--profile-bottom));
   z-index: -1;
   pointer-events: none;
-}
-.home-profile::before {
-  content: "";
   background-color: #f3f7fb;
-}
-.profile-wall {
   --photo-gap: 6px;
   --wall-fade: linear-gradient(90deg,
     #f3f7fb99 max(0px, 50% - 820px), #f3f7fbdd calc(50% - 540px), #f3f7fbec 50%,
@@ -618,8 +612,10 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   .home-experience #experience { margin: 0; }
   .profile-wall {
     --photo-gap: 4px;
-    --wall-fade: linear-gradient(#f3f7fbaa, #f3f7fbcc 68%, #f3f7fb);
-    max-height: clamp(306px, 78vw, 420px);
+    --wall-fade: linear-gradient(#f3f7fbaa, #f3f7fbcc 68%);
+    max-height: 296px;
+    -webkit-mask-image: linear-gradient(#000 76%, transparent);
+    mask-image: linear-gradient(#000 76%, transparent);
   }
   .profile-wall-row { animation-duration: 98s; }
   .profile-wall-row:nth-child(even) { animation-duration: 108s; }
@@ -663,7 +659,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   :root { --home-thumb-width: 80px; --home-row-logo-width: 56px; --home-row-logo-height: 40px; }
 }
 @media print {
-  body::before, .home-profile::before, .profile-wall, .profile-wall-toggle { display: none; }
+  body::before, .profile-wall, .profile-wall-toggle { display: none; }
   .home-profile { margin-inline: 0; padding-inline: 0; overflow: visible; }
   #main { display: block; }
   .experience-tabs { display: none; }
