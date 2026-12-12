@@ -287,20 +287,26 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   grid-template-columns: minmax(0, 1fr);
   margin-inline: calc(-1 * var(--profile-bleed));
   padding: calc(2em + clamp(10px, 2vw, 28px)) var(--profile-bleed) var(--profile-bottom);
-  background-color: #f3f7fb;
   font-family: var(--home-font);
 }
-/* Anchor the wall to the overview so opening the biography leaves all three rows intact. */
+/* Keep the overview backing behind the photos and let the biography share the page sky. */
+.home-profile::before,
 .profile-wall {
-  --photo-gap: 6px;
-  --wall-fade: linear-gradient(90deg,
-    #f3f7fb99 max(0px, 50% - 820px), #f3f7fbdd calc(50% - 540px), #f3f7fbec 50%,
-    #f3f7fbdd calc(50% + 540px), #f3f7fb99 min(100%, 50% + 820px));
   position: absolute;
   grid-row-end: 2;
   inset: 0 0 calc(0px - var(--summary-gap) - var(--summary-height) - var(--profile-bottom));
   z-index: -1;
   pointer-events: none;
+}
+.home-profile::before {
+  content: "";
+  background-color: #f3f7fb;
+}
+.profile-wall {
+  --photo-gap: 6px;
+  --wall-fade: linear-gradient(90deg,
+    #f3f7fb99 max(0px, 50% - 820px), #f3f7fbdd calc(50% - 540px), #f3f7fbec 50%,
+    #f3f7fbdd calc(50% + 540px), #f3f7fb99 min(100%, 50% + 820px));
   display: grid;
   grid-template-columns: 100%;
   grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -657,8 +663,8 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   :root { --home-thumb-width: 80px; --home-row-logo-width: 56px; --home-row-logo-height: 40px; }
 }
 @media print {
-  body::before, .profile-wall, .profile-wall-toggle { display: none; }
-  .home-profile { margin-inline: 0; padding-inline: 0; background: none; overflow: visible; }
+  body::before, .home-profile::before, .profile-wall, .profile-wall-toggle { display: none; }
+  .home-profile { margin-inline: 0; padding-inline: 0; overflow: visible; }
   #main { display: block; }
   .experience-tabs { display: none; }
   .timeline-period[hidden] { display: block; }
