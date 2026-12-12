@@ -1,59 +1,34 @@
 (async function () {
   const wall = document.querySelector('.profile-wall');
-  if (!wall || wall.children.length < 4 || !window.ResizeObserver || !window.IntersectionObserver) return;
+  const rowCount = 3;
+  if (!wall || wall.children.length < rowCount || !window.IntersectionObserver) return;
 
   const toggle = document.querySelector('.profile-wall-toggle');
   // Wait for intrinsic widths so the moving rows don't jump as each photo arrives.
   const images = Array.from(wall.children);
-  wall.classList.add('is-loading');
   await Promise.allSettled(images.map(image => image.decode()));
   const photos = images.filter(image => image.naturalWidth);
-  wall.classList.remove('is-loading');
-  if (photos.length < 4) return;
-  const compact = window.matchMedia('(max-width: 680px)');
-  let sets = [];
+  if (photos.length < rowCount) return;
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
       entry.target.classList.toggle('is-visible', entry.isIntersecting);
     }
   });
 
-  function addRow() {
-    const index = wall.childElementCount;
-    const set = sets[index % sets.length].slice();
-    const cycle = Math.floor(index / sets.length);
-    const offset = cycle * Math.floor(set.length * 0.4);
-    if (cycle % 2) set.reverse();
+  wall.replaceChildren();
+  for (let index = 0; index < rowCount; index++) {
+    const set = photos.filter((_, i) => i % rowCount === index);
     const row = document.createElement('div');
     row.className = 'profile-wall-row';
     row.style.animationDelay = -(index * 2.3) + 's';
-    // Two identical runs, including their trailing gaps, make a seamless half-width loop.
-    for (let i = 0; i < set.length * 2; i++) {
-      row.append(set[(i + offset) % set.length].cloneNode());
+    // Scroll by one copy and keep two more to cover wide screens.
+    row.append(...set);
+    for (let copy = 1; copy < 3; copy++) {
+      row.append(...set.map(photo => photo.cloneNode()));
     }
     wall.append(row);
     visibility.observe(row);
   }
-
-  function layout() {
-    // Shorter loops on phones keep the number of off-screen images down.
-    const groupCount = compact.matches ? 4 : 2;
-    if (sets.length !== groupCount) {
-      const size = photos.length / groupCount;
-      sets = Array.from({ length: groupCount }, (_, i) => photos.slice(i * size, (i + 1) * size));
-      visibility.disconnect();
-      wall.replaceChildren();
-      addRow();
-    }
-    // Grow the wall without restarting the existing rows when the biography opens.
-    const height = wall.firstElementChild.getBoundingClientRect().height;
-    if (!height) return;
-    const count = Math.ceil(wall.clientHeight / height);
-    while (wall.childElementCount < count) addRow();
-  }
-  layout();
-  const resize = new ResizeObserver(layout);
-  resize.observe(wall);
 
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
