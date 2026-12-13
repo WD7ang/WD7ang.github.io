@@ -154,24 +154,6 @@
     "thumbnail": "/images/GroupToM.png",
     "thumbnail_alt": "GroupToM-Bench overview",
     "homepage_authors_html": "<strong>Weidong Tang</strong>, Jierui Li, Yueling Hou, Zihan Mei, Can Zhang, Xinyan Wan, Zhiyuan Liang, Pengfei Zhou†, Yang You, Wangbo Zhao†",
-    "homepage_links": [
-      {
-        "label": "Poster",
-        "url": "/images/GroupToM_poster.pdf"
-      },
-      {
-        "label": "Paper",
-        "url": "https://aclanthology.org/2026.acl-long.1859/"
-      },
-      {
-        "label": "Dataset",
-        "url": "https://huggingface.co/datasets/Twwwd/GroupToM-Bench"
-      },
-      {
-        "label": "Project Page",
-        "url": "https://grouptom-bench-research.almondtoast1024.chatgpt.site/"
-      }
-    ],
     "thumbnail_width": 2115,
     "thumbnail_height": 1006,
     "keyword": "Theory of Mind"
@@ -226,16 +208,6 @@
     "thumbnail": "/images/RDS.png",
     "thumbnail_alt": "Recurrent Dynamic Submodel overview",
     "homepage_authors_html": "<strong>Weidong Tang</strong>, Zhiyuan Liang, Xinyan Wan, Chen Zhu, Zhaopan Xu, Pengfei Zhou, Yan Song, Yang You, Wangbo Zhao†",
-    "homepage_links": [
-      {
-        "label": "Poster",
-        "url": "/images/cvpr_poster.pdf"
-      },
-      {
-        "label": "Paper",
-        "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Tang_Efficient_Video_Object_Segmentation_and_Tracking_with_Recurrent_Dynamic_Submodel_CVPR_2026_paper.html"
-      }
-    ],
     "thumbnail_width": 997,
     "thumbnail_height": 468,
     "keyword": "Dynamic Architecture"
@@ -267,20 +239,6 @@
     "thumbnail": "/images/var-scaling.png",
     "thumbnail_alt": "VAR-Scaling overview",
     "homepage_authors_html": "<strong>Weidong Tang</strong>, Xinyan Wan, Siyu Li, Xiumei Wang†",
-    "homepage_links": [
-      {
-        "label": "Poster",
-        "url": "/images/var_poster.png"
-      },
-      {
-        "label": "Paper",
-        "url": "https://arxiv.org/pdf/2601.07293"
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/WD7ang/VAR-Scaling"
-      }
-    ],
     "thumbnail_width": 693,
     "thumbnail_height": 370,
     "keyword": "Test-Time Scaling"
