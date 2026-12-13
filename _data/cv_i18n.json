@@ -34,8 +34,8 @@
     "services": "Services",
     "team_lead": "AI Lead, Inspur Club",
     "team_lead_full": "AI Team Lead, Xidian-Inspur Club",
-    "leader": "Group Leader (3k)",
-    "leader_full": "Leader, Xidian Graduate Admissions Group (3,000 members)",
+    "leader": "Group Leader",
+    "leader_full": "Leader, Xidian Graduate Admissions Group",
     "present": "Present",
     "link_labels": {}
   },
@@ -86,8 +86,8 @@
     "services": "学生工作与服务",
     "team_lead": "浪潮 AI 团队负责人",
     "team_lead_full": "西电浪潮俱乐部 AI 团队负责人",
-    "leader": "升学群负责人（3千人）",
-    "leader_full": "西电升学经验分享群负责人（3,000 人）",
+    "leader": "升学群负责人",
+    "leader_full": "西电升学经验分享群负责人",
     "present": "至今",
     "link_labels": {
       "Tech Report": "技术报告",

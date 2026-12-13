@@ -311,7 +311,7 @@ News
 ---------------
 <div class="news-box">
   <ul class="news-list">
-    {% for item in site.data.news %}<li><span class="news-date"><em>{{ item.date }}</em></span> 🎉🎉 {{ item.text }}</li>{% endfor %}
+    {% for item in site.data.news %}<li><span class="news-date"><em>{{ item.date }}</em></span> {{ item.text }}</li>{% endfor %}
   </ul>
 </div>
 
@@ -412,7 +412,7 @@ Services
     <img class="service-logo" src="{{ '/images/xidian-admissions-group.png' | relative_url }}" alt="Xidian admissions group logo" width="108" height="60" loading="lazy" decoding="async">
     <div class="service-details">
       <span class="service-title">Leader</span>
-      <span class="service-meta">Xidian Graduate Admissions Experience-Sharing Group (3,000 members)</span>
+      <span class="service-meta">Xidian Graduate Admissions Experience-Sharing Group</span>
     </div>
     <span class="service-date">10/2026 – Present</span>
   </li>
