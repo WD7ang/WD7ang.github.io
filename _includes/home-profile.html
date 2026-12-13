@@ -1,4 +1,6 @@
 {% assign profile = site.author %}
+{% capture profile_background_en %}an undergraduate student at <a href="https://www.xidian.edu.cn/">Xidian University</a> and an incoming Ph.D. student at <a href="https://hkust.edu.hk/">HKUST</a>, where I will be advised by <a href="https://cse.hkust.edu.hk/~songguo/">Prof. Song Guo</a>. I'm also a <strong>founding member and Chief Research Officer (CRO)</strong> of <a href="https://www.cardinal-agi.com/">InfRec</a>.{% endcapture %}
+{% capture profile_research_en %}My research focuses on <strong>multimodal intelligence and AI agents</strong>.{% endcapture %}
 <section class="home-profile" id="about" aria-labelledby="profile-name">
   <div class="profile-wall" aria-hidden="true">
     {% assign photos = site.static_files | where_exp: "photo", "photo.path contains '/images/profile-wall/'" | sort: "name" %}
@@ -11,7 +13,7 @@
       <div><span>Incoming Ph.D. Student</span><a href="https://www.hkpeilab.com/">PEILab@HKUST</a></div>
       <div><span>Chief Research Officer</span><a href="https://www.cardinal-agi.com/">InfRec · Cardinal AI Lab</a></div>
     </div>
-    <p class="profile-intro">I’m an incoming Ph.D. student at <a href="https://www.hkpeilab.com/">PEILab@HKUST</a>, where I’ll be supervised by <a href="https://cse.hkust.edu.hk/~songguo/">Prof. Song GUO</a>. I’m also a <strong>founding member and CRO</strong> of <a href="https://www.cardinal-agi.com/">InfRec</a>. My current research focuses on <strong>multimodal foundation models and agents</strong>. My long-term interests center on the <strong>emergence, application, and integration of intelligence</strong>, spanning <strong>General AI, Human-Centric AI, and AI&nbsp;for&nbsp;BCI</strong>.</p>
+    <p class="profile-intro">I'm {{ profile_background_en }} {{ profile_research_en }}</p>
     <nav class="profile-links" aria-label="Contact and social profiles">
       {% if profile.email %}<a href="mailto:{{ profile.email }}"><i class="profile-icon fas fa-envelope" aria-hidden="true"></i>Email</a>{% endif %}
       {% if profile.googlescholar %}<a href="{{ profile.googlescholar }}"><i class="profile-icon fab fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>{% endif %}
@@ -36,21 +38,17 @@
       </div>
       <section class="profile-language-panel" id="profile-bio-en" role="tabpanel" aria-labelledby="profile-language-en" tabindex="0" lang="en">
         <h4 class="profile-language-heading">English</h4>
-        <p>Hello! I’m <strong>Weidong TANG</strong>, an incoming Ph.D. student at <a href="https://www.hkpeilab.com/">PEILab@HKUST</a>, where I will be supervised by <a href="https://cse.hkust.edu.hk/~songguo/">Prof. Song GUO</a>. I am also a <strong>founding member</strong> and <strong>Chief Research Officer (CRO)</strong> of <a href="https://www.cardinal-agi.com/">InfRec</a>.</p>
-        <p>My long-term research interests center on the <strong>emergence, application, and integration of intelligence</strong>. At this stage, I hope to explore three progressively connected research directions:</p>
-        <p><strong>General AI:</strong> I believe in the potential of scaling revealed by scaling laws. By studying <strong>training data, model architectures, and capability evaluation</strong>, I hope to understand how models learn, what they have learned, and how they can move beyond their current capabilities. My aim is to improve the general intelligence and generalization of large models and enable more advanced intelligence to emerge.</p>
-        <p><strong>Human-Centric AI:</strong> I want to explore how intelligence can better serve people, so that AI can be both an effective productivity tool and a system that understands human emotions, cognition, and social behavior. In particular, I am interested in <strong>AI companionship, social simulation, personalized digital humans, and digital doubles</strong>.</p>
-        <p><strong>AI for BCI:</strong> I hope to use AI to accelerate brain–computer interface research and explore deeper connections between the human brain and machine intelligence. My long-term vision is to explore digital representations of human perception, memory, and subjective experience, ultimately bringing <strong>Braindance</strong> from science fiction into reality.</p>
-        <p>I enjoy exploring the unknown and welcome open dialogue and collaboration across disciplines. Outside research, I like reflecting on philosophical questions about life, and I love cooking. Whether you have an interesting idea, a potential collaboration, or simply want to try my cooking, feel free to <a href="mailto:{{ profile.email }}">get in touch</a>!</p>
+        <p>I'm <strong>Weidong Tang</strong>, {{ profile_background_en }}</p>
+        <p>{{ profile_research_en }} I'm particularly interested in how models perceive the world, understand human behavior, and continuously learn through interaction with their environment.</p>
+        <p>Currently, I study how intelligence emerges in large models, with a focus on <strong>training data, model architectures, and capability evaluation</strong>. In the long run, I hope to explore the connections between machine intelligence and human cognition, with the goal of building AI that better understands human emotions and offers meaningful support and companionship.</p>
+        <p>Outside of research, I enjoy cooking, reading, organizing charitable initiatives, and occasionally writing about life. I'm always happy to <a href="mailto:{{ profile.email }}">exchange ideas</a> or simply chat about life.</p>
       </section>
       <section class="profile-language-panel" id="profile-bio-zh" role="tabpanel" aria-labelledby="profile-language-zh" tabindex="0" lang="zh-CN">
         <h4 class="profile-language-heading">中文</h4>
-        <p>大家好！我是<strong>汤维栋</strong>，即将加入 <a href="https://www.hkpeilab.com/">PEILab@HKUST</a> 攻读博士学位，师从<a href="https://cse.hkust.edu.hk/~songguo/">郭嵩教授</a>。目前，我也是 <a href="https://www.cardinal-agi.com/">InfRec</a> 的<strong>创始成员</strong>，兼任<strong>首席研究官（CRO）</strong>。</p>
-        <p>我的长期研究兴趣围绕<strong>智能的涌现、应用与融合</strong>展开。现阶段，我希望探索三个具有递进关系的研究方向：</p>
-        <p><strong>通用人工智能（General AI）：</strong> 我相信 Scaling Law 所揭示的规模化潜力，希望从<strong>训练数据、模型架构与能力评估</strong>三个维度出发，探索模型如何学习、学到了什么，以及如何突破现有的能力边界，进一步提升大模型的通用智能与泛化能力，推动更高层次智能的涌现。</p>
-        <p><strong>以人为中心的人工智能（Human-Centric AI）：</strong> 我希望探索如何让智能更好地服务于人类，使 AI 不仅是高效的生产力工具，也能够理解人类的情感、认知与社会行为。具体而言，我对 <strong>AI 情感陪伴、社会模拟、个性化数字人及数字分身</strong>等方向感兴趣。</p>
-        <p><strong>人工智能赋能脑机接口（AI for BCI）：</strong> 利用 AI 加速脑机接口研究，探索人类大脑与机器智能之间更深层次的连接。我的长期愿景是探索人类感知、记忆与主观体验的数字化表达，并最终让 <strong>Braindance（超梦）</strong>从科幻想象走向现实。</p>
-        <p>我享受探索未知的过程，也乐于开展开放的跨学科交流与合作。科研之外，我喜欢思考关于人生的哲学问题，也热衷于烹饪。如果你有有趣的想法、潜在的合作机会，或者只是单纯想尝尝我的厨艺，都欢迎随时<a href="mailto:{{ profile.email }}">联系我</a>！</p>
+        <p>我是<strong>汤维栋</strong>，目前就读于<a href="https://www.xidian.edu.cn/">西安电子科技大学</a>，即将前往<a href="https://hkust.edu.hk/">香港科技大学</a>攻读博士学位，师从<a href="https://cse.hkust.edu.hk/~songguo/">郭嵩教授</a>。我也是 <a href="https://www.cardinal-agi.com/">InfRec</a> 的<strong>创始成员兼首席研究官（CRO）</strong>。</p>
+        <p>我的研究主要围绕<strong>多模态智能与智能体</strong>展开。我关心模型如何感知世界、理解人类行为，以及如何在与环境的交互中持续学习。</p>
+        <p>现阶段，我主要从<strong>训练数据、模型架构和能力评估</strong>三个方面探索大模型智能的涌现。长远来看，我希望进一步探索机器智能与人类认知之间的联系，让 AI 更好地理解人的情感，为人们提供有温度的支持与陪伴。</p>
+        <p>科研之外，我喜欢做饭、阅读，也热衷于组织公益项目，偶尔写一些关于生活的随笔。欢迎<a href="mailto:{{ profile.email }}">交流有趣的想法</a>，或是单纯聊聊生活。</p>
       </section>
     </div>
   </details>
