@@ -1,0 +1,7 @@
+{%- if include.links.size > 0 -%}
+<span class="publication-media-links">
+  {% for link in include.links %}
+  <a href="{{ link.url | escape }}" title="{{ link.label | escape }}"><img src="{{ link.logo | relative_url }}" alt="{{ link.label | escape }}" width="18" height="18"></a>
+  {% endfor %}
+</span>
+{%- endif -%}

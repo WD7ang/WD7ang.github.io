@@ -140,36 +140,37 @@ redirect_from:
         max-width: 100%;
     }
 
-    .pub-media-link-label {
+    .publication-media-links {
         display: inline-flex;
-        align-items: center;
-        gap: 4px;
+        gap: 2px;
+        margin-left: 6px;
         vertical-align: middle;
-        white-space: nowrap;
     }
 
-    .page__content .pub-media-link-logo {
+    .publication-media-links a {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+    }
+
+    .page__content .publication-media-links img {
         display: block;
-        flex: 0 0 16px;
-        width: 16px;
-        height: 16px;
         margin: 0;
         border: 0;
         border-radius: 3px;
         object-fit: contain;
     }
 
-    .page__content a:hover .pub-media-link-logo {
+    .page__content .publication-media-links a:hover img {
         box-shadow: none;
+        transform: scale(1.1);
     }
 
-    .pub-resource-links a {
+    .pub-resource-links > a {
         display: inline-block;
         color: var(--home-muted) !important;
-    }
-
-    .pub-resource-links a,
-    .pub-resource-links .pub-media-link-label {
         text-decoration: underline !important;
         text-decoration-color: #aab9c7 !important;
         text-decoration-thickness: 1px !important;
@@ -177,23 +178,13 @@ redirect_from:
         transition: color 160ms ease, text-decoration-color 160ms ease;
     }
 
-    .pub-resource-links a:is(:hover, :focus-visible) {
+    .pub-resource-links > a:is(:hover, :focus-visible) {
         color: #006cce !important;
-    }
-
-    .pub-resource-links a:is(:hover, :focus-visible),
-    .pub-resource-links a:is(:hover, :focus-visible) .pub-media-link-label {
         text-decoration-color: #006cce !important;
         text-decoration-thickness: 2px !important;
     }
 
-    .pub-resource-links .publication-media-links {
-        display: inline-block;
-        max-width: 100%;
-    }
-
-    .pub-resource-links a + a::before,
-    .pub-resource-links a + .publication-media-links > a:first-child::before {
+    .pub-resource-links > a + a::before {
         content: "\00b7";
         display: inline-block;
         margin: 0 6px;
