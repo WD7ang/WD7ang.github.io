@@ -1,18 +1,23 @@
-{% if include.organizers.size > 0 %}
+{% if include.talk.organizers.size > 0 or include.talk.link %}
+<div class="talk-actions">
+  {% if include.talk.organizers.size > 0 %}
   {% if page.cv_language == 'zh' %}{% assign organizers_label = '联合主办' %}{% else %}{% assign organizers_label = 'Co-hosts' %}{% endif %}
   <div class="talk-organizers" role="group" aria-label="{{ organizers_label }}">
     <span class="talk-organizers-label" aria-hidden="true">{{ organizers_label }}</span>
-    {% for organizer in include.organizers %}
-      {% capture organizer_label %}
-        <img alt="" width="24" height="24" src="{{ organizer.logo | relative_url }}">
-        <span>{% include cv-field.html record=organizer key='name' %}</span>
-      {% endcapture %}
+    {% for organizer in include.talk.organizers %}
+      {% capture organizer_name %}{% include cv-field.html record=organizer key='name' %}{% endcapture %}
       {% capture organizer_url %}{% include cv-field.html record=organizer key='url' %}{% endcapture %}
+      {% capture organizer_logo %}<img src="{{ organizer.logo | relative_url }}" alt="{{ organizer_name | escape }}" title="{{ organizer_name | escape }}" width="20" height="20">{% endcapture %}
       {% if organizer_url != empty %}
-        <a class="talk-organizer" href="{{ organizer_url | escape }}">{{ organizer_label }}</a>
+        <a class="talk-organizer" href="{{ organizer_url | escape }}">{{ organizer_logo }}</a>
       {% else %}
-        <span class="talk-organizer">{{ organizer_label }}</span>
+        <span class="talk-organizer">{{ organizer_logo }}</span>
       {% endif %}
     {% endfor %}
   </div>
+  {% endif %}
+  {% if include.talk.link %}
+    <a class="talk-replay" href="{{ include.talk.link | escape }}" lang="zh-CN">{{ include.talk.link_label | default: '回放' | escape }}</a>
+  {% endif %}
+</div>
 {% endif %}

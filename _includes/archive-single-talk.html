@@ -38,7 +38,7 @@
       {% endif %}
       {% if post.venue %}<p class="archive__item-excerpt" itemprop="description">{{post.type}}, {{ post.venue }},  {{post.location}}</p>{% endif %}
       {% if post.excerpt %}<div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>{% endif %}
-      {% include talk-organizers.html organizers=post.organizers %}
+      {% include talk-organizers.html talk=post %}
     </div>
     {% if post.date %}<time class="talk-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %d, %Y' }}</time>{% endif %}
   </article>

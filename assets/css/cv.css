@@ -148,8 +148,6 @@ sup { font-size: .7em; line-height: 0; }
 .cv-talk-list .cv-publication-number { align-self: start; }
 .cv-talk-list .talk-date { margin-inline-start: .75em; }
 .talk-title { color: var(--cv-ink); font-size: 1em; line-height: 1.4; }
-.talk-details { margin-top: 3px; color: var(--cv-muted); font-size: .88em; }
-.talk-details a { text-decoration: underline; text-underline-offset: 2px; }
 .cv-report-list { list-style: none; padding: 0; }
 .cv-report-entry { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; column-gap: 14px; margin-bottom: 12px; }
 .cv-report-entry:last-child { margin-bottom: 0; }
@@ -206,6 +204,10 @@ sup { font-size: .7em; line-height: 0; }
 }
 @media screen and (max-width: 360px) {
   .cv-section-title, .cv-category-title { gap: 8px; letter-spacing: .11em; }
+}
+@media screen and (max-width: 480px) {
+  .cv-talk-list .talk-entry { grid-template-columns: var(--cv-entry-indent) minmax(0, 1fr); }
+  .cv-talk-list .talk-date { grid-column: 2; }
 }
 @page { size: A4; margin: 15mm; }
 @media print {
