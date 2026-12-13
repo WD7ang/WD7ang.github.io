@@ -36,16 +36,17 @@ layout: default
             </header>
           {% endunless %}
 
-          <section class="page__content" itemprop="text">
-            {{ content }}
-            {% include talk-organizers.html talk=page %}
-          </section>
+          {% include talk-organizers.html talk=page %}
         </div>
         {% unless page.header.overlay_color or page.header.overlay_image %}
           {% assign talk_date = page.modified | default: page.date %}
           {% if talk_date %}<time class="talk-date" datetime="{{ talk_date | date: '%Y-%m-%d' }}">{{ talk_date | date: '%B %d, %Y' }}</time>{% endif %}
         {% endunless %}
       </div>
+
+      <section class="page__content talk-content" itemprop="text">
+        {{ content }}
+      </section>
 
       <footer class="page__meta">
         {% if site.data.ui-text[site.locale].meta_label %}

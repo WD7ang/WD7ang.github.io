@@ -55,7 +55,15 @@
   object-fit: contain;
 }
 .talk-organizer[href]:hover img { transform: scale(1.1); }
-.talk-entry .talk-replay {
+.talk-content { margin-top: 1.25em; }
+.talk-content h2 { scroll-margin-top: 5rem; }
+.talk-content p { max-width: 68ch; text-wrap: pretty; }
+.talk-links {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+}
+.talk-links a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
@@ -65,9 +73,9 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.talk-replay:hover { text-decoration-thickness: 2px; }
+.talk-links a:hover { text-decoration-thickness: 2px; }
 .talk-actions a:focus-visible { outline: 2px solid #204967; outline-offset: 2px; }
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 560px) {
   .talk-entry { flex-direction: column; align-items: stretch; row-gap: 5px; }
   .talk-actions { font-size: 13px; gap: 6px 9px; }
   .talk-organizers { gap: 2px; padding-inline: 8px 5px; }
@@ -76,5 +84,5 @@
   .talk-entry { padding-block: 5px; }
   .talk-organizers { gap: 5px; padding: 3px 7px; border-radius: 5px; }
   .talk-organizer, .talk-entry .talk-organizer img { width: 1.5em; height: 1.5em; }
-  .talk-entry .talk-replay { min-height: 0; }
+  .talk-links a { min-height: 0; }
 }

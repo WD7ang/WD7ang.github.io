@@ -17,7 +17,13 @@
   </div>
   {% endif %}
   {% if include.talk.link %}
-    <a class="talk-replay" href="{{ include.talk.link | escape }}" lang="zh-CN">{{ include.talk.link_label | default: '回放' | escape }}</a>
+    <span class="talk-links">
+      <a class="talk-replay" href="{{ include.talk.link | escape }}">{% include cv-field.html record=include.talk key='link_label' %}</a>
+      {% if include.talk.reflections and page.url != include.talk.url %}
+        <span aria-hidden="true">·</span>
+        <a class="talk-reflections" href="{{ include.talk.url | absolute_url }}#reflections{% if page.cv_language == 'zh' %}-zh{% endif %}">{% if page.cv_language == 'zh' %}交流随想{% else %}Reflections{% endif %}</a>
+      {% endif %}
+    </span>
   {% endif %}
 </div>
 {% endif %}
