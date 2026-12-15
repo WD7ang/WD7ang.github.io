@@ -7,7 +7,7 @@
   --home-highlight: #8a3445;
   --home-line: #e1e5e9;
   --home-soft: #f7f9fb;
-  --home-background-opacity: .22;
+  --home-background-opacity: .14;
   --home-nav-offset: 90px;
   --home-gutter: 28px;
   --home-font: "Outfit", "Helvetica Neue", Arial, sans-serif;
@@ -274,7 +274,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 }
 .page__content #news { margin-top: 12px; }
 
-/* The animation stays behind the whole homepage. Only the canvas is faded. */
+/* Keep the sky near 14% behind the text, with stronger color in the gutters. */
 .profile-orbit {
   position: fixed;
   inset: 0;
@@ -296,14 +296,14 @@ body > .profile-orbit canvas {
   body > .profile-orbit canvas {
     --home-background-opacity: .68;
     --orbit-mask: linear-gradient(90deg,
-      #000 calc(50% - 616px), #0006 calc(50% - 550px),
-      #0006 calc(50% + 550px), #000 calc(50% + 616px));
+      #000 calc(50% - 616px), #0003 calc(50% - 550px),
+      #0003 calc(50% + 550px), #000 calc(50% + 616px));
   }
 }
 @media (max-width: 680px) {
   body > .profile-orbit canvas {
-    --home-background-opacity: .54;
-    --orbit-mask: linear-gradient(#000 160px, #0005 336px);
+    --home-background-opacity: .28;
+    --orbit-mask: linear-gradient(#000 160px, #0007 336px);
   }
 }
 .profile-orbit > button {
