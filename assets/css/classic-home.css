@@ -58,8 +58,6 @@ body { color: var(--home-ink); background-color: #fff; isolation: isolate; paddi
 }
 .greedy-nav { background: transparent; }
 .page__content .news-box { background: rgba(247, 249, 251, .8); }
-.page__content .publication-card,
-.page__content .project-card { background: rgba(255, 255, 255, .82); }
 .page__content h1, .page__content h2, .page__content h3 { color: var(--home-accent); }
 .page__content h2, .masthead { border-color: var(--home-line); }
 .greedy-nav .visible-links a { color: var(--home-muted); }
@@ -544,8 +542,18 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
 .publication-category { margin: 0 0 26px; }
 .page__content .publication-category-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 1px solid #718495; color: var(--home-ink); font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -.02em; scroll-margin-top: var(--home-nav-offset); }
 .publication-category-heading > span { color: var(--home-accent); font-size: 14px; font-weight: 400; letter-spacing: 0; }
-.page__content .home-publications .publication-row { margin: 0; padding: 12px 0; border: 0; border-bottom: 1px solid #e8edf2; border-radius: 0; background: transparent; box-shadow: none; transition: none; scroll-margin-top: var(--home-nav-offset); }
-.page__content .home-publications .publication-row:last-child { border-bottom: 0; }
+.page__content :is(.home-publications .publication-row, .project-card) {
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+  scroll-margin-top: var(--home-nav-offset);
+}
+.page__content .home-publications .publication-row:not(:last-child),
+.page__content .project-card:has(+ .project-card) { border-bottom: 1px solid #e8edf2; }
 .page__content .home-publications .publication-row--text > div { grid-template-columns: minmax(0, 1fr); }
 .home-publications .pub-media-rotator { overflow: hidden; border-radius: 6px; }
 .home-publications .pub-card-body { position: relative; }
