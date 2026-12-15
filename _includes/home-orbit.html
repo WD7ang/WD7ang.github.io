@@ -1,0 +1,14 @@
+<div class="profile-orbit" role="group" aria-label="Interactive starry sky / 互动星空">
+  <canvas aria-hidden="true"></canvas>
+  <div class="orbit-controls" hidden>
+    <button type="button" class="orbit-pause">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10m6-10v10"/><path d="m6 4 9 6-9 6Z"/></svg>
+    </button>
+    <button type="button" class="orbit-expand">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/><path d="m5 5 10 10M5 15 15 5"/></svg>
+    </button>
+  </div>
+  <button type="button" class="orbit-traveler" hidden aria-label="Next activity / 切换史蒂夫的活动"></button>
+  <button type="button" class="orbit-signal" hidden aria-label="Receive alien message / 接收外星消息"></button>
+</div>
+<script type="module" src="{{ '/assets/js/orbit/scene.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

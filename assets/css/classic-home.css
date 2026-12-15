@@ -7,7 +7,7 @@
   --home-highlight: #8a3445;
   --home-line: #e1e5e9;
   --home-soft: #f7f9fb;
-  --home-background-opacity: .2;
+  --home-background-opacity: .22;
   --home-nav-offset: 90px;
   --home-gutter: 28px;
   --home-font: "Outfit", "Helvetica Neue", Arial, sans-serif;
@@ -48,15 +48,9 @@ strong, b { font-weight: 600; }
 .page__footer-copyright,
 .page__footer-follow li { font-family: var(--home-font); font-size: 13.5px; line-height: 1.65; }
 body { color: var(--home-ink); background-color: #fff; isolation: isolate; padding-top: 0; }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("../../images/sky.jpg") center / cover no-repeat;
-  opacity: var(--home-background-opacity);
-}
+/* Let the sky's targets respond in the gutters, never above article links. */
+#main { pointer-events: none; }
+#main > * { pointer-events: auto; }
 .masthead {
   background: rgba(255, 255, 255, .88);
   -webkit-backdrop-filter: blur(10px);
@@ -275,42 +269,47 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .home-profile {
   --profile-link: #004eae;
   --profile-link-hover: #003875;
-  --profile-bleed: calc(50vw - 50% + var(--home-gutter));
   --profile-bottom: clamp(18px, 2.5vw, 32px);
-  --orbit-space: clamp(142px, 13vw, 182px);
   --summary-gap: 8px;
   --summary-height: 36px;
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin-inline: calc(-1 * var(--profile-bleed));
-  padding: calc(2em + clamp(10px, 2vw, 28px)) var(--profile-bleed) var(--profile-bottom);
+  padding: calc(2em + clamp(10px, 2vw, 28px)) 0 var(--profile-bottom);
   font-family: var(--home-font);
 }
-@media (min-width: 1420px) {
-  .home-profile { --orbit-space: clamp(96px, 7vw, 130px); }
-}
-/* The sky ends with the folded intro. Opening the bio leaves the horizon in place. */
+
+/* The animation stays behind the whole homepage. Only the canvas is faded. */
 .profile-orbit {
-  position: absolute;
-  grid-row-end: 2;
-  inset: 0 0 calc(0px - var(--summary-gap) - var(--summary-height) - var(--profile-bottom) - var(--orbit-space));
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
 }
 .profile-orbit canvas {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+  display: block;
   width: 100%;
   height: 100%;
   background: linear-gradient(#f6f8fc, #deedfa 60%, #bbd7eb);
 }
-.orbit-controls[hidden], .orbit-controls button[hidden] { display: none; }
-.orbit-controls button {
+body > .profile-orbit canvas {
+  opacity: var(--home-background-opacity);
+  -webkit-mask-image: var(--orbit-mask, none);
+  mask-image: var(--orbit-mask, none);
+}
+@media (min-width: 1260px) {
+  body > .profile-orbit canvas {
+    --home-background-opacity: .68;
+    --orbit-mask: linear-gradient(90deg,
+      #000 calc(50% - 594px), #0006 calc(50% - 532px),
+      #0006 calc(50% + 532px), #000 calc(50% + 594px));
+  }
+}
+@media (max-width: 680px) {
+  body > .profile-orbit canvas {
+    --home-background-opacity: .54;
+    --orbit-mask: linear-gradient(#000 180px, #0005 360px);
+  }
+}
+.profile-orbit > button {
   position: absolute;
-  z-index: 1;
   pointer-events: auto;
   touch-action: manipulation;
   padding: 0;
@@ -319,21 +318,28 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   background: transparent;
   cursor: pointer;
 }
+.orbit-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+.orbit-controls[hidden], .orbit-controls button[hidden] { display: none; }
 .orbit-controls :is(.orbit-pause, .orbit-expand) {
-  top: max(12px, env(safe-area-inset-top));
-  right: calc(100% - 100vw + 16px);
+  position: static;
   display: grid;
   place-items: center;
   width: 34px;
   height: 34px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid #476a892e;
   background: #ffffffaa;
   color: var(--home-accent);
+  cursor: pointer;
 }
-.orbit-controls .orbit-pause { margin-right: 40px; }
-.orbit-controls :is(.orbit-pause, .orbit-expand):hover { background: white; }
-.orbit-controls button:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
+.orbit-controls :is(.orbit-pause, .orbit-expand):hover { background: #e8f2fb; }
+.orbit-controls button:focus-visible, .profile-orbit > button:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
 .orbit-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .orbit-pause path:first-child { stroke-width: 3; }
 .orbit-pause path:last-child { fill: currentColor; }
@@ -352,8 +358,21 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   isolation: isolate;
   background: #e6f1fa;
 }
-.orbit-viewer .profile-orbit { inset: 0; }
-.orbit-viewer .orbit-controls :is(.orbit-pause, .orbit-expand) { right: max(16px, env(safe-area-inset-right)); }
+.orbit-viewer .profile-orbit { position: absolute; z-index: auto; }
+.orbit-viewer .orbit-controls {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+}
+@media (min-width: 1024px) {
+  .masthead .orbit-controls { order: 1; }
+}
+@media (max-width: 370px) {
+  .masthead--all-links .greedy-nav { column-gap: 6px; }
+  .masthead--all-links .home-nav-brand { font-size: 13px; }
+  .masthead .orbit-controls { gap: 4px; }
+  .masthead .orbit-controls button { width: 30px; height: 30px; }
+}
 html:has(.orbit-viewer[open]) { overflow: hidden; }
 .profile-overview {
   display: grid;
@@ -434,7 +453,6 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
 .profile-details > summary {
   display: inline-flex;
   align-items: center;
-  margin-bottom: var(--orbit-space);
   min-height: var(--summary-height);
   color: var(--home-accent);
   font-size: 12.5px;
@@ -571,10 +589,6 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
   }
   .page__content h2 { font-size: 23px; margin-top: 28px; margin-bottom: 14px; }
   .home-experience #experience { margin: 0; }
-  .home-profile { --orbit-space: 0px; --orbit-height: 372px; }
-  .profile-orbit { height: var(--orbit-height); bottom: auto; }
-  .home-profile .profile-photo { margin-bottom: calc(var(--orbit-height) - 282px); }
-  .orbit-controls :is(.orbit-pause, .orbit-expand) { right: calc(12px + var(--home-gutter)); }
   .profile-overview {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "photo" "name" "roles" "intro" "links";
@@ -615,9 +629,7 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
   :root { --home-thumb-width: 80px; --home-row-logo-width: 56px; --home-row-logo-height: 40px; }
 }
 @media print {
-  body::before, .profile-orbit, .orbit-viewer { display: none; }
-  .home-profile { --orbit-space: 0px; margin-inline: 0; padding-inline: 0; overflow: visible; }
-  .home-profile .profile-photo { margin-bottom: 0; }
+  .profile-orbit, .orbit-controls, .orbit-viewer { display: none; }
   #main { display: block; }
   .experience-tabs { display: none; }
   .timeline-period[hidden] { display: block; }

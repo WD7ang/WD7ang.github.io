@@ -6,13 +6,13 @@ import { drawSignal } from './signal.js';
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
 const point = (x, y, r) => ({ x, y, r });
 
-// Leave the middle of the banner free for the intro, and use its side margins
-// for the planets. In the expanded view the composition can use the whole sky.
-function compose(w, h, expanded, profile) {
-  const compact = matchMedia('(max-width: 680px)').matches;
+// The unobstructed view keeps the original panorama. For the page background,
+// place the character and the signal in the gutters when there is room.
+function compose(w, h, expanded) {
+  const compact = w <= 680;
+  const portrait = w < h * .86;
+  const scale = portrait ? w : Math.min(h, w * .62);
   if (expanded) {
-    const portrait = w < h * .86;
-    const scale = portrait ? w : Math.min(h, w * .62);
     return {
       compact,
       earth: point(w * (portrait ? .25 : .125), h - scale * .34, w * (portrait ? .68 : .32)),
@@ -27,31 +27,28 @@ function compose(w, h, expanded, profile) {
   if (compact) {
     return {
       compact,
-      earth: point(w * .18, h - 62, w * .38),
-      actor: clamp(w * .165, 54, 82),
-      saturn: point(w * .825, h * .44, w * .056),
-      blue: point(w * .147, h * .24, w * .049),
-      galaxy: point(w * .765, h - 35, w * .18),
-      unit: clamp(w / 214, 1.55, 2.4)
+      earth: point(w * .16, h - scale * .21, w * .55),
+      actor: Math.min(98, scale * .205),
+      saturn: point(w * .84, Math.min(h * .345, 275), scale * .064),
+      blue: point(w * .14, Math.min(h * .2, 162), scale * .061),
+      galaxy: point(w * .81, h - scale * .2, w * .18),
+      unit: Math.min(2, w * .00395)
     };
   }
-  const side = profile.left;
-  const wide = matchMedia('(min-width: 1420px)').matches;
-  const actor = wide ? clamp(side * .46, 76, 132) : clamp(w * .065, 63, 92);
-  const depth = wide ? Math.min(160, w * .078) : clamp(w * .075, 70, 106);
-  const blue = wide
-    ? point(w - side * .55 - 16, h * .245, Math.min(68, side * .173))
-    : point(profile.photo - clamp((w - 630) * .25, 50, 146), w < 840 ? 66 : 102,
-      clamp((w - 630) * .105, 16, 46));
+  const margin = (w - 1120) / 2;
+  const wide = margin >= 70;
+  const inset = clamp(margin / 2, 43, w * .125);
   return {
-    compact,
-    earth: point(wide ? Math.min(w * .125, side * .52) : w * .133, h - depth, w * .304),
-    actor,
-    saturn: point(w * .565, h - (wide ? 116 : 125), clamp(w * .048, 41, 72)),
-    blue,
-    terra: wide && point(side * .68, h * .324, h * .026),
-    galaxy: point(w * .825, h - (wide && side > 310 ? 100 : 58), w * .111),
-    unit: clamp(w / 510, 2, 3.6)
+    compact, wide,
+    earth: point(wide ? inset : w * .14, h - scale * .295, w * .32),
+    actor: wide ? Math.min(scale * .225, clamp(margin * .56, 50, 186)) : Math.min(119, scale * .17),
+    saturn: point(w * .61, h * .5, scale * .126),
+    blue: wide
+      ? point(w - inset, h * .23, Math.min(scale * .086, Math.max(20, margin * .215)))
+      : point(w * .597, Math.min(171, h * .21), scale * .056),
+    terra: point(wide ? inset : w * .25, h * .365, scale * .026),
+    galaxy: point(wide ? w - inset : w * .835, h * .715, w * .126),
+    unit: wide ? clamp(margin / 75, 1.14, 4) : 2.4
   };
 }
 
@@ -73,7 +70,8 @@ function start(stage) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const home = stage.parentNode;
-  const intro = home.querySelector('.profile-overview');
+  const controls = stage.querySelector('.orbit-controls');
+  const menu = document.querySelector('.home-nav-toggle');
   const pause = stage.querySelector('.orbit-pause');
   const expand = stage.querySelector('.orbit-expand');
   const traveler = stage.querySelector('.orbit-traveler');
@@ -87,12 +85,11 @@ function start(stage) {
   let paused = motion.matches;
   let time = 0, activityTime = pose;
   let message = 0, received = paused ? -2 : 2.5;
-  let visible = false, frame = 0, last = 0;
+  let frame = 0, last = 0;
   let width, height, layout;
 
   function draw() {
-    if (!layout || !visible || document.hidden) return;
-    // Skip texture generation for visitors who land directly on a paper.
+    if (!layout || document.hidden) return;
     sky ??= createSky();
     earth ??= createEarth();
     const { earth: globe, actor, galaxy, unit } = layout;
@@ -115,31 +112,18 @@ function start(stage) {
   function resize() {
     const rect = stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const bounds = intro.getBoundingClientRect();
     width = rect.width;
     height = rect.height;
-    const dpi = Math.min(devicePixelRatio, 2, Math.sqrt(3600000 / (width * height)));
+    const pixels = viewer.open ? 3600000 : 2400000;
+    const dpi = Math.min(devicePixelRatio, 2, Math.sqrt(pixels / (width * height)));
     canvas.width = Math.round(width * dpi);
     canvas.height = Math.round(height * dpi);
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-    const profile = {
-      left: bounds.left - rect.left,
-      right: bounds.right - rect.left,
-      photo: intro.querySelector('.profile-photo').getBoundingClientRect().left - rect.left
-    };
-    layout = compose(width, height, viewer.open, profile);
-    const { actor, earth, galaxy, unit, compact } = layout;
+    layout = compose(width, height, viewer.open);
+    const { actor, earth, galaxy, unit } = layout;
+    traveler.hidden = signal.hidden = !viewer.open && !layout.wide;
     target(traveler, earth.x, earth.y - actor * .47, actor * 1.59, actor * 1.2);
     target(signal, galaxy.x, galaxy.y - 10 * unit, 69 * unit, 38 * unit);
-    if (!viewer.open) {
-      const x = compact ? width / 2 : (profile.left + profile.right) / 2 - 135;
-      const y = compact ? 220 : 225;
-      const haze = ctx.createRadialGradient(x, y, 0, x, y, compact ? 150 : 575);
-      haze.addColorStop(0, '#f6faffa6');
-      haze.addColorStop(.68, '#f6faff55');
-      haze.addColorStop(1, '#f6faff00');
-      layout.haze = haze;
-    }
     draw();
   }
 
@@ -147,7 +131,7 @@ function start(stage) {
     frame = requestAnimationFrame(tick);
     if (!last) last = now;
     const elapsed = now - last;
-    if (elapsed < 1000 / 30 - .5) return;
+    if (elapsed < 1000 / (viewer.open ? 30 : 24) - .5) return;
     last = now;
     const delta = Math.min(.1, elapsed / 1000);
     time += delta;
@@ -162,9 +146,9 @@ function start(stage) {
   function update() {
     cancelAnimationFrame(frame);
     last = 0;
-    if (!paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!paused && !document.hidden) frame = requestAnimationFrame(tick);
     label(pause, paused ? 'Play animation / 播放动画' : 'Pause animation / 暂停动画', paused);
-    label(expand, viewer.open ? 'Close / 关闭星空' : 'Expand sky / 放大星空', viewer.open);
+    label(expand, viewer.open ? 'Back to homepage / 返回主页' : 'View sky / 单独欣赏星空', viewer.open);
   }
 
   traveler.title = traveler.getAttribute('aria-label');
@@ -187,6 +171,7 @@ function start(stage) {
   expand.addEventListener('click', () => {
     if (viewer.open) return viewer.close();
     document.body.append(viewer);
+    stage.prepend(controls);
     viewer.append(stage);
     viewer.showModal();
     update();
@@ -194,6 +179,7 @@ function start(stage) {
     expand.focus({ preventScroll: true });
   });
   viewer.addEventListener('close', () => {
+    menu.before(controls);
     home.prepend(stage);
     viewer.remove();
     update();
@@ -209,14 +195,10 @@ function start(stage) {
     update();
     if (!document.hidden) draw();
   });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    update();
-    if (visible) draw();
-  }).observe(stage);
   new ResizeObserver(resize).observe(stage);
   update();
-  stage.querySelector('.orbit-controls').hidden = false;
+  menu.before(controls);
+  controls.hidden = false;
 }
 
 const stage = document.querySelector('.profile-orbit');

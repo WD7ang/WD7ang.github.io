@@ -282,10 +282,6 @@ export function createSky() {
       ctx.drawImage(glimmer, x * width - d / 2, y * height - d / 2, d, d);
     }
     ctx.globalAlpha = 1;
-    if (layout.haze) {
-      ctx.fillStyle = layout.haze;
-      ctx.fillRect(0, 0, width, height);
-    }
     meteor(ctx, glimmer, time, width, height);
 
     function ball(image, x, y, r) {

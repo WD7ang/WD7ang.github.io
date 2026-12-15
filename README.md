@@ -56,8 +56,7 @@ bundle exec jekyll serve
 | 独立 CV 页面框架 | `_layouts/cv-reference.html` |
 | 下载版 CV（英文 / 中文） | `images/cv.pdf` / `images/cv-zh.pdf` |
 | 头像 | `images/wx.jpg` |
-| 首页互动星空、地球、人物与外星消息 | `_includes/home-profile.html` / `assets/js/orbit/` |
-| 主页半透明天空背景 | `images/sky.jpg` |
+| 首页全屏星空、地球、人物与外星消息 | `_includes/home-orbit.html` / `assets/js/orbit/` |
 | InfRec 经历卡片 Logo（仅鸟形图案） | `images/InfRec.png` |
 | GitHub stars 缓存、Scholar citations | `_data/profile_stats.json` |
 | 独立统计徽章的指定显示值（CV 不显示徽章） | `_data/cv_stats.json` |
@@ -68,9 +67,9 @@ bundle exec jekyll serve
 
 照片在首页使用圆角头像框。CV 网页和下载版不显示个人照片。原始图片没有被裁剪或修改。
 
-首页顶部的星空由 Canvas 实时绘制。点击史蒂夫切换活动，点击右下星系接收外星消息。右上角可以暂停或放大，按 Esc 退出放大视图。启用系统的减少动态效果选项时，动画默认暂停。详细介绍展开后，星空区域保持原有高度。
+首页的 Canvas 星空固定在整个视口，滚动页面或展开详细介绍时保持原位。导航栏可以暂停动画或单独欣赏星空，按 Esc 或点击右上角关闭按钮返回。宽屏下可在正文两侧点击史蒂夫切换活动、点击星系接收外星消息。窄屏下请先打开独立星空视图，以免误触正文链接。
 
-详细介绍和主页其余区域沿用 `sky.jpg`，由 `classic-home.css` 中的 `--home-background-opacity` 控制背景透明度。打印时隐藏背景和动画。
+在 `assets/css/classic-home.css` 中调整 `--home-background-opacity` 和 `--orbit-mask`，可以分别控制动画的整体不透明度和正文区域的淡化程度。独立视图显示原色。系统启用减少动态效果时默认暂停，打印时隐藏背景和控件。
 
 CV 顶部主页链接显示 `wd7ang.github.io`，GitHub 和 Google Scholar 均使用图标与文字链接，不显示 stars、citations 徽章或手机号。CV 不输出自动统计配置，也不请求统计接口。`_data/cv_stats.json` 保留历史指定值；其中 GitHub stars 52 仍供独立 `/images/github-stars.svg` 使用，CV 不显示该数值。
 
