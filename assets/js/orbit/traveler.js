@@ -10,26 +10,40 @@ const ease = x => {
 
 // Activity time stops during a conversation. The greeting and the objects
 // that keep moving (fire, steam) use the independent sky clock.
-export const REPLY_DELAY = 1.72;
-const quiet = { look: 0, putDown: 0, lift: 0, sway: 0, pitch: 0, facing: 1, talk: 0, age: 0 };
+const quiet = {
+  look: 0, putDown: 0, lift: 0, sway: 0, pitch: 0, facing: 1,
+  talk: false, nod: 0, answer: 0, beat: 0, age: 0
+};
 
 export function greeting(time, visit, placement, layout) {
   if (!visit) return quiet;
   const { earth, actor } = layout;
-  const age = time - visit.start, left = visit.end - time;
-  const dx = placement.x - (placement.stacked ? 0 : 23.5 * placement.unit) - (earth.x - .15 * actor);
-  const dy = earth.y - actor * .7 - placement.y;
-  // A tap can bring in the next guest before the previous wave has ended.
-  const from = visit.from || quiet;
-  const look = mix(from.look, 1, ease((age - .28) / .55)) * ease((left - .16) / .55);
-  const putDown = mix(from.putDown, 1, ease((age - .14) / .57)) * ease((left - .08) / .58);
-  const lift = from.lift * (1 - ease(age / .58)) +
-    ease((age - .78) / .62) * ease((Math.min(4.05 - age, left - .73)) / .56);
-  const sway = mix(from.sway, sin((age - 1.36) * 8.7), ease(age / .47));
-  const pitch = mix(from.pitch, Math.max(-.65, dy / Math.max(1, Math.hypot(dx, dy))), ease(age / .5));
-  const talk = age > REPLY_DELAY && age < REPLY_DELAY + 1.1 && sin((age - REPLY_DELAY) * 17) > 0;
-  const facing = age < .26 ? from.facing : dx < 0 ? -1 : 1;
-  return { look, putDown, lift, sway, pitch, facing, talk, age };
+  const { dock, leave, turns, from = quiet } = visit;
+  const age = time - dock, left = leave - time;
+  const dx = placement.ship.x - (earth.x - .15 * actor);
+  const dy = earth.y - actor * .7 - placement.ship.y;
+  const pitch = Math.max(-.65, dy / Math.max(1, Math.hypot(dx, dy)));
+  const facing = Math.max(-1, Math.min(1, dx / Math.max(actor, .36 * Math.abs(dy))));
+  // Track the approaching cockpit. Lower the hand before the first reply
+  // so it's free for the brush, the ladle or the strings.
+  const blend = ease((time - visit.start) / .43);
+  const look = mix(from.look, ease((age + .3) / .58) * ease((left + .59) / .54), blend);
+  const putDown = mix(from.putDown, ease((age + .25) / .57) * ease((left + .63) / .57), blend);
+  const lift = mix(from.lift, ease((age - .2) / .46) * ease((turns[1].at - age) / .47), blend);
+  const sway = mix(from.sway, sin((age - .58) * 10.8), blend);
+
+  let i = 0;
+  while (i + 1 < turns.length && turns[i + 1].at <= age) i++;
+  const elapsed = age - turns[i].at;
+  const end = turns[i + 1]?.at ?? leave - dock;
+  const phase = time >= leave ? 1 : ease(elapsed / (end - turns[i].at));
+  const speaking = turns[i].speaker === 'me';
+  const beat = speaking && phase < 1 ? phase : 0;
+  const answer = sin(beat * PI);
+  const talk = answer > .07 && sin(elapsed * 18) > 0;
+  const nod = speaking ? -.09 * answer : .17 * sin(PI * ease((phase - .27) / .61));
+  return { look, putDown, lift, sway, pitch: mix(from.pitch, pitch, blend),
+    facing: mix(from.facing, facing, blend), talk, nod, answer, beat, age };
 }
 
 const wood = ['#ba6d35', '#774128', '#f9be76'];
@@ -84,27 +98,39 @@ function bar(c, x, y, endX, endY, width, colors) {
 }
 
 function head(c, t, x, y, tilt, greeting) {
-  const { look, pitch, facing, age, talk } = greeting;
+  const { look, pitch, facing, age, talk, nod } = greeting;
+  // Turn through a front view instead of flipping the face when a ship
+  // crosses overhead. The visible widths of the side and front add to 12.5.
+  const yaw = mix(1, facing, look);
+  const side = Math.abs(yaw);
+  const front = (12.5 - side * 3.6) / 8.9;
+  const depth = side / front;
   c.save();
-  c.translate(x + facing * look * 1.15, y - .35 * look);
-  if (facing < 0 && look > .5) c.scale(-1, 1);
-  c.rotate(mix(tilt, -.21 - .24 * pitch + .035 * sin(age * 6), look));
-  c.scale(1, 1.1);
+  c.translate(x + yaw * look * 1.15, y - .35 * look + 2.45 * nod);
+  c.rotate(mix(tilt, facing * (-.21 - .24 * pitch + nod + .028 * sin(age * 5)), look));
+  c.scale(yaw < 0 ? -1 : 1, 1.1);
+  c.translate(2.15 * side, 0);
+  c.scale(front, 1);
+  c.translate(-2.15, 0);
   // Weidong's swept-back hair, high forehead and long side locks.
-  block(c, -2.3, -7.6, 8.9, 7.6, 3.6, skin);
+  block(c, -2.3, -7.6, 8.9, 7.6, 3.6 * depth, skin);
   rect(c, '#ffc79f', -1.4, -6.5, 8, 5.5);
   rect(c, '#ffd8ad', 4.25, -6.55, 2, 1.6);
   rect(c, '#ffe0b5', 6.15, -5.4, .45, 4.75);
   rect(c, '#ea9c7c', -2.3, -2.7, 1.35, 2.35);
   rect(c, '#e69d7f', -1.25, -2.5, 1.65, .55);
   rect(c, '#f1ab8b', 4.6, -2.55, 1.55, .55);
-  block(c, -2.7, -8.2, 9.5, 1.85, 3.8, hair);
-  block(c, -.45, -8.95, 6.25, 1.3, 3.35, hair);
+  block(c, -2.7, -8.2, 9.5, 1.85, 3.8 * depth, hair);
+  block(c, -.975 + .525 * side, -8.95, 6.25, 1.3, 3.35 * depth, hair);
   rect(c, '#393844', .4, -8.95, 4.5, .45);
   rect(c, '#141a25', -.45, -6.85, 5.65, .54);
   rect(c, '#3d3a42', 5.8, -8.2, 1, 1.3);
   rect(c, hair[0], 5.95, -6.55, .85, 1.45);
-  block(c, -2.7, -7.45, 1.9, 1.6, 3.9, hair);
+  block(c, -2.7, -7.45, 1.25 + .65 * side, 1.6, 3.9 * depth, hair);
+  c.save();
+  c.translate(-2.3, 0);
+  c.scale(depth, 1);
+  c.translate(2.3, 0);
   rect(c, hair[1], -6.6, -7, 4.45, 4.15);
   rect(c, hair[0], -6.3, -6.7, 1.4, 2.5);
   rect(c, hair[1], -6.27, -4, 1.6, 2.8);
@@ -112,17 +138,18 @@ function head(c, t, x, y, tilt, greeting) {
   rect(c, hair[0], -2.72, -6.6, 1.25, 2.65);
   block(c, -4.13, -3.8, 1.35, 1.95, .75, skin);
   rect(c, '#c67c67', -3.95, -3.32, .77, .87);
+  c.restore();
   rect(c, '#df9273', 1.92, -2.7, 1.1, .55);
   rect(c, '#ffdbaf', 2.42, -3.04, .6, .4);
   rect(c, '#9d5146', 1.28, -1.38, 2.32, talk ? .95 : .47);
   rect(c, '#b36452', 3.6, -1.62, .46, .45);
   if (look > .6) rect(c, '#b36452', .84, -1.62, .46, .45);
-  const blink = look > .25 ? (age + .9) % 3.2 < .12 : (t + .49) % 3.2 < .14;
+  const blink = look > .25 ? (age + 1.18) % 3.17 < .12 : (t + .49) % 3.2 < .14;
   for (const eye of [-1.05, 3.42]) {
     rect(c, '#4a3432', eye, -4.85 - .34 * look, 2.2, .45);
     if (blink) rect(c, '#392930', eye, -3.35, 2.1, .32);
     else {
-      const iris = mix(eye < 0 ? .78 : .46, .98 - .44 * pitch, look) + eye;
+      const iris = mix(eye < 0 ? .78 : .46, .48 + side * (.5 - .44 * pitch), look) + eye;
       const up = .32 * look * pitch;
       rect(c, '#fff9e9', eye, -3.93 - up, 2.14, 1 + up);
       rect(c, '#2b2227', iris, -4 - up, 1.18, 1.16);
@@ -242,10 +269,10 @@ function painting(c, t, greeting) {
     rect(c, color, 5.8 + i * 1.75, -13.85, 1.45, 1.15);
   }
   // Rest the brush on the palette before lifting the painting hand.
-  const { putDown } = greeting;
-  const hand = mix(5.65 + (x - 15.6) * .3, 4.2, putDown);
-  const palm = mix(-17.2 + (y + 20) * .53, -14.5, putDown);
-  const tipX = mix(x, 14, putDown), tipY = mix(y, -13.35, putDown);
+  const { putDown, answer } = greeting;
+  const hand = mix(5.65 + (x - 15.6) * .3, 4.2, putDown) + answer * .65;
+  const palm = mix(-17.2 + (y + 20) * .53, -14.5, putDown) - answer * 2.1;
+  const tipX = mix(x, 14, putDown), tipY = mix(y, -13.35, putDown) - answer * 5.3;
   arm(c, -3.9 + .18 * (x - 14) * (1 - putDown), -21.1, hand, palm, 1, greeting);
   bar(c, hand - 1.1, palm + .25, tipX, tipY, .9, leather);
   bar(c, mix(tipX, hand, .19), mix(tipY, palm, .19), tipX, tipY, 1.3, boot);
@@ -263,7 +290,8 @@ function hiking(c, t, greeting) {
   const far = Math.max(0, -cos(stride)) * walking;
   leg(c, 1.7, y, 1.7 - 5 * swing, -.7 - 2.9 * far, far * 2);
   leg(c, -1.7, y, -1.7 + 5 * swing, -2.9 * near, near * 2);
-  arm(c, 4, y - 9.4, 5.5 + 4 * swing, y - 1.4 - 2.3 * greeting.putDown, -1);
+  const lean = greeting.answer * 1.45;
+  arm(c, 4, y - 9.4, 5.5 + 4 * swing + lean, y - 1.4 - 2.3 * greeting.putDown, -1);
   // Bound bedroll and leather pack.
   c.save();
   c.translate(-5, y + .27 * sin(stride * 2));
@@ -276,10 +304,10 @@ function hiking(c, t, greeting) {
   rect(c, '#67412d', -2.6, -14, 1.35, 3.35);
   c.restore();
   body(c, t, y, -.22 + .12 * sin(t * 2.1), .12 * walking, greeting);
-  const gripX = 2.5 - 4.2 * swing + 3 * greeting.putDown;
+  const gripX = 2.5 - 4.2 * swing + 3 * greeting.putDown + lean;
   const gripY = y - 3.7 - 1.7 * Math.max(0, -swing);
   arm(c, -2.8, y - 9.6, gripX, gripY, 1, greeting);
-  bar(c, gripX + 1.35, gripY - 3.4, gripX - .9 - 2.5 * swing, -.15 - 2.7 * far, 1.05, wood);
+  bar(c, gripX + 1.35, gripY - 3.4, gripX - .9 - 2.5 * swing - lean, -.15 - 2.7 * far, 1.05, wood);
   block(c, gripX + 1.1, gripY - 3.5, 1, 2.5, .7, leather);
 }
 
@@ -310,14 +338,25 @@ function cooking(c, t, greeting, clock) {
   }
   standing(c, t, .12 + .06 * sin(t * 4), 6.9, -11.5, .095, greeting);
   const stir = t * 4;
-  const x = mix(5.75 + 1.15 * sin(stir), 8.45, greeting.putDown);
-  const y = mix(-17 + 1.3 * cos(stir), -15, greeting.putDown);
+  // Offer a ladleful while answering. Steam continues on the sky clock.
+  const x = mix(5.75 + 1.15 * sin(stir), 8.45, greeting.putDown) - 1.45 * greeting.answer;
+  const y = mix(-17 + 1.3 * cos(stir), -15, greeting.putDown) - 2.4 * greeting.answer;
   arm(c, -3.4, -21, x, y, 1, greeting);
-  bar(c, x - 2.5, y - 2.7, mix(15.55 + 3 * sin(stir), 14, greeting.putDown), -13.25, 1.35, wood);
+  const tipX = mix(15.55 + 3 * sin(stir), 14, greeting.putDown);
+  const tipY = -13.25 - 4.6 * greeting.answer;
+  bar(c, x - 2.5, y - 2.7, tipX, tipY, 1.35, wood);
+  if (greeting.answer > 0) {
+    c.save();
+    c.globalAlpha *= ease(greeting.answer * 3);
+    block(c, tipX - .5, tipY - .65, 3.55, 1.7, .7, wood);
+    rect(c, '#ffbd42', tipX, tipY - .82, 2.2, .6);
+    c.restore();
+  }
 }
 
 function music(c, t, greeting) {
-  const beat = t * 9;
+  // Two strokes in each reply. All rotations return to the held chord.
+  const beat = t * 9 + greeting.beat * 4 * PI;
   const bob = .52 * sin(beat * .5);
   standing(c, t, -.025 + bob * .26, 11, -16.6 + bob, 0, greeting);
   // Guitar body, fretboard and strings share the same rocking transform.
@@ -340,13 +379,13 @@ function music(c, t, greeting) {
   oval(c, '#663b2a', 2.7, 0, 1.9, 2.1);
   oval(c, '#311e28', 2.7, 0, 1.5, 1.7);
   for (let j = -1; j <= 1; j++) rect(c, '#ffedb5', -2.6, j * .55, 20, .17);
-  block(c, 10 + .7 * cos(beat / 4), -.65, 2.4, 2.9, .7, skin);
+  block(c, 10 + .7 * cos(t * 2.25 + greeting.beat * 2 * PI), -.65, 2.4, 2.9, .7, skin);
   c.restore();
   arm(c, -4.15, -21.6, 1.55 + .5 * cos(beat), -13.62 + 1.55 * sin(beat), 1, greeting);
   for (let i = 0; i < 2; i++) {
-    const u = (t / 2.1 + i / 2) % 1;
+    const u = (t / 2.1 + i / 2 + greeting.beat) % 1;
     c.save();
-    c.globalAlpha *= Math.min(1, 6 * sin(u * PI)) * (1 - greeting.putDown);
+    c.globalAlpha *= Math.min(1, 6 * sin(u * PI)) * mix(1, greeting.answer, greeting.putDown);
     c.translate(16 + 7.5 * u + 3.1 * sin(u * 9), -21 - 13 * u);
     c.rotate(.2 * sin(10 * u));
     const color = i ? '#385374' : '#29717c';
@@ -382,7 +421,7 @@ function studying(c, t, greeting) {
     block(c, x - .78, y - 2.7, 3.95, 2.65, 1.6, boot);
     bar(c, 1.8 - i * 4, y - 9.5, x + 2, y - 8.5, 4.3, pants);
   }
-  const lower = greeting.putDown * 3;
+  const lower = greeting.putDown * 3 - greeting.answer * 2.6;
   arm(c, 4.7, -20, 13.4, -15 + lower);
   body(c, t, -10.5, .14 + .07 * sin(t * 3), .08 * (1 - greeting.look), greeting);
   // Turn a page from right to left, tilting around the book's spine.
@@ -413,7 +452,8 @@ function resting(c, t, greeting) {
   c.translate(6, 0);
   shadow(c, -8, 18);
   for (let i = 0; i < 2; i++) {
-    const rise = 1.5 * (1 + sin(t * 2.7 + i * PI)) * (1 - greeting.putDown);
+    const rise = 1.5 * (1 + sin(t * 2.7 + i * PI)) * (1 - greeting.putDown)
+      + greeting.answer * (1 + sin(greeting.beat * 2 * PI + i * PI));
     const y = -4 + i * 1.5;
     bar(c, -21, y - rise, -10, y, 4.3, pants);
     block(c, -22, y - rise - 2, 2.8, 4, 1, boot);

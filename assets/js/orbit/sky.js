@@ -425,10 +425,6 @@ export function createSky() {
     nebula(width * .93, height * .359, scale * .076, .8, .91, mist, .63);
     nebula(width * .305, height * .524, scale * .096, -.56, .74, blush, .33);
     nebula(width * .741, height * .588, scale * .051, -.69, .75);
-    if (layout.beacon) {
-      const { x, y, r, angle, opacity } = layout.beacon;
-      nebula(x, y, r, angle, opacity);
-    }
     for (const [x, y, size, phase, speed] of twinkles) {
       const d = size * Math.min(1, height / 470);
       ctx.globalAlpha = .54 + .44 * Math.sin(speed * time + phase);
