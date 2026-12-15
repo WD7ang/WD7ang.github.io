@@ -267,12 +267,12 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .home-profile {
   --profile-link: #004eae;
   --profile-link-hover: #003875;
-  --profile-bottom: clamp(18px, 2.5vw, 32px);
   --summary-gap: 8px;
   --summary-height: 36px;
-  padding: calc(2em + clamp(10px, 2vw, 28px)) 0 var(--profile-bottom);
+  padding: calc(2em + clamp(10px, 2vw, 28px)) 0 0;
   font-family: var(--home-font);
 }
+.page__content #news { margin-top: 12px; }
 
 /* The animation stays behind the whole homepage. Only the canvas is faded. */
 .profile-orbit {
@@ -474,7 +474,7 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
 .profile-details > summary span { font-size: inherit; font-weight: 400; }
 .profile-details > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .home-profile :is(summary, a, button):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
-.profile-bio { padding-top: var(--profile-bottom); font-size: 15px; line-height: 1.75; }
+.profile-bio { padding: var(--summary-gap) 0 12px; font-size: 15px; line-height: 1.75; }
 .profile-language-tabs { display: flex; gap: 20px; width: fit-content; margin-bottom: 14px; border-bottom: 1px solid #cad5de; }
 .profile-language-tab { min-height: 40px; margin: 0 0 -1px; padding: 7px 2px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--home-muted); background: transparent; font: inherit; cursor: pointer; }
 .profile-language-tab[aria-selected="true"] { color: var(--profile-link); border-bottom-color: currentColor; font-weight: 600; }
