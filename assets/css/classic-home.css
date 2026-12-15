@@ -298,14 +298,14 @@ body > .profile-orbit canvas {
   body > .profile-orbit canvas {
     --home-background-opacity: .68;
     --orbit-mask: linear-gradient(90deg,
-      #000 calc(50% - 594px), #0006 calc(50% - 532px),
-      #0006 calc(50% + 532px), #000 calc(50% + 594px));
+      #000 calc(50% - 616px), #0006 calc(50% - 550px),
+      #0006 calc(50% + 550px), #000 calc(50% + 616px));
   }
 }
 @media (max-width: 680px) {
   body > .profile-orbit canvas {
     --home-background-opacity: .54;
-    --orbit-mask: linear-gradient(#000 180px, #0005 360px);
+    --orbit-mask: linear-gradient(#000 160px, #0005 336px);
   }
 }
 .profile-orbit > button {
@@ -359,6 +359,9 @@ body > .profile-orbit canvas {
   background: #e6f1fa;
 }
 .orbit-viewer .profile-orbit { position: absolute; z-index: auto; }
+.orbit-viewer .orbit-earth { cursor: grab; touch-action: none; user-select: none; }
+.orbit-viewer .orbit-earth:active { cursor: grabbing; }
+.orbit-viewer .orbit-earth:focus-visible { background: #fff2; }
 .orbit-viewer .orbit-controls {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));

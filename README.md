@@ -69,6 +69,8 @@ bundle exec jekyll serve
 
 首页的 Canvas 星空固定在整个视口，滚动页面或展开详细介绍时保持原位。导航栏可以暂停动画或单独欣赏星空，按 Esc 或点击右上角关闭按钮返回。宽屏下可在正文两侧点击史蒂夫切换活动、点击星系接收外星消息。窄屏下请先打开独立星空视图，以免误触正文链接。
 
+在独立星空视图中左右拖动地球可以查看不同地区。单击地球旋转 45°，聚焦地球后按左右方向键可微调 15°。暂停时也能转动。地形和居民的位置由 `assets/js/orbit/earth.js` 中的 `makeTerrain` 和 `sites` 定义，人物、动物和交通工具分别由 `people.js`、`animals.js` 和 `transport.js` 绘制。
+
 在 `assets/css/classic-home.css` 中调整 `--home-background-opacity` 和 `--orbit-mask`，可以分别控制动画的整体不透明度和正文区域的淡化程度。独立视图显示原色。系统启用减少动态效果时默认暂停，打印时隐藏背景和控件。
 
 CV 顶部主页链接显示 `wd7ang.github.io`，GitHub 和 Google Scholar 均使用图标与文字链接，不显示 stars、citations 徽章或手机号。CV 不输出自动统计配置，也不请求统计接口。`_data/cv_stats.json` 保留历史指定值；其中 GitHub stars 52 仍供独立 `/images/github-stars.svg` 使用，CV 不显示该数值。
