@@ -103,22 +103,23 @@ function starfield(w, h) {
   return ctx.canvas;
 }
 
-function spiral() {
+function spiral(arms = 3, twist = 43, tint = [255, 251, 250]) {
   const ctx = surface(512, 144);
   const image = ctx.createImageData(512, 144);
-  const rand = randomSource(93);
+  const rand = randomSource(31 * arms);
   for (let y = 0, p = 0; y < 144; y++) {
     for (let x = 0; x < 512; x++, p += 4) {
       const u = (x - 256) / 256, v = (y - 72) / 62;
       const r = Math.sqrt(u * u + v * v);
       const dust = clouds(u * 14, v * 11) - .5;
-      const phase = 3 * Math.atan2(v, u) + 43 * Math.log(1 + r * 2.3) + dust * 1.5;
+      const phase = arms * Math.atan2(v, u) + twist * Math.log(1 + r * 2.3) + dust * 1.5;
       const arm = Math.pow(.5 + .5 * Math.sin(phase), 2);
-      const glow = Math.exp(-6 * r) * .66 + smooth(clamp(1.23 - r * 1.26)) *
-        (.12 + .24 * arm + dust * .29 + .06 * rand());
-      image.data[p] = 255;
-      image.data[p + 1] = 251;
-      image.data[p + 2] = 250;
+      const core = Math.exp(-8 * r);
+      const glow = core * 1.1 + smooth(clamp(1.23 - r * 1.26)) *
+        (.1 + (arms === 3 ? .24 : .46) * arm + dust * .29 + .06 * rand());
+      image.data[p] = mix(tint[0], 255, core);
+      image.data[p + 1] = mix(tint[1], 253, core);
+      image.data[p + 2] = mix(tint[2], 243, core);
       image.data[p + 3] = glow * 255;
     }
   }
@@ -164,6 +165,20 @@ function atlas(type, size) {
         texture[p++] = mix(153 + land * 52, 234, frost);
         texture[p++] = mix(191 + land * 26, 243, frost);
         texture[p++] = mix(211 - land * 25, 251, frost);
+      } else if (type === 'jade') {
+        const water = periodic(clouds, lon, 4, lat * 5);
+        const foam = smooth(clamp((periodic(clouds, lon, 6, lat * 13, water * 4) - .51) * 6));
+        texture[p++] = mix(22 + 102 * water, 216, foam);
+        texture[p++] = mix(155 + 97 * water, 250, foam);
+        texture[p++] = mix(202 - 34 * water, 217, foam);
+      } else if (type === 'violet' || type === 'amber') {
+        const swirl = periodic(clouds, lon, 3, 8 * lat);
+        const stripe = lat + .22 * swirl;
+        const band = smooth(clamp(.77 * noise(81, stripe * 7) + .23 * noise(83, stripe * 21)));
+        const warm = type === 'amber';
+        texture[p++] = warm ? 255 : 139 + 95 * band;
+        texture[p++] = warm ? 105 + 125 * band : 104 + 107 * band;
+        texture[p++] = warm ? 52 + 131 * band : 224 + 32 * band;
       } else {
         const rock = (periodic(clouds, lon, 6, v * 9) - .5) * 74;
         texture[p++] = 247 + rock;
@@ -180,6 +195,9 @@ function globe(type, size, period) {
   const image = ctx.createImageData(size, size);
   const data = image.data;
   const texture = atlas(type, size);
+  const distant = type === 'jade' || type === 'amber' || type === 'violet';
+  const shadow = type === 'jade' ? [104, 165, 177] : type === 'amber' ? [172, 134, 138]
+    : type === 'violet' ? [129, 131, 185] : [131, 161, 186];
   const longitude = new Uint16Array(size * size);
   const weight = new Float32Array(size * size), shine = new Float32Array(size * size);
   for (let y = 0, i = 0; y < size; y++) {
@@ -194,8 +212,8 @@ function globe(type, size, period) {
       longitude[i] = Math.round(Math.atan2(u, z) * 512 / TAU);
       // Cool reflected light below, warm sunlight and a narrow atmospheric rim above.
       const haze = 13 * Math.pow(clamp(v), 3);
-      weight[i] = .12 + .88 * sun;
-      shine[i] = 111 * edge + 12 * sun ** 5 + haze;
+      weight[i] = .12 + (distant ? .72 : .88) * sun;
+      shine[i] = 111 * edge + 12 * sun ** 5 + haze + (distant ? 23 * sun : 0);
       data[4 * i + 3] = 255 * clamp((1 - radius) * size / 2);
     }
   }
@@ -210,9 +228,9 @@ function globe(type, size, period) {
         const p = i * 4;
         if (!data[p + 3]) continue;
         const q = (y * 512 + ((longitude[i] - offset) & 511)) * 3;
-        data[p] = mix(131, texture[q], weight[i]) + shine[i];
-        data[p + 1] = mix(161, texture[q + 1], weight[i]) + shine[i];
-        data[p + 2] = mix(186, texture[q + 2], weight[i]) + shine[i];
+        data[p] = mix(shadow[0], texture[q], weight[i]) + shine[i];
+        data[p + 1] = mix(shadow[1], texture[q + 1], weight[i]) + shine[i];
+        data[p + 2] = mix(shadow[2], texture[q + 2], weight[i]) + shine[i];
       }
     }
     ctx.putImageData(image, 0, 0);
@@ -313,12 +331,42 @@ export function planetPositions(time, width, height, layout) {
       path.x = width * .047;
       path.r *= .73;
     } else {
-      path.y = Math.min(path.y, layout.earth.y - layout.actor * 1.12 - height * .042 - terra.r * 1.2);
+      path.y = Math.min(path.y, layout.earth.y - layout.actor * 1.47 - height * .042 - terra.r * 1.2);
     }
     rock = orbit(path, shortPortrait ? width * .01 : spread, height * .042,
       4.4 + time * TAU / 27, path.r * 1.08, path.r * 1.08);
   }
+  // Mid-distance worlds trace smaller ellipses through the open sky. Move
+  // their paths up and to the right where a portrait globe fills the horizon.
+  const scale = Math.min(width * .82, height);
+  function world(type, x, y, radius, period, phase) {
+    const r = scale * radius;
+    const pos = orbit({ x: width * x, y: height * y, r }, scale * .041, scale * .032,
+      time * TAU / period + phase, r * 1.8, r * 1.4);
+    return { ...pos, type };
+  }
+  let distant;
+  if (portrait) {
+    distant = [
+      world('jade', .74, .158, .061, 59, .36),
+      world('amber', shortPortrait ? .47 : .103, shortPortrait ? .08 : .347, .04, 41, 3.7),
+      world('violet', .88, shortPortrait ? .654 : .71, .054, 54, 1.7)
+    ];
+  } else if (layout.compact && !expanded) {
+    distant = [
+      world('jade', .48, .2, .047, 59, .36),
+      world('amber', .44, .43, .028, 41, 3.7),
+      world('violet', .632, .618, .039, 54, 1.7)
+    ];
+  } else {
+    distant = [
+      world('jade', narrow ? .35 : .392, expanded ? .143 : .192, .041, 59, .36),
+      world('amber', narrow ? .842 : .633, narrow ? .21 : .856, .033, 41, 3.7),
+      world('violet', narrow ? .546 : .926, narrow ? .787 : .862, .048, 54, 1.7)
+    ];
+  }
   return {
+    distant,
     saturn: orbit(rings, width * (portrait ? .051 : .077), height * (portrait || narrow ? .04 : .061),
       1.96 + time * TAU / 49, rings.r * 2.53, rings.r * 1.78),
     blue: orbit(ice, spread, height * (portrait ? .046 : .056),
@@ -341,8 +389,10 @@ const iceMoons = [
 export function createSky() {
   const stars = starfield(1920, 690);
   const galaxy = spiral(), glimmer = glint();
+  const mist = spiral(2, -11, [164, 181, 243]), blush = spiral(4, 19, [255, 215, 200]);
   const belt = ringBelt(), saturn = globe('saturn', 240, 34), ice = globe('ice', 192, 28);
   const moon = globe('moon', 64, Infinity)(0), terra = globe('terra', 76, 20);
+  const far = { jade: globe('jade', 96, 39), amber: globe('amber', 80, 29), violet: globe('violet', 104, 33) };
   const rand = randomSource(42);
   const twinkles = Array.from({ length: 116 }, () =>
     [rand(), rand(), 5 + rand() ** 2 * 10, rand() * TAU, .5 + rand() * 1.5]);
@@ -356,19 +406,25 @@ export function createSky() {
     const span = Math.min(stars.width, Math.max(768, stars.height * width / height));
     ctx.drawImage(stars, (stars.width - span) * .54, 0, span, stars.height, 0, 0, width, height);
 
-    function nebula(x, y, r, angle, opacity) {
+    function nebula(x, y, r, angle, opacity, sprite = galaxy, aspect = .28) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
       ctx.globalAlpha = opacity;
-      ctx.drawImage(galaxy, -r, -.28 * r, 2 * r, .56 * r);
+      ctx.drawImage(sprite, -r, -aspect * r, 2 * r, aspect * 2 * r);
       ctx.restore();
     }
     nebula(g.x, g.y, g.r, -.4, .94);
-    const scale = Math.min(height, width * .65);
+    const scale = Math.min(height, width * .78);
     nebula(width * .396, height * .287, scale * .067, -.43, .66);
-    nebula(width * .49, height * .812, scale * .072, .54, .56);
-    if (!compact) nebula(width * .93, height * .859, scale * .083, -.49, .61);
+    nebula(width * .535, height * .716, scale * .077, .54, .72);
+    if (!compact) nebula(width * .918, height * .54, scale * .083, -.49, .78);
+    nebula(width * .13, height * .105, scale * .111, -.46, .79, mist, .54);
+    nebula(width * .595, height * .195, scale * .077, .47, .84, blush, .42);
+    nebula(width * .762, height * .911, scale * .122, -.31, .71, blush, .34);
+    nebula(width * .93, height * .359, scale * .076, .8, .91, mist, .63);
+    nebula(width * .305, height * .524, scale * .096, -.56, .74, blush, .33);
+    nebula(width * .741, height * .588, scale * .051, -.69, .75);
     if (layout.beacon) {
       const { x, y, r, angle, opacity } = layout.beacon;
       nebula(x, y, r, angle, opacity);
@@ -383,6 +439,30 @@ export function createSky() {
 
     function ball(image, x, y, r) {
       ctx.drawImage(image, x - r, y - r, 2 * r, 2 * r);
+    }
+    for (const { x, y, r, type } of planets.distant) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(type === 'violet' ? .47 : -.22);
+      const disk = far[type](time);
+      if (type === 'violet') {
+        // Split the silver ring at the limb to show its depth.
+        for (const front of [false, true]) {
+          if (front) ball(disk, 0, 0, r);
+          const start = front ? 0 : Math.PI;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 1.64, r * .36, 0, start, start + Math.PI);
+          ctx.strokeStyle = '#f7efffb9';
+          ctx.lineWidth = Math.max(1, r * .093);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 1.48, r * .325, 0, start, start + Math.PI);
+          ctx.strokeStyle = '#efe3ff95';
+          ctx.lineWidth = Math.max(.7, r * .04);
+          ctx.stroke();
+        }
+      } else ball(disk, 0, 0, r);
+      ctx.restore();
     }
     if (planets.terra) {
       const { x, y, r } = planets.terra;

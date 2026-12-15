@@ -1,8 +1,8 @@
-import { createSky } from './sky.js?v=2';
-import { createEarth } from './earth.js?v=3';
-import { drawFlight } from './transport.js?v=2';
-import { drawTraveler, ACTIVITY_COUNT, ACTIVITY_SECONDS } from './traveler.js?v=2';
-import { createReceiver, placeSignal, drawSignal } from './signal.js?v=2';
+import { createSky } from './sky.js?v=3';
+import { createEarth } from './earth.js?v=4';
+import { drawFlight } from './transport.js?v=3';
+import { drawTraveler, greeting, canGreet, ACTIVITY_COUNT, ACTIVITY_SECONDS } from './traveler.js?v=3';
+import { createReceiver, placeSignal, drawSignal, drawReply } from './signal.js?v=3';
 
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
 const point = (x, y, r) => ({ x, y, r });
@@ -101,7 +101,12 @@ function start(stage) {
   }
 
   function arrive() {
-    visit = receive(time - (paused ? 2 : 0));
+    if (paused && !canGreet(activityTime)) {
+      activityTime = Math.round(activityTime / ACTIVITY_SECONDS) * ACTIVITY_SECONDS + pose;
+    }
+    const from = greeting(time, visit, placement, layout);
+    visit = receive(time - (paused ? 2.65 : 0));
+    visit.from = from;
     nextVisit = visit.end + 2.5 + Math.random() * 8;
     positionGuest();
     guest.hidden = false;
@@ -112,7 +117,7 @@ function start(stage) {
     sky ??= createSky();
     earth ??= createEarth();
     const { earth: globe, actor } = layout;
-    if (time >= nextVisit) arrive();
+    if (time >= nextVisit && canGreet(activityTime)) arrive();
     if (visit && time >= visit.end) {
       visit = layout.beacon = null;
       guest.hidden = true;
@@ -128,9 +133,12 @@ function start(stage) {
     drawFlight(ctx, time, globe.r, depth, actor);
     earth(ctx, time, globe.radius, depth, globe.x, turn);
     ctx.translate(-actor * .15, actor * .085);
-    drawTraveler(ctx, activityTime, actor);
+    drawTraveler(ctx, activityTime, actor, greeting(time, visit, placement, layout), time);
     ctx.restore();
-    if (visit) drawSignal(ctx, time, visit, placement);
+    if (visit) {
+      drawSignal(ctx, time, visit, placement);
+      drawReply(ctx, time, visit, placement.reply, layout, activityTime);
+    }
   }
 
   function resize() {
@@ -171,7 +179,7 @@ function start(stage) {
     last = now;
     const delta = Math.min(.1, elapsed / 1000);
     time += delta;
-    activityTime += delta;
+    if (!visit || !canGreet(activityTime)) activityTime += delta;
     draw();
   }
 

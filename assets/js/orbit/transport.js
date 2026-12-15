@@ -61,7 +61,8 @@ export function drawBoat(ctx, type, time, size) {
 export function flightAt(time, extent, depth, actor) {
   const phase = (.32 + time / 30) % 1;
   const u = 1.18 - phase * 1.93;
-  const altitude = Math.max(depth * .34, actor * 1.31);
+  // Clear the traveler's speech bubble, including on narrow displays.
+  const altitude = Math.max(depth * .34, actor * 1.55 + Math.min(62, extent * .085));
   const rise = altitude + depth * .32;
   const y = t => rise * Math.max(t, 0) ** 2 - altitude;
   const size = Math.min(112, Math.max(40, extent * .135));

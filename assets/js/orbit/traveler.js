@@ -2,6 +2,36 @@
 export const ACTIVITY_SECONDS = 7;
 
 const { sin, cos, PI } = Math;
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = x => {
+  const u = Math.min(1, Math.max(0, x));
+  return u * u * (3 - 2 * u);
+};
+
+// Activity time stops during a conversation. The greeting and the objects
+// that keep moving (fire, steam) use the independent sky clock.
+export const REPLY_DELAY = 1.72;
+const quiet = { look: 0, putDown: 0, lift: 0, sway: 0, pitch: 0, facing: 1, talk: 0, age: 0 };
+
+export function greeting(time, visit, placement, layout) {
+  if (!visit) return quiet;
+  const { earth, actor } = layout;
+  const age = time - visit.start, left = visit.end - time;
+  const dx = placement.x - (placement.stacked ? 0 : 23.5 * placement.unit) - (earth.x - .15 * actor);
+  const dy = earth.y - actor * .7 - placement.y;
+  // A tap can bring in the next guest before the previous wave has ended.
+  const from = visit.from || quiet;
+  const look = mix(from.look, 1, ease((age - .28) / .55)) * ease((left - .16) / .55);
+  const putDown = mix(from.putDown, 1, ease((age - .14) / .57)) * ease((left - .08) / .58);
+  const lift = from.lift * (1 - ease(age / .58)) +
+    ease((age - .78) / .62) * ease((Math.min(4.05 - age, left - .73)) / .56);
+  const sway = mix(from.sway, sin((age - 1.36) * 8.7), ease(age / .47));
+  const pitch = mix(from.pitch, Math.max(-.65, dy / Math.max(1, Math.hypot(dx, dy))), ease(age / .5));
+  const talk = age > REPLY_DELAY && age < REPLY_DELAY + 1.1 && sin((age - REPLY_DELAY) * 17) > 0;
+  const facing = age < .26 ? from.facing : dx < 0 ? -1 : 1;
+  return { look, putDown, lift, sway, pitch, facing, talk, age };
+}
+
 const wood = ['#ba6d35', '#774128', '#f9be76'];
 const leather = ['#75442c', '#422a25', '#a77549'];
 const skin = ['#efb18b', '#b87562', '#ffd8ab'];
@@ -53,10 +83,12 @@ function bar(c, x, y, endX, endY, width, colors) {
   c.restore();
 }
 
-function head(c, t, x, y, tilt) {
+function head(c, t, x, y, tilt, greeting) {
+  const { look, pitch, facing, age, talk } = greeting;
   c.save();
-  c.translate(x, y);
-  c.rotate(tilt);
+  c.translate(x + facing * look * 1.15, y - .35 * look);
+  if (facing < 0 && look > .5) c.scale(-1, 1);
+  c.rotate(mix(tilt, -.21 - .24 * pitch + .035 * sin(age * 6), look));
   c.scale(1, 1.1);
   // Weidong's swept-back hair, high forehead and long side locks.
   block(c, -2.3, -7.6, 8.9, 7.6, 3.6, skin);
@@ -82,34 +114,45 @@ function head(c, t, x, y, tilt) {
   rect(c, '#c67c67', -3.95, -3.32, .77, .87);
   rect(c, '#df9273', 1.92, -2.7, 1.1, .55);
   rect(c, '#ffdbaf', 2.42, -3.04, .6, .4);
-  rect(c, '#9d5146', 1.28, -1.38, 2.32, .47);
+  rect(c, '#9d5146', 1.28, -1.38, 2.32, talk ? .95 : .47);
   rect(c, '#b36452', 3.6, -1.62, .46, .45);
-  const blink = (t + .49) % 3.2 < .14;
+  if (look > .6) rect(c, '#b36452', .84, -1.62, .46, .45);
+  const blink = look > .25 ? (age + .9) % 3.2 < .12 : (t + .49) % 3.2 < .14;
   for (const eye of [-1.05, 3.42]) {
-    rect(c, '#4a3432', eye, -4.85, 2.2, .45);
+    rect(c, '#4a3432', eye, -4.85 - .34 * look, 2.2, .45);
     if (blink) rect(c, '#392930', eye, -3.35, 2.1, .32);
     else {
-      const iris = eye + (eye < 0 ? .78 : .46);
-      rect(c, '#fff9e9', eye, -3.93, 2.14, 1);
-      rect(c, '#2b2227', iris, -4, 1.18, 1.16);
-      rect(c, '#805441', iris, -3.17, 1.18, .33);
-      rect(c, '#fff7df', iris + .7, -3.96, .35, .34);
+      const iris = mix(eye < 0 ? .78 : .46, .98 - .44 * pitch, look) + eye;
+      const up = .32 * look * pitch;
+      rect(c, '#fff9e9', eye, -3.93 - up, 2.14, 1 + up);
+      rect(c, '#2b2227', iris, -4 - up, 1.18, 1.16);
+      rect(c, '#805441', iris, -3.17 - up, 1.18, .33);
+      rect(c, '#fff7df', iris + .7, -3.96 - up, .35, .34);
     }
   }
   c.restore();
 }
 
 // The shoulder and wrist constrain two rigid segments. Bend the elbow toward the ground.
-function arm(c, x, y, handX, handY, bend = 1) {
+function arm(c, x, y, handX, handY, bend = 1, { lift, sway } = quiet) {
   const dx = handX - x;
   const dy = handY - y;
   const length = Math.max(.1, Math.hypot(dx, dy));
   const elbow = Math.min(2.65, Math.sqrt(Math.max(0, 24 - length * length / 4))) * bend;
-  const bx = x + dx * .5 - dy / length * elbow;
-  const by = y + dy * .5 + dx / length * elbow;
+  // Sweep the free arm out beside the face, then wave from the elbow.
+  const bx = mix(x + dx * .5 - dy / length * elbow, x - 6.6, lift);
+  const by = mix(y + dy * .5 + dx / length * elbow, y - .55, lift) + 2 * sin(lift * PI);
+  const angle = -.34 + .39 * sway;
+  handX = mix(handX, x - 6.6 + 6.25 * sin(angle), lift) - 5.5 * sin(lift * PI);
+  handY = mix(handY, y - .55 - 6.25 * cos(angle), lift) + 2.3 * sin(lift * PI);
   bar(c, x - (bx - x) * .25, y - (by - y) * .25, bx, by, 4.15, coat);
   bar(c, bx - (handX - bx) * .16, by - (handY - by) * .16, handX, handY, 3.85, sleeve);
-  block(c, handX - .75, handY - 1.26, 2.6, 2.9, 1, skin);
+  c.save();
+  c.translate(handX, handY);
+  c.rotate(lift * angle);
+  block(c, -.75, -1.26 - lift, 2.6, 2.9 + lift, 1, skin);
+  if (lift > .5) block(c, 1.78, -.46, .87, 1.38, .4, skin);
+  c.restore();
 }
 
 function leg(c, x, y, footX, footY, bend = 0) {
@@ -121,7 +164,7 @@ function leg(c, x, y, footX, footY, bend = 0) {
   rect(c, '#292536', footX - .78, footY - .58, 3.95, .55);
 }
 
-function body(c, t, y, tilt, lean = 0) {
+function body(c, t, y, tilt, lean, greeting) {
   c.save();
   c.translate(0, y);
   c.rotate(lean);
@@ -141,22 +184,22 @@ function body(c, t, y, tilt, lean = 0) {
   rect(c, '#fff1d5', -.1, -10.45, 1.24, 1.6);
   rect(c, '#fff1d5', 1.71, -10.45, 1.13, 1.6);
   rect(c, '#e8e4d8', 3.92, -10.1, .97, .48);
-  head(c, t, 0, -11.05 + .13 * sin(t * 3.3), tilt);
+  head(c, t, 0, -11.05 + .13 * sin(t * 3.3), tilt, greeting);
   c.restore();
 }
 
-function standing(c, t, tilt, farX, farY, lean = 0) {
+function standing(c, t, tilt, farX, farY, lean, greeting) {
   shadow(c, 0, 8);
   leg(c, 2, -12, 2.75, -.8);
   leg(c, -2, -11.8, -3, 0);
   arm(c, 4, -21, farX, farY, -1);
-  body(c, t, -11.6, tilt, lean);
+  body(c, t, -11.6, tilt, lean * (1 - greeting.look), greeting);
 }
 
 const treePositions = [16, 21, 14, 19];
 const peaks = [2, 3, 4, 5, 4, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2];
 
-function painting(c, t) {
+function painting(c, t, greeting) {
   shadow(c, 20, 10);
   bar(c, 21, -26, 28, -.9, 1.7, wood);
   bar(c, 21, -29, 14, 0, 1.8, wood);
@@ -191,32 +234,36 @@ function painting(c, t) {
     if (h > 4.9) rect(c, '#ffdd8c', treeX + .5, -15.8, .8, .8);
   }
   block(c, 11, -13.3, 19, 1.5, 1, wood);
-  standing(c, t, .05 * sin(t * 4), 7.6, -12.6, .03 + .014 * (x - 14));
+  standing(c, t, .05 * sin(t * 4), 7.6, -12.6, .03 + .014 * (x - 14), greeting);
   // A palette in one hand and a long brush in the other.
   oval(c, '#8a4831', 9, -12.6, 4.5, 1.75);
   oval(c, '#ffd392', 9, -13.1, 4.5, 1.65);
   for (const [i, color] of ['#f24a39', '#ffc21e', '#168d68', '#237dd0'].entries()) {
     rect(c, color, 5.8 + i * 1.75, -13.85, 1.45, 1.15);
   }
-  const hand = 5.65 + (x - 15.6) * .3;
-  const palm = -17.2 + (y + 20) * .53;
-  arm(c, -3.9 + .18 * (x - 14), -21.1, hand, palm);
-  bar(c, hand - 1.1, palm + .25, x, y, .9, leather);
-  bar(c, x + .19 * (hand - x), y + .19 * (palm - y), x, y, 1.3, boot);
-  rect(c, '#085e59', x - .4, y - .6, 1.45, 1.3);
+  // Rest the brush on the palette before lifting the painting hand.
+  const { putDown } = greeting;
+  const hand = mix(5.65 + (x - 15.6) * .3, 4.2, putDown);
+  const palm = mix(-17.2 + (y + 20) * .53, -14.5, putDown);
+  const tipX = mix(x, 14, putDown), tipY = mix(y, -13.35, putDown);
+  arm(c, -3.9 + .18 * (x - 14) * (1 - putDown), -21.1, hand, palm, 1, greeting);
+  bar(c, hand - 1.1, palm + .25, tipX, tipY, .9, leather);
+  bar(c, mix(tipX, hand, .19), mix(tipY, palm, .19), tipX, tipY, 1.3, boot);
+  rect(c, '#085e59', tipX - .4, tipY - .6, 1.45, 1.3);
 }
 
-function hiking(c, t) {
+function hiking(c, t, greeting) {
   const stride = t * 6;
-  const swing = sin(stride);
-  const bounce = -.65 * cos(2 * stride);
+  const walking = 1 - greeting.putDown;
+  const swing = sin(stride) * walking;
+  const bounce = -.65 * cos(2 * stride) * walking;
   const y = -11.1 + bounce;
   shadow(c, 0, 9);
-  const near = Math.max(0, cos(stride));
-  const far = Math.max(0, -cos(stride));
+  const near = Math.max(0, cos(stride)) * walking;
+  const far = Math.max(0, -cos(stride)) * walking;
   leg(c, 1.7, y, 1.7 - 5 * swing, -.7 - 2.9 * far, far * 2);
   leg(c, -1.7, y, -1.7 + 5 * swing, -2.9 * near, near * 2);
-  arm(c, 4, y - 9.4, 5.5 + 4 * swing, y - 1.4, -1);
+  arm(c, 4, y - 9.4, 5.5 + 4 * swing, y - 1.4 - 2.3 * greeting.putDown, -1);
   // Bound bedroll and leather pack.
   c.save();
   c.translate(-5, y + .27 * sin(stride * 2));
@@ -228,21 +275,21 @@ function hiking(c, t) {
   block(c, -4.4, -14, 6.7, 3.3, 2.1, ['#73984e', '#33594c', '#acc36e']);
   rect(c, '#67412d', -2.6, -14, 1.35, 3.35);
   c.restore();
-  body(c, t, y, -.22 + .12 * sin(t * 2.1), .12);
-  const gripX = 2.5 - 4.2 * swing;
+  body(c, t, y, -.22 + .12 * sin(t * 2.1), .12 * walking, greeting);
+  const gripX = 2.5 - 4.2 * swing + 3 * greeting.putDown;
   const gripY = y - 3.7 - 1.7 * Math.max(0, -swing);
-  arm(c, -2.8, y - 9.6, gripX, gripY);
+  arm(c, -2.8, y - 9.6, gripX, gripY, 1, greeting);
   bar(c, gripX + 1.35, gripY - 3.4, gripX - .9 - 2.5 * swing, -.15 - 2.7 * far, 1.05, wood);
   block(c, gripX + 1.1, gripY - 3.5, 1, 2.5, .7, leather);
 }
 
-function cooking(c, t) {
+function cooking(c, t, greeting, clock) {
   shadow(c, 16, 9);
   const stove = ['#435268', '#263244', '#8494a1'];
   block(c, 11, -5.8, 12.5, 5.6, 3, stove);
   rect(c, '#381d31', 12, -4.7, 10.5, 3.7);
   for (let i = 0; i < 5; i++) {
-    const h = 2.5 + .93 * sin(12 * t + i * 2);
+    const h = 2.5 + .93 * sin(12 * clock + i * 2);
     rect(c, '#ff6b28', 12.3 + i * 2, -1 - h, 1.85, h);
     rect(c, '#ffd261', 12.4 + i * 2, -.95 - h * .6, 1.5, h * .6);
   }
@@ -254,25 +301,25 @@ function cooking(c, t) {
   block(c, 10, -13.5, 14, 1.4, 2, stove);
   rect(c, '#ffaa3f', 10.75, -13.63, 11.3, .8);
   for (let i = 0; i < 13; i++) {
-    const u = (i / 13 + .63 * t) % 1;
+    const u = (i / 13 + .63 * clock) % 1;
     const x = 13 + i % 3 * 3.4 + u * 2.6 * sin(8 * u + i % 3);
     c.save();
     c.globalAlpha *= .78 * (1 - u * u);
     rect(c, '#fffff5', x, -14 - 11 * u, 1.2 + u, 1.8 + u);
     c.restore();
   }
-  standing(c, t, .12 + .06 * sin(t * 4), 6.9, -11.5, .095);
+  standing(c, t, .12 + .06 * sin(t * 4), 6.9, -11.5, .095, greeting);
   const stir = t * 4;
-  const x = 5.75 + 1.15 * sin(stir);
-  const y = -17 + 1.3 * cos(stir);
-  arm(c, -3.4, -21, x, y);
-  bar(c, x - 2.5, y - 2.7, 15.55 + 3 * sin(stir), -13.25, 1.35, wood);
+  const x = mix(5.75 + 1.15 * sin(stir), 8.45, greeting.putDown);
+  const y = mix(-17 + 1.3 * cos(stir), -15, greeting.putDown);
+  arm(c, -3.4, -21, x, y, 1, greeting);
+  bar(c, x - 2.5, y - 2.7, mix(15.55 + 3 * sin(stir), 14, greeting.putDown), -13.25, 1.35, wood);
 }
 
-function music(c, t) {
+function music(c, t, greeting) {
   const beat = t * 9;
   const bob = .52 * sin(beat * .5);
-  standing(c, t, -.025 + bob * .26, 11, -16.6 + bob);
+  standing(c, t, -.025 + bob * .26, 11, -16.6 + bob, 0, greeting);
   // Guitar body, fretboard and strings share the same rocking transform.
   c.save();
   c.translate(2, -13.4 + bob);
@@ -295,11 +342,11 @@ function music(c, t) {
   for (let j = -1; j <= 1; j++) rect(c, '#ffedb5', -2.6, j * .55, 20, .17);
   block(c, 10 + .7 * cos(beat / 4), -.65, 2.4, 2.9, .7, skin);
   c.restore();
-  arm(c, -4.15, -21.6, 1.55 + .5 * cos(beat), -13.62 + 1.55 * sin(beat));
+  arm(c, -4.15, -21.6, 1.55 + .5 * cos(beat), -13.62 + 1.55 * sin(beat), 1, greeting);
   for (let i = 0; i < 2; i++) {
     const u = (t / 2.1 + i / 2) % 1;
     c.save();
-    c.globalAlpha *= Math.min(1, 6 * sin(u * PI));
+    c.globalAlpha *= Math.min(1, 6 * sin(u * PI)) * (1 - greeting.putDown);
     c.translate(16 + 7.5 * u + 3.1 * sin(u * 9), -21 - 13 * u);
     c.rotate(.2 * sin(10 * u));
     const color = i ? '#385374' : '#29717c';
@@ -314,7 +361,7 @@ function music(c, t) {
   }
 }
 
-function studying(c, t) {
+function studying(c, t, greeting) {
   shadow(c, 4, 15);
   block(c, -5, -8, 9, 8, 4, wood);
   rect(c, '#905031', -3, -7, 1.5, 7);
@@ -335,11 +382,12 @@ function studying(c, t) {
     block(c, x - .78, y - 2.7, 3.95, 2.65, 1.6, boot);
     bar(c, 1.8 - i * 4, y - 9.5, x + 2, y - 8.5, 4.3, pants);
   }
-  arm(c, 4.7, -20, 13.4, -15);
-  body(c, t, -10.5, .14 + .07 * sin(t * 3), .08);
+  const lower = greeting.putDown * 3;
+  arm(c, 4.7, -20, 13.4, -15 + lower);
+  body(c, t, -10.5, .14 + .07 * sin(t * 3), .08 * (1 - greeting.look), greeting);
   // Turn a page from right to left, tilting around the book's spine.
   c.save();
-  c.translate(10, -12.5 + .34 * cos(2 * t));
+  c.translate(10, -12.5 + .34 * cos(2 * t) + lower);
   const cover = ['#9c3b2e', '#782832', '#e99357'];
   for (const side of [-1, 1]) {
     c.save();
@@ -357,38 +405,57 @@ function studying(c, t) {
     polygon(c, '#f8dfab', 0, -5.85, edge, lift - 5.85, edge, lift, 0, 0);
   }
   c.restore();
-  arm(c, -3.6, -20.2, 4.7, -13.9);
+  arm(c, -3.6, -20.2, 4.7, -13.9 + lower, 1, greeting);
 }
 
-function resting(c, t) {
+function resting(c, t, greeting) {
   c.save();
   c.translate(6, 0);
   shadow(c, -8, 18);
   for (let i = 0; i < 2; i++) {
-    const rise = 1.5 * (1 + sin(t * 2.7 + i * PI));
+    const rise = 1.5 * (1 + sin(t * 2.7 + i * PI)) * (1 - greeting.putDown);
     const y = -4 + i * 1.5;
     bar(c, -21, y - rise, -10, y, 4.3, pants);
     block(c, -22, y - rise - 2, 2.8, 4, 1, boot);
   }
-  block(c, -12.5, -5.6 - .19 * sin(t * 3), 13, 5.4, 2.2, coat);
-  head(c, t, 3.8, -.38 + .18 * sin(t * 3), -.03 - .075 * sin(t * 1.5));
-  block(c, -12, -3.2, 2.5, 3.1, 1, skin);
-  bar(c, -10, -2, -1.7, -2, 4, sleeve);
+  // Prop up the torso around the hips, with the far hand on the grass.
+  const rise = greeting.putDown;
+  arm(c, -1.7 - 3.5 * rise, -2 - 8.8 * rise, -10 + 10 * rise, -1.5, -rise);
+  c.save();
+  c.translate(-11, -2);
+  c.rotate(-.94 * rise);
+  block(c, -1.5, -3.6 - .19 * sin(t * 3), 13, 5.4, 2.2, coat);
+  c.translate(14.8, 1.62 + .18 * sin(t * 3));
+  c.rotate(.94 * rise);
+  head(c, t, 0, 0, -.03 - .075 * sin(t * 1.5), greeting);
+  c.restore();
+  arm(c, -1.7 - 3.5 * rise, -2 - 8.8 * rise, -11 + 6 * rise, -1.7, rise, greeting);
   c.restore();
 }
 
 const activities = [painting, hiking, cooking, music, studying, resting];
 export const ACTIVITY_COUNT = activities.length;
+const transition = .24;
 
-export function drawTraveler(ctx, time, height) {
+// Never hold the traveler half-way through shrinking into a new activity.
+export function canGreet(time) {
+  const phase = time % ACTIVITY_SECONDS;
+  return phase >= transition && phase <= ACTIVITY_SECONDS - transition;
+}
+
+export function replyOffset(time) {
+  const activity = activities[Math.floor(time / ACTIVITY_SECONDS) % ACTIVITY_COUNT];
+  return activity === resting ? .32 : 0;
+}
+
+export function drawTraveler(ctx, time, height, greeting = quiet, clock = time) {
   // A short shrink and bounce back before the next activity fully settles.
-  const transition = .24;
   const index = Math.floor((time + transition) / ACTIVITY_SECONDS) % ACTIVITY_COUNT;
   const phase = (time + transition) % ACTIVITY_SECONDS;
   const lift = Math.max(0, 1 - Math.min(phase, ACTIVITY_SECONDS - phase) / transition);
   const unit = height / 33 * (1 - lift * lift);
   ctx.save();
   ctx.scale(unit, unit);
-  if (unit > 0) activities[index](ctx, Math.max(0, phase - transition));
+  if (unit > 0) activities[index](ctx, Math.max(0, phase - transition), greeting, clock);
   ctx.restore();
 }
