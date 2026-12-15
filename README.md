@@ -56,6 +56,7 @@ bundle exec jekyll serve
 | 独立 CV 页面框架 | `_layouts/cv-reference.html` |
 | 下载版 CV（英文 / 中文） | `images/cv.pdf` / `images/cv-zh.pdf` |
 | 头像 | `images/wx.jpg` |
+| 首页互动星空、地球、人物与外星消息 | `_includes/home-profile.html` / `assets/js/orbit/` |
 | 主页半透明天空背景 | `images/sky.jpg` |
 | InfRec 经历卡片 Logo（仅鸟形图案） | `images/InfRec.png` |
 | GitHub stars 缓存、Scholar citations | `_data/profile_stats.json` |
@@ -65,9 +66,11 @@ bundle exec jekyll serve
 
 首页论文卡片与完整列表在 `_pages/about.md` 中维护，保留原版切换按钮和图片轮播。两种视图均以 The Trinity、Route Anything 开头；两张卡片的题名、作者与资源链接，以及完整列表的顺序，读取 `_data/cv_publications.json`。Route Anything 概览图保存为 `images/route-anything-overview.png`，来自[官方项目页](https://mikeeeeeeeeeeeeee.github.io/RouteAnything/og-image.png)。`_data/publications.json` 是重设计版本的数据备份，当前首页不读取它。
 
-照片在首页使用原版圆形头像框；CV 网页和下载版不显示个人照片。原始图片没有被裁剪或修改。
+照片在首页使用圆角头像框。CV 网页和下载版不显示个人照片。原始图片没有被裁剪或修改。
 
-主页背景原样使用用户提供的 `sky.jpg`，由 `classic-home.css` 的固定背景层铺满视口，`--home-background-opacity: .24` 控制图片显示强度。导航和卡片使用半透明底色，文字不设置透明度；打印时隐藏背景。样式仅在主页加载，链接带构建时间参数以更新浏览器缓存。
+首页顶部的星空由 Canvas 实时绘制。点击史蒂夫切换活动，点击右下星系接收外星消息。右上角可以暂停或放大，按 Esc 退出放大视图。启用系统的减少动态效果选项时，动画默认暂停。详细介绍展开后，星空区域保持原有高度。
+
+详细介绍和主页其余区域沿用 `sky.jpg`，由 `classic-home.css` 中的 `--home-background-opacity` 控制背景透明度。打印时隐藏背景和动画。
 
 CV 顶部主页链接显示 `wd7ang.github.io`，GitHub 和 Google Scholar 均使用图标与文字链接，不显示 stars、citations 徽章或手机号。CV 不输出自动统计配置，也不请求统计接口。`_data/cv_stats.json` 保留历史指定值；其中 GitHub stars 52 仍供独立 `/images/github-stars.svg` 使用，CV 不显示该数值。
 

@@ -277,6 +277,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   --profile-link-hover: #003875;
   --profile-bleed: calc(50vw - 50% + var(--home-gutter));
   --profile-bottom: clamp(18px, 2.5vw, 32px);
+  --orbit-space: clamp(142px, 13vw, 182px);
   --summary-gap: 8px;
   --summary-height: 36px;
   position: relative;
@@ -288,112 +289,72 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   padding: calc(2em + clamp(10px, 2vw, 28px)) var(--profile-bleed) var(--profile-bottom);
   font-family: var(--home-font);
 }
-/* Keep the solid backing inside the wall so the page sky shows wherever the photos end. */
-.profile-wall {
+@media (min-width: 1420px) {
+  .home-profile { --orbit-space: clamp(96px, 7vw, 130px); }
+}
+/* The sky ends with the folded intro. Opening the bio leaves the horizon in place. */
+.profile-orbit {
   position: absolute;
   grid-row-end: 2;
-  inset: 0 0 calc(0px - var(--summary-gap) - var(--summary-height) - var(--profile-bottom));
-  z-index: -1;
+  inset: 0 0 calc(0px - var(--summary-gap) - var(--summary-height) - var(--profile-bottom) - var(--orbit-space));
   pointer-events: none;
-  background-color: #f3f7fb;
-  --photo-gap: 6px;
-  --wall-fade: linear-gradient(90deg,
-    #f3f7fb99 max(0px, 50% - 820px), #f3f7fbdd calc(50% - 540px), #f3f7fbec 50%,
-    #f3f7fbdd calc(50% + 540px), #f3f7fb99 min(100%, 50% + 820px));
-  display: grid;
-  grid-template-columns: 100%;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  row-gap: var(--photo-gap);
 }
-.profile-wall > img { display: none; }
-/* Let .home-profile clip the photos and overlay together at fractional zoom. */
-.profile-wall::after {
-  content: "";
+.profile-orbit canvas {
   position: absolute;
-  inset: -3px;
-  background: var(--wall-fade);
-}
-.profile-wall-row {
-  display: flex;
-  justify-content: space-around;
-  width: max-content;
-  min-width: 150%;
-  animation: profile-scroll 162s linear infinite paused;
-}
-.profile-wall-row:nth-child(even) { animation-direction: reverse; animation-duration: 148s; }
-.profile-wall:not(.is-paused) .profile-wall-row.is-visible { animation-play-state: running; }
-.profile-wall-row img {
-  display: block;
-  flex: none;
-  width: auto;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
   height: 100%;
-  max-width: none;
-  object-fit: cover;
-  margin: 0 var(--photo-gap) 0 0;
-  border: 0;
-  border-radius: 6px;
+  background: linear-gradient(#f6f8fc, #deedfa 60%, #bbd7eb);
 }
-/* Per-photo framing in the original 240px thumbnail coordinates. */
-.profile-wall img[src$="/a02.webp"] { aspect-ratio: 178 / 215; object-position: center 6%; }
-.profile-wall img[src$="/a04.webp"] { aspect-ratio: 212 / 240; object-position: 6% center; }
-.profile-wall img[src$="/a09.webp"] { aspect-ratio: 390 / 240; }
-.profile-wall img[src$="/a10.webp"] { aspect-ratio: 180 / 162; object-position: center 40%; }
-.profile-wall img[src$="/a12.webp"] { aspect-ratio: 243 / 236; object-position: center bottom; }
-.profile-wall img[src$="/a14.webp"] { aspect-ratio: 180 / 140; object-position: center 57%; }
-.profile-wall img[src$="/a16.webp"] { aspect-ratio: 194 / 188; object-position: center 25%; }
-.profile-wall img[src$="/a17.webp"] { aspect-ratio: 234 / 240; object-position: right center; }
-.profile-wall img[src$="/a18.webp"] { aspect-ratio: 150 / 240; object-position: left center; }
-.profile-wall img[src$="/a19.webp"] { aspect-ratio: 228 / 240; object-position: left center; }
-.profile-wall img[src$="/b01.webp"] { aspect-ratio: 246 / 240; object-position: 80% center; }
-.profile-wall img[src$="/b07.webp"] { aspect-ratio: 259 / 236; object-position: center bottom; }
-.profile-wall img[src$="/b08.webp"] { aspect-ratio: 246 / 240; object-position: 35% center; }
-.profile-wall img[src$="/b12.webp"] { aspect-ratio: 240 / 207; object-position: center bottom; }
-.profile-wall img[src$="/b18.webp"] { aspect-ratio: 175 / 220; object-position: center 76%; }
-.profile-wall img[src$="/b19.webp"] { aspect-ratio: 275 / 220; object-position: center 20%; }
-/* Trim both axes where supported. The one-axis crops above remain the fallback. */
-@supports (object-view-box: inset(0)) {
-  .profile-wall img[src$="/a18.webp"] { aspect-ratio: auto; object-view-box: inset(74px 68px 10px 0); }
-  .profile-wall img[src$="/b19.webp"] { aspect-ratio: auto; object-view-box: inset(4px 18px 16px 22px); }
-}
-@keyframes profile-scroll {
-  to { transform: translateX(calc(-100% / 3)); }
-}
-.profile-wall-toggle {
+.orbit-controls[hidden], .orbit-controls button[hidden] { display: none; }
+.orbit-controls button {
   position: absolute;
-  top: 10px;
-  right: calc(18px + var(--home-gutter));
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: manipulation;
   padding: 0;
-  border: 1px solid #20496725;
-  border-radius: 50%;
-  background: #ffffffcc;
-  color: var(--home-accent);
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   cursor: pointer;
 }
-.profile-wall-toggle[hidden] { display: none; }
-.profile-wall-toggle:hover { background: #fff; }
-.profile-wall-toggle::before {
-  content: "";
-  width: 9px;
-  height: 11px;
-  border-inline: 3px solid;
-  box-sizing: border-box;
+.orbit-controls :is(.orbit-pause, .orbit-expand) {
+  top: max(12px, env(safe-area-inset-top));
+  right: calc(100% - 100vw + 16px);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #476a892e;
+  background: #ffffffaa;
+  color: var(--home-accent);
 }
-.profile-wall.is-paused + .profile-wall-toggle::before {
-  width: 0;
-  height: 0;
-  margin-left: 3px;
-  border: 6px solid transparent;
-  border-right: 0;
-  border-left: 9px solid;
+.orbit-controls .orbit-pause { margin-right: 40px; }
+.orbit-controls :is(.orbit-pause, .orbit-expand):hover { background: white; }
+.orbit-controls button:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
+.orbit-controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.orbit-pause path:first-child { stroke-width: 3; }
+.orbit-pause path:last-child { fill: currentColor; }
+.orbit-controls button:not(.alternate) path:last-child,
+.orbit-controls button.alternate path:first-child { display: none; }
+.orbit-viewer {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e6f1fa;
 }
-@media (prefers-reduced-motion: reduce) {
-  .profile-wall-row { animation-play-state: paused !important; }
-  .profile-wall-toggle { display: none; }
-}
+.orbit-viewer .profile-orbit { inset: 0; }
+.orbit-viewer .orbit-controls :is(.orbit-pause, .orbit-expand) { right: max(16px, env(safe-area-inset-right)); }
+html:has(.orbit-viewer[open]) { overflow: hidden; }
 .profile-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--home-portrait-size);
@@ -473,6 +434,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .profile-details > summary {
   display: inline-flex;
   align-items: center;
+  margin-bottom: var(--orbit-space);
   min-height: var(--summary-height);
   color: var(--home-accent);
   font-size: 12.5px;
@@ -609,15 +571,10 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   }
   .page__content h2 { font-size: 23px; margin-top: 28px; margin-bottom: 14px; }
   .home-experience #experience { margin: 0; }
-  .profile-wall {
-    --photo-gap: 4px;
-    --wall-fade: linear-gradient(#f3f7fbaa, #f3f7fbcc 68%);
-    max-height: 296px;
-    -webkit-mask-image: linear-gradient(#000 76%, transparent);
-    mask-image: linear-gradient(#000 76%, transparent);
-  }
-  .profile-wall-row { animation-duration: 98s; }
-  .profile-wall-row:nth-child(even) { animation-duration: 108s; }
+  .home-profile { --orbit-space: 0px; --orbit-height: 372px; }
+  .profile-orbit { height: var(--orbit-height); bottom: auto; }
+  .home-profile .profile-photo { margin-bottom: calc(var(--orbit-height) - 282px); }
+  .orbit-controls :is(.orbit-pause, .orbit-expand) { right: calc(12px + var(--home-gutter)); }
   .profile-overview {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "photo" "name" "roles" "intro" "links";
@@ -658,8 +615,9 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   :root { --home-thumb-width: 80px; --home-row-logo-width: 56px; --home-row-logo-height: 40px; }
 }
 @media print {
-  body::before, .profile-wall, .profile-wall-toggle { display: none; }
-  .home-profile { margin-inline: 0; padding-inline: 0; overflow: visible; }
+  body::before, .profile-orbit, .orbit-viewer { display: none; }
+  .home-profile { --orbit-space: 0px; margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .home-profile .profile-photo { margin-bottom: 0; }
   #main { display: block; }
   .experience-tabs { display: none; }
   .timeline-period[hidden] { display: block; }
