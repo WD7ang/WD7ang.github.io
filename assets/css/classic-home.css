@@ -311,6 +311,8 @@ body > .profile-orbit canvas {
 .profile-orbit > button {
   position: absolute;
   pointer-events: auto;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   padding: 0;
   border: 0;
@@ -318,6 +320,9 @@ body > .profile-orbit canvas {
   background: transparent;
   cursor: pointer;
 }
+/* The permanent galaxy and the visiting character share one keyboard action. */
+.orbit-signal > span { position: fixed; transition: none; }
+.orbit-signal:focus-visible > span { outline: 2px solid var(--home-accent); border-radius: 8px; }
 .orbit-controls {
   display: flex;
   align-items: center;

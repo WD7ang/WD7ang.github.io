@@ -1,5 +1,4 @@
-// The sky, rings and planets are painted once, in their own coordinate systems.
-// Only the orbits, twinkling stars and occasional meteor need work each frame.
+// The sky, rings, planet textures and spherical projections are cached at startup.
 const TAU = Math.PI * 2;
 const clamp = x => Math.min(1, Math.max(0, x));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -134,65 +133,96 @@ function spiral() {
   return ctx.canvas;
 }
 
-function globe(type, size) {
+// Crossfade the ends of each latitude strip to hide the seam at the date line.
+function periodic(sample, lon, frequency, y, offset = 0) {
+  const x = lon * frequency + offset;
+  const value = sample(x, y);
+  if (lon < TAU - 1) return value;
+  return mix(value, sample(x - TAU * frequency, y), smooth(lon + 1 - TAU));
+}
+
+function atlas(type, size) {
+  const texture = new Uint8ClampedArray(size * 512 * 3);
+  for (let y = 0, p = 0; y < size; y++) {
+    const v = (y + .5) * 2 / size - 1, lat = Math.asin(v);
+    for (let x = 0; x < 512; x++) {
+      const lon = x * TAU / 512;
+      if (type === 'saturn') {
+        const eddy = periodic(clouds, lon, 5, 13 * lat);
+        const stripe = lat + .15 * eddy + .01 * periodic(noise, lon, 31, 53 * lat);
+        const bands = noise(32, stripe * 15) * .61 + noise(33, stripe * 57) * .31 +
+          noise(10, stripe * 125) * .08;
+        const tint = smooth(clamp(1.75 * bands - .33));
+        texture[p++] = 249 + 13 * tint;
+        texture[p++] = 209 + 34 * tint;
+        texture[p++] = 187 + 54 * tint;
+      } else if (type === 'ice') {
+        const flow = periodic(clouds, lon, 3, lat * 3.8, lat * 2);
+        const detail = periodic(clouds, lon, 7.5, lat * 9.5 + flow * 5, lat * 5 + flow * 3);
+        const land = smooth(clamp((flow + detail * .6 - .74) * 10));
+        const frost = smooth(clamp((detail + Math.abs(v) * .12 - .51) * 10));
+        texture[p++] = mix(153 + land * 52, 234, frost);
+        texture[p++] = mix(191 + land * 26, 243, frost);
+        texture[p++] = mix(211 - land * 25, 251, frost);
+      } else {
+        const rock = (periodic(clouds, lon, 6, v * 9) - .5) * 74;
+        texture[p++] = 247 + rock;
+        texture[p++] = (type === 'terra' ? 209 : 244) + rock;
+        texture[p++] = (type === 'terra' ? 184 : 241) + rock;
+      }
+    }
+  }
+  return texture;
+}
+
+function globe(type, size, period) {
   const ctx = surface(size, size);
   const image = ctx.createImageData(size, size);
   const data = image.data;
-  const saturn = type === 'saturn', ice = type === 'ice';
-  for (let y = 0, p = 0; y < size; y++) {
-    for (let x = 0; x < size; x++, p += 4) {
+  const texture = atlas(type, size);
+  const longitude = new Uint16Array(size * size);
+  const weight = new Float32Array(size * size), shine = new Float32Array(size * size);
+  for (let y = 0, i = 0; y < size; y++) {
+    for (let x = 0; x < size; x++, i++) {
       const u = (x + .5) * 2 / size - 1, v = (y + .5) * 2 / size - 1;
       const radius = Math.sqrt(u * u + v * v);
       if (radius > 1) continue;
       const z = Math.sqrt(1 - radius * radius);
-      const light = saturn ? -.46 * u - .79 * v : -.73 * u - .61 * v;
+      const light = type === 'saturn' ? -.46 * u - .79 * v : -.73 * u - .61 * v;
       const sun = clamp(.42 + .56 * light - .045 * z);
       const edge = clamp(light * 2 + .2) * (1 - z) ** 5;
-      const longitude = Math.atan2(u, z);
-      let red, green, blue;
-      if (saturn) {
-        const lat = Math.asin(.995 * v - z * .10);
-        const eddy = clouds(5 * longitude, 13 * lat);
-        const stripe = lat + .15 * eddy + .01 * noise(31 * longitude, 53 * lat);
-        const bands = noise(32, stripe * 15) * .61 + noise(33, stripe * 57) * .31 +
-          noise(10, stripe * 125) * .08;
-        const tint = smooth(clamp(1.75 * bands - .33));
-        red = 249 + 13 * tint;
-        green = 209 + 34 * tint;
-        blue = 187 + 54 * tint;
-      } else if (ice) {
-        const lat = Math.asin(v);
-        const a = longitude * 3 + lat * 2, b = lat * 3.8;
-        const flow = clouds(a, b);
-        const detail = clouds(a * 2.5 + flow * 3, b * 2.5 + flow * 5);
-        const land = smooth(clamp((flow + detail * .6 - .74) * 10));
-        const frost = smooth(clamp((detail + Math.abs(v) * .12 - .51) * 10));
-        red = mix(153 + land * 52, 234, frost);
-        green = mix(191 + land * 26, 243, frost);
-        blue = mix(211 - land * 25, 251, frost);
-      } else {
-        const rock = (clouds(6 * longitude, v * 9) - .5) * 74;
-        red = 247 + rock;
-        green = (type === 'terra' ? 209 : 244) + rock;
-        blue = (type === 'terra' ? 184 : 241) + rock;
-      }
+      longitude[i] = Math.round(Math.atan2(u, z) * 512 / TAU);
       // Cool reflected light below, warm sunlight and a narrow atmospheric rim above.
       const haze = 13 * Math.pow(clamp(v), 3);
-      const weight = .12 + .88 * sun;
-      const shine = 111 * edge + 12 * sun ** 5 + haze;
-      data[p] = mix(131, red, weight) + shine;
-      data[p + 1] = mix(161, green, weight) + shine;
-      data[p + 2] = mix(186, blue, weight) + shine;
-      data[p + 3] = 255 * clamp((1 - radius) * size / 2);
+      weight[i] = .12 + .88 * sun;
+      shine[i] = 111 * edge + 12 * sun ** 5 + haze;
+      data[4 * i + 3] = 255 * clamp((1 - radius) * size / 2);
     }
   }
-  ctx.putImageData(image, 0, 0);
-  return ctx.canvas;
+  // Only the surface moves. Lighting and limb stay fixed as the planet spins.
+  let previous;
+  return time => {
+    const offset = Math.floor(time * 512 / period);
+    if (previous === offset) return ctx.canvas;
+    previous = offset;
+    for (let y = 0, i = 0; y < size; y++) {
+      for (let x = 0; x < size; x++, i++) {
+        const p = i * 4;
+        if (!data[p + 3]) continue;
+        const q = (y * 512 + ((longitude[i] - offset) & 511)) * 3;
+        data[p] = mix(131, texture[q], weight[i]) + shine[i];
+        data[p + 1] = mix(161, texture[q + 1], weight[i]) + shine[i];
+        data[p + 2] = mix(186, texture[q + 2], weight[i]) + shine[i];
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    return ctx.canvas;
+  };
 }
 
-function ringedPlanet() {
-  const ctx = surface(660, 324);
-  ctx.translate(330, 162);
+function ringBelt() {
+  const ctx = surface(660, 72);
+  ctx.translate(330, 36);
   ctx.scale(150, 150);
   const rings = [
     [1.29, 1.43, .25], [1.46, 1.53, .36], [1.54, 1.72, .54],
@@ -213,7 +243,6 @@ function ringedPlanet() {
     ctx.restore();
   }
   ringHalf(false);
-  ctx.drawImage(globe('saturn', 300), -1, -1, 2, 2);
   ringHalf(true);
   return ctx.canvas;
 }
@@ -246,17 +275,81 @@ function meteor(ctx, glimmer, t, w, h) {
   ctx.restore();
 }
 
+// Tilt the projected orbits. Fitting each entire ellipse inside the viewport
+// keeps the motion fluid at its edges, even with the moons at full extension.
+export function planetPositions(time, width, height, layout) {
+  const { saturn, blue, terra, expanded, wide } = layout;
+  const portrait = expanded && width < height * .86;
+  const shortPortrait = portrait && width > height * .54;
+  const narrow = !expanded && !wide && !layout.compact;
+  function orbit(center, ax, ay, phase, padX, padY) {
+    const x = Math.max(padX + ax, Math.min(center.x, width - padX - ax));
+    const y = Math.max(padY + ay, Math.min(center.y, height - padY - ay));
+    return {
+      x: x + ax * Math.cos(phase),
+      y: y + ay * Math.sin(phase + .76),
+      r: center.r * (1 + .065 * Math.sin(phase))
+    };
+  }
+  const spread = wide ? (width - blue.x) * .48 : width * .047;
+  // In short portrait views the traveler and easel fill most of the lower
+  // left quadrant. Route the little planet down its far edge instead.
+  const rings = { ...saturn }, ice = { ...blue };
+  if (shortPortrait) {
+    rings.x += width * .103;
+    rings.r *= .68;
+    ice.r *= .82;
+    ice.y -= height * .036;
+  } else if (expanded && !portrait) rings.x -= width * .04;
+  if (narrow) {
+    rings.x += width * .098;
+    rings.r = Math.min(rings.r, width * .098);
+    ice.y -= height * .05;
+  }
+  let rock;
+  if (terra) {
+    const path = { ...terra };
+    if (shortPortrait) {
+      path.x = width * .047;
+      path.r *= .73;
+    } else {
+      path.y = Math.min(path.y, layout.earth.y - layout.actor * 1.12 - height * .042 - terra.r * 1.2);
+    }
+    rock = orbit(path, shortPortrait ? width * .01 : spread, height * .042,
+      4.4 + time * TAU / 27, path.r * 1.08, path.r * 1.08);
+  }
+  return {
+    saturn: orbit(rings, width * (portrait ? .051 : .077), height * (portrait || narrow ? .04 : .061),
+      1.96 + time * TAU / 49, rings.r * 2.53, rings.r * 1.78),
+    blue: orbit(ice, spread, height * (portrait ? .046 : .056),
+      5.73 + time * TAU / 36, ice.r * 2.14, ice.r * 1.49),
+    terra: rock
+  };
+}
+
+// Projected semiaxes and moon radii in planet radii, plane tilt, period and phase.
+const saturnMoons = [
+  [2.29, .68, .15, -.47, 19.8, -.07],
+  [2.18, 1.1, .20, -.26, 17.9, 3.27],
+  [1.92, .5, .09, .89, 14.6, 4.02]
+];
+const iceMoons = [
+  [1.84, .97, .19, .36, 16.3, -.2],
+  [1.58, .54, .14, -.33, 12.8, 3.6]
+];
+
 export function createSky() {
   const stars = starfield(1920, 690);
   const galaxy = spiral(), glimmer = glint();
-  const saturn = ringedPlanet(), ice = globe('ice', 216);
-  const moon = globe('moon', 72), terra = globe('terra', 84);
+  const belt = ringBelt(), saturn = globe('saturn', 240, 34), ice = globe('ice', 192, 28);
+  const moon = globe('moon', 64, Infinity)(0), terra = globe('terra', 76, 20);
   const rand = randomSource(42);
   const twinkles = Array.from({ length: 116 }, () =>
     [rand(), rand(), 5 + rand() ** 2 * 10, rand() * TAU, .5 + rand() * 1.5]);
 
   return function drawSky(ctx, time, width, height, layout) {
-    const { compact, galaxy: g, saturn: s, blue: b } = layout;
+    const { compact, galaxy: g } = layout;
+    const planets = planetPositions(time, width, height, layout);
     ctx.save();
     ctx.imageSmoothingQuality = 'medium';
     // Crop a central portion of the dust band on portrait displays.
@@ -276,6 +369,10 @@ export function createSky() {
     nebula(width * .396, height * .287, scale * .067, -.43, .66);
     nebula(width * .49, height * .812, scale * .072, .54, .56);
     if (!compact) nebula(width * .93, height * .859, scale * .083, -.49, .61);
+    if (layout.beacon) {
+      const { x, y, r, angle, opacity } = layout.beacon;
+      nebula(x, y, r, angle, opacity);
+    }
     for (const [x, y, size, phase, speed] of twinkles) {
       const d = size * Math.min(1, height / 470);
       ctx.globalAlpha = .54 + .44 * Math.sin(speed * time + phase);
@@ -287,50 +384,54 @@ export function createSky() {
     function ball(image, x, y, r) {
       ctx.drawImage(image, x - r, y - r, 2 * r, 2 * r);
     }
-    if (layout.terra) {
-      const { x, y, r } = layout.terra;
+    if (planets.terra) {
+      const { x, y, r } = planets.terra;
       ctx.globalAlpha = .65;
-      ball(terra, x + .09 * r * Math.sin(time * .2), y + .19 * r * Math.sin(time * .28), r);
+      ball(terra(time), x, y, r);
       ctx.globalAlpha = 1;
     }
 
     function system(planet, ringed) {
       const { x, y, r } = planet;
-      const tilt = ringed ? -.46 : .34;
+      const tilt = ringed ? -.32 + .065 * Math.sin(time * .16) : .18;
       ctx.save();
-      const drift = time * (ringed ? .29 : .34);
-      ctx.translate(x + .08 * r * Math.sin(drift), y + (ringed ? .16 : -.18) * r * Math.sin(drift));
-      ctx.rotate(tilt);
+      ctx.translate(x, y);
       function satellites(front) {
-        for (let i = 0; i < 2; i++) {
-          const phase = (ringed ? -.07 : i ? .44 : -.18) + i * Math.PI + time *
-            (ringed ? .135 - .034 * i : .16 - .052 * i);
+        for (const [a, b, size, plane, period, start] of ringed ? saturnMoons : iceMoons) {
+          const phase = start + time * TAU / period;
           const depth = Math.sin(phase);
           if ((depth > 0) !== front) continue;
-          const distance = ringed ? 2.23 : 1.82;
-          const dx = distance * r * Math.cos(phase), dy = depth * r * (ringed ? .96 : 1.05);
-          ctx.save();
-          ctx.translate(dx, dy);
-          ctx.rotate(-tilt);
-          ball(moon, 0, 0, (.145 + .06 * i) * r * (1 + .09 * depth));
-          ctx.restore();
+          const dx = a * r * Math.cos(phase), dy = b * r * depth;
+          const mx = dx * Math.cos(plane) - dy * Math.sin(plane);
+          const my = dx * Math.sin(plane) + dy * Math.cos(plane);
+          const radius = size * r * (1 + .16 * depth);
+          if (front && Math.hypot(mx, my) < r + radius * 2) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, TAU);
+            ctx.clip();
+            ctx.fillStyle = '#4759773d';
+            ctx.beginPath();
+            ctx.arc(mx + radius * .74, my + radius * .58, radius * .86, 0, TAU);
+            ctx.fill();
+            ctx.restore();
+          }
+          ball(moon, mx, my, radius);
         }
       }
       satellites(false);
       ctx.save();
-      ctx.rotate(-tilt);
-      if (ringed) {
-        ctx.rotate(-.32);
-        ctx.drawImage(saturn, -2.2 * r, -1.08 * r, 4.4 * r, 2.16 * r);
-      } else {
-        ball(ice, 0, 0, r);
-      }
+      ctx.rotate(tilt);
+      // Draw the far half behind the disk, then its equator and the near half.
+      if (ringed) ctx.drawImage(belt, 0, 0, 660, 36, -2.2 * r, -.24 * r, 4.4 * r, .24 * r);
+      ball(ringed ? saturn(time) : ice(time), 0, 0, r);
+      if (ringed) ctx.drawImage(belt, 0, 36, 660, 36, -2.2 * r, 0, 4.4 * r, .24 * r);
       ctx.restore();
       satellites(true);
       ctx.restore();
     }
-    system(s, true);
-    system(b, false);
+    system(planets.saturn, true);
+    system(planets.blue, false);
     ctx.restore();
   };
 }

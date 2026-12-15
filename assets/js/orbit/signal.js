@@ -1,3 +1,7 @@
+import { planetPositions } from './sky.js?v=2';
+import { flightAt } from './transport.js?v=2';
+import { drawVisitor, VISITOR_COUNT } from './visitors.js';
+
 // Five columns, seven bits per column. The alphabet doesn't depend on installed fonts.
 const runes = [
   [7, 8, 126, 8, 7], [28, 34, 73, 34, 28], [98, 20, 9, 20, 98],
@@ -6,78 +10,121 @@ const runes = [
   [23, 36, 68, 36, 23], [62, 9, 85, 9, 62], [65, 34, 28, 34, 65],
   [3, 68, 63, 68, 3], [31, 32, 77, 32, 31], [6, 15, 30, 15, 6]
 ];
-const palettes = [
-  ['#4aa38e', '#86ddb0', '#d6ffbb'],
-  ['#8063bb', '#be9bec', '#fddcff'],
-  ['#418ac0', '#76d6ee', '#ccfffa']
-];
 
-function portrait(ctx, age, variant) {
-  const [shade, skin, light] = palettes[variant];
-  const ink = '#243951';
-  const block = (color, x, y, w, h) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(x, y, w, h);
-  };
-  // Lit top and side of the cube, with two independently blinking antennae.
-  for (let i = 0; i < 2; i++) {
-    const x = 4 + i * 9;
-    block(ink, x, 2, 1, 5);
-    block(ink, x - 1, 0, 3, 3);
-    block(Math.sin(age * 5 + i) > 0 ? '#fff' : '#ffce64', x, 1, 1, 1);
-  }
-  block(ink, 2, 5, 15, 14);
-  block(ink, 0, 10, 19, 5);
-  block(shade, 1, 11, 17, 3);
-  block(shade, 3, 6, 13, 12);
-  block(light, 3, 6, 13, 2);
-  block(skin, 3, 8, 11, 9);
-  block(light, 3, 8, 1, 8);
-  block(light, 5, 8, 3, 1);
-  for (const x of [4, 10]) {
-    if ((age + 1.3) % 2.6 < .14) {
-      block(ink, x, 12, 3, 1);
-    } else {
-      block(ink, x, 10, 3, 4);
-      block('white', x, 10, 1, 1);
-      block('#5381a8', x + 1, 13, 2, 1);
+const accents = ['#c23573', '#217ea9', '#26785d', '#b2462d',
+  '#7051ab', '#995d15', '#136c77', '#69429b'];
+
+// A fresh permutation for each round, with no repeat at the boundary.
+export function createReceiver() {
+  let previous = -1;
+  const pool = [];
+  return function receive(start) {
+    if (!pool.length) {
+      for (let i = 0; i < VISITOR_COUNT; i++) pool.push(i);
     }
-    block('#ffabb0', x, 14, 2, 1);
-  }
-  block(ink, 8, 14, 2, age < 1.6 && Math.sin(age * 20) > 0 ? 2 : 1);
+    const available = pool.filter(id => id !== previous);
+    const species = available[Math.floor(Math.random() * available.length)];
+    pool.splice(pool.indexOf(species), 1);
+    previous = species;
+    const glyphs = Array.from({ length: 6 }, () => Math.floor(Math.random() * 14));
+    if (Math.random() < .28) glyphs[5] = 14;
+    return { start, end: start + 4.6 + Math.random() * 1.6, species, glyphs };
+  };
 }
 
-export function drawSignal(ctx, age, id, unit) {
-  if (age < 0 || age > 5.5) return;
-  const enter = Math.min(1, age / .32);
-  const fade = Math.min(1, (5.5 - age) / .4);
+// Choose once per arrival. Test the planets at the beginning, middle and end
+// of the message so the bubble doesn't chase them across the screen.
+export function placeSignal(width, height, layout, visit, previous) {
+  const { wide, expanded, earth, actor } = layout;
+  const gutter = (width - 1120) / 2;
+  const stacked = wide && gutter < 135;
+  const unit = Math.min(height / 120, stacked ? (gutter - 6) / 49 : layout.unit);
+  const w = (stacked ? 49 : 70) * unit, h = (stacked ? 44 : 26) * unit;
+  const obstacles = [
+    { x: earth.x, y: earth.y + earth.radius, r: earth.radius + 10 },
+    { x: earth.x, y: earth.y - actor * .47, r: actor * .8 },
+    { x: width - 54, y: 25, r: 62 }
+  ];
+  for (const t of [visit.start, (visit.start + visit.end) / 2, visit.end]) {
+    const { saturn, blue, terra } = planetPositions(t, width, height, layout);
+    obstacles.push({ ...saturn, r: 1.15 * saturn.r }, { ...blue, r: 1.24 * blue.r });
+    if (terra) obstacles.push({ ...terra, r: terra.r + 4 });
+    // Each end of the tilted rings extends past the disk.
+    for (const side of [-1, 1]) {
+      const offset = side * 1.58 * saturn.r;
+      obstacles.push({ x: saturn.x + offset * .95, y: saturn.y - offset * .31, r: saturn.r * .59 });
+    }
+  }
+  for (let t = visit.start; t <= visit.end + .25; t += .5) {
+    const { size, u, y } = flightAt(t, earth.r, height - earth.y, actor);
+    obstacles.push({ x: earth.x + earth.r * u, y: earth.y + y(u), r: size * .56 });
+  }
+  const top = expanded ? 12 : 68;
+  const edge = wide ? 3 : 10;
+  const span = (wide ? gutter : width) - w - 2 * edge;
+  let best, score = -Infinity;
+  for (let i = 0; i < 96; i++) {
+    let x = edge + w / 2 + Math.random() * Math.max(0, span);
+    if (wide && i % 2) x = width - x;
+    const y = top + h / 2 + Math.random() * (height - top - h - edge);
+    let space = Infinity;
+    for (const body of obstacles) {
+      const dx = Math.max(0, Math.abs(x - body.x) - w / 2);
+      const dy = Math.max(0, Math.abs(y - body.y) - h / 2);
+      space = Math.min(space, Math.hypot(dx, dy) - body.r);
+    }
+    if (previous && space >= 0) {
+      const distance = Math.hypot(x - previous.x, y - previous.y);
+      space = Math.min(space, Math.max(0, distance - Math.min(width, height) * .24));
+    }
+    if (space > score) {
+      best = { x, y, w, h, unit, stacked };
+      score = space;
+    }
+    if (space > 8) break;
+  }
+  best.beacon = {
+    x: best.x, y: best.y + h * .4, r: 32 * unit,
+    angle: (Math.random() < .5 ? -1 : 1) * (.18 + Math.random() * .32)
+  };
+  return best;
+}
+
+export function drawSignal(ctx, time, visit, placement) {
+  const { start, end, species, glyphs } = visit;
+  const { x, y, unit, stacked } = placement;
+  const age = time - start;
+  const enter = Math.min(1, age / .35);
+  const fade = Math.min(1, (end - time) / .42);
   const scale = unit * (1 + (enter - 1) ** 2 * (2.6 * enter - 1)) * fade;
   ctx.save();
+  ctx.translate(x, y);
   ctx.globalAlpha = enter * fade;
   ctx.scale(scale, scale);
-  ctx.translate(-33, -25 + Math.sin(age * 3) * .6);
-  portrait(ctx, age, id % palettes.length);
+  ctx.translate(stacked ? -10 : -33.5, (stacked ? .5 : -9) + Math.sin(age * 3) * .65);
+  drawVisitor(ctx, age, species);
 
-  // A stepped bubble with a little tail. The message types itself out.
+  // Speech moves above the portrait when the homepage margins are narrow.
+  ctx.translate(stacked ? -12.5 : 22, stacked ? -20 : -2);
+  const tail = stacked ? 22 : 5;
+  const edge = [[2,0],[43,0],[43,2],[45,2],[45,13],[43,13],[43,15],
+    [tail+2,15],[tail+2,17],[tail,17],[tail,19],[tail-3,19],[tail-3,15],
+    [2,15],[2,13],[0,13],[0,2],[2,2]];
   ctx.beginPath();
-  const edge = [[23,0],[64,0],[64,2],[66,2],[66,13],[64,13],[64,15],
-    [27,15],[27,17],[24,17],[24,19],[21,19],[21,17],[23,17],[23,13],
-    [21,13],[21,2],[23,2]];
-  for (const [x, y] of edge) ctx.lineTo(x, y);
+  for (const [u, v] of edge) ctx.lineTo(u, v);
   ctx.closePath();
   ctx.fillStyle = '#fcfefff5';
-  ctx.strokeStyle = '#3e566f';
+  ctx.strokeStyle = accents[species];
   ctx.lineWidth = .85;
   ctx.fill();
   ctx.stroke();
-  const length = Math.min(6, Math.floor(age * 5));
+  const length = Math.min(glyphs.length, Math.floor(age * 5));
   for (let j = 0; j < length; j++) {
-    const heart = j === 5 && id % 2 === 0;
-    const glyph = runes[heart ? 14 : (id * 3 + j * 5 + 3) % 14];
-    ctx.fillStyle = heart ? '#ef7485' : '#345273';
-    glyph.forEach((column, x) => {
-      for (let y = 0; y < 7; y++) {
-        if (column & (1 << y)) ctx.fillRect(25 + j * 6.5 + x, 4 + y, 1.06, 1.06);
+    const glyph = glyphs[j];
+    ctx.fillStyle = glyph === 14 ? '#ef5476' : accents[species];
+    runes[glyph].forEach((column, u) => {
+      for (let v = 0; v < 7; v++) {
+        if (column & (1 << v)) ctx.fillRect(4 + j * 6.5 + u, 4 + v, 1.06, 1.06);
       }
     });
   }

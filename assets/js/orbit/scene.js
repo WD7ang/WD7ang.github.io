@@ -1,8 +1,8 @@
-import { createSky } from './sky.js';
-import { createEarth } from './earth.js?v=2';
-import { drawFlight } from './transport.js';
-import { drawTraveler, ACTIVITY_COUNT, ACTIVITY_SECONDS } from './traveler.js';
-import { drawSignal } from './signal.js';
+import { createSky } from './sky.js?v=2';
+import { createEarth } from './earth.js?v=3';
+import { drawFlight } from './transport.js?v=2';
+import { drawTraveler, ACTIVITY_COUNT, ACTIVITY_SECONDS } from './traveler.js?v=2';
+import { createReceiver, placeSignal, drawSignal } from './signal.js?v=2';
 
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
 const point = (x, y, r) => ({ x, y, r });
@@ -15,14 +15,14 @@ function compose(w, h, expanded) {
   const scale = portrait ? w : Math.min(h, w * .62);
   if (expanded) {
     return {
-      compact,
+      compact, expanded,
       earth: point(w * (portrait ? .24 : .125), h - scale * (portrait ? .51 : .435), w * (portrait ? .81 : .425)),
       actor: scale * (portrait ? .29 : .209),
       saturn: point(w * (portrait ? .64 : .63), h * (portrait ? .37 : .46), scale * .122),
       blue: point(w * (portrait ? .25 : .865), h * .2, scale * .095),
       terra: point(w * (portrait ? .27 : .25), h * (portrait ? .48 : .365), scale * .026),
       galaxy: point(w * (portrait ? .71 : .834), h * (portrait ? .595 : .715), w * (portrait ? .2 : .126)),
-      unit: Math.min(w * .0046, clamp(scale / 184, 2, 5))
+      unit: Math.min(w * .0056, clamp(scale / 198, 2, 5))
     };
   }
   if (compact) {
@@ -49,7 +49,7 @@ function compose(w, h, expanded) {
       : point(w * .597, Math.min(171, h * .21), scale * .056),
     terra: point(wide ? inset * 1.24 : w * .25, h * .312, scale * .024),
     galaxy: point(wide ? w - inset : w * .835, h * .715, w * .126),
-    unit: wide ? clamp(margin / 75, 1.14, 4) : 2.4
+    unit: wide ? clamp((margin - 8) / 72, 1.25, 4) : 2.4
   };
 }
 
@@ -78,6 +78,7 @@ function start(stage) {
   const globeControl = stage.querySelector('.orbit-earth');
   const traveler = stage.querySelector('.orbit-traveler');
   const signal = stage.querySelector('.orbit-signal');
+  const guest = signal.querySelector('span');
   const viewer = document.createElement('dialog');
   viewer.className = 'orbit-viewer';
   viewer.setAttribute('aria-label', stage.getAttribute('aria-label'));
@@ -86,16 +87,40 @@ function start(stage) {
   const pose = 2.58;
   let paused = motion.matches;
   let time = 0, activityTime = pose;
-  let message = 0, received = paused ? -2 : 2.5;
+  const receive = createReceiver();
+  let visit, placement;
+  let nextVisit = paused ? 0 : 1 + Math.random() * 2.5;
   let frame = 0, last = 0;
   let turn = 0, drag = null;
   let width, height, layout;
+
+  function positionGuest() {
+    placement = placeSignal(width, height, layout, visit, placement);
+    const { x, y, w, h } = placement;
+    target(guest, x, y, w, h);
+  }
+
+  function arrive() {
+    visit = receive(time - (paused ? 2 : 0));
+    nextVisit = visit.end + 2.5 + Math.random() * 8;
+    positionGuest();
+    guest.hidden = false;
+  }
 
   function draw() {
     if (!layout || document.hidden) return;
     sky ??= createSky();
     earth ??= createEarth();
-    const { earth: globe, actor, galaxy, unit } = layout;
+    const { earth: globe, actor } = layout;
+    if (time >= nextVisit) arrive();
+    if (visit && time >= visit.end) {
+      visit = layout.beacon = null;
+      guest.hidden = true;
+    }
+    if (visit) {
+      layout.beacon = placement.beacon;
+      layout.beacon.opacity = Math.min(.94, (time - visit.start) * 3, (visit.end - time) * 2);
+    }
     sky(ctx, time, width, height, layout);
     ctx.save();
     ctx.translate(globe.x, globe.y);
@@ -105,15 +130,14 @@ function start(stage) {
     ctx.translate(-actor * .15, actor * .085);
     drawTraveler(ctx, activityTime, actor);
     ctx.restore();
-    ctx.save();
-    ctx.translate(galaxy.x, galaxy.y);
-    drawSignal(ctx, time - received, message, unit);
-    ctx.restore();
+    if (visit) drawSignal(ctx, time, visit, placement);
   }
 
   function resize() {
     const rect = stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
+    if (width === rect.width && height === rect.height &&
+        !!layout.expanded === viewer.open && layout.dpr === devicePixelRatio) return;
     width = rect.width;
     height = rect.height;
     const pixels = viewer.open ? 3600000 : 2400000;
@@ -122,6 +146,7 @@ function start(stage) {
     canvas.height = Math.round(height * dpi);
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     layout = compose(width, height, viewer.open);
+    layout.dpr = devicePixelRatio;
     const { actor, earth, galaxy, unit } = layout;
     // Use the same circular cap for the terrain and the drag target.
     const depth = height - earth.y;
@@ -133,7 +158,8 @@ function start(stage) {
     }
     traveler.hidden = signal.hidden = !viewer.open && !layout.wide;
     target(traveler, earth.x, earth.y - actor * .47, actor * 1.59, actor * 1.2);
-    target(signal, galaxy.x, galaxy.y - 10 * unit, 69 * unit, 38 * unit);
+    target(signal, galaxy.x, galaxy.y, Math.min(64 * unit, 1.9 * (width - galaxy.x)), Math.max(44, 24 * unit));
+    if (visit) positionGuest();
     draw();
   }
 
@@ -146,10 +172,6 @@ function start(stage) {
     const delta = Math.min(.1, elapsed / 1000);
     time += delta;
     activityTime += delta;
-    if (time - received > 14 + 3 * Math.sin(message * 7)) {
-      message++;
-      received = time;
-    }
     draw();
   }
 
@@ -196,8 +218,7 @@ function start(stage) {
     draw();
   });
   signal.addEventListener('click', () => {
-    message++;
-    received = time - (paused ? 2 : .12);
+    arrive();
     draw();
   });
   pause.addEventListener('click', () => {

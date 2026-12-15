@@ -57,13 +57,19 @@ export function drawBoat(ctx, type, time, size) {
   ctx.restore();
 }
 
-export function drawFlight(ctx, time, extent, depth, actor) {
+// Sampling the same path ahead of time keeps the pilot clear of visitors.
+export function flightAt(time, extent, depth, actor) {
   const phase = (.32 + time / 30) % 1;
   const u = 1.18 - phase * 1.93;
   const altitude = Math.max(depth * .34, actor * 1.31);
   const rise = altitude + depth * .32;
   const y = t => rise * Math.max(t, 0) ** 2 - altitude;
   const size = Math.min(112, Math.max(40, extent * .135));
+  return { phase, u, rise, size, y };
+}
+
+export function drawFlight(ctx, time, extent, depth, actor) {
+  const { phase, u, rise, size, y } = flightAt(time, extent, depth, actor);
   ctx.save();
   ctx.globalAlpha = Math.min(1, phase * 12, (1 - phase) * 12);
   // The trail is sampled from the preceding flight path, not rotated with the plane.

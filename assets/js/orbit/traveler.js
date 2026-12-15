@@ -3,12 +3,13 @@ export const ACTIVITY_SECONDS = 7;
 
 const { sin, cos, PI } = Math;
 const wood = ['#ba6d35', '#774128', '#f9be76'];
-const skin = ['#dc996f', '#a76650', '#ffcea0'];
-const shirt = ['#03b6bd', '#08788a', '#43e3df'];
-const sleeve = ['#079fae', '#086877', '#34d4d1'];
-const pants = ['#4654af', '#303875', '#6877da'];
-const boot = ['#44465c', '#292b42', '#63677e'];
-const hair = ['#75442c', '#422a25', '#a77549'];
+const leather = ['#75442c', '#422a25', '#a77549'];
+const skin = ['#efb18b', '#b87562', '#ffd8ab'];
+const coat = ['#343a47', '#1c222f', '#646e79'];
+const sleeve = ['#424957', '#242c39', '#606a76'];
+const pants = ['#384055', '#222839', '#525b71'];
+const boot = ['#2a2831', '#1d1922', '#494652'];
+const hair = ['#232530', '#131722', '#4b4951'];
 
 function rect(c, color, x, y, w, h) {
   c.fillStyle = color;
@@ -56,33 +57,43 @@ function head(c, t, x, y, tilt) {
   c.save();
   c.translate(x, y);
   c.rotate(tilt);
-  c.scale(1, 1.15);
-  // Eight-by-eight face, with a foreshortened side and darker hair at the nape.
-  block(c, -1, -8, 8, 8, 5.1, hair);
-  rect(c, '#563628', -4.8, -8, 1.25, 1);
-  rect(c, '#372425', -6.1, -6.2, 2.55, 2);
-  rect(c, '#4e3126', -2.28, -6, 1.28, 1);
-  rect(c, '#633b27', 0, -8, 2, 1);
-  rect(c, '#8d5734', 4, -7, 2, 1);
-  polygon(c, '#ab6b50', -6.1, -2, -3.55, -1.5, -3.55, -4.5, -2.28, -4.25,
-    -2.28, -3.25, -.94, -3, -.94, 0, -6.1, -1.07);
-  rect(c, '#ca8460', -3.55, -4.4, 1.27, 1.5);
-  rect(c, '#e2a177', -1, -5, 8, 5);
-  rect(c, '#edb68a', 0, -6, 6, 2);
-  rect(c, '#f7c796', 4, -6, 2, 1);
-  rect(c, '#f4bc87', 5, -3, 2, 1);
-  rect(c, '#fed39e', 6.7, -5, .3, 4);
-  rect(c, '#f8c184', 0, -8, 6.7, .16);
-  rect(c, '#bd7359', -1, -3, 1, 2);
-  rect(c, '#6c3826', 1, -2, 4, 2);
-  rect(c, '#994832', 2, -2, 2, 1);
-  rect(c, '#b5654a', 2, -3, 2, 1);
+  c.scale(1, 1.1);
+  // Weidong's swept-back hair, high forehead and long side locks.
+  block(c, -2.3, -7.6, 8.9, 7.6, 3.6, skin);
+  rect(c, '#ffc79f', -1.4, -6.5, 8, 5.5);
+  rect(c, '#ffd8ad', 4.25, -6.55, 2, 1.6);
+  rect(c, '#ffe0b5', 6.15, -5.4, .45, 4.75);
+  rect(c, '#ea9c7c', -2.3, -2.7, 1.35, 2.35);
+  rect(c, '#e69d7f', -1.25, -2.5, 1.65, .55);
+  rect(c, '#f1ab8b', 4.6, -2.55, 1.55, .55);
+  block(c, -2.7, -8.2, 9.5, 1.85, 3.8, hair);
+  block(c, -.45, -8.95, 6.25, 1.3, 3.35, hair);
+  rect(c, '#393844', .4, -8.95, 4.5, .45);
+  rect(c, '#141a25', -.45, -6.85, 5.65, .54);
+  rect(c, '#3d3a42', 5.8, -8.2, 1, 1.3);
+  rect(c, hair[0], 5.95, -6.55, .85, 1.45);
+  block(c, -2.7, -7.45, 1.9, 1.6, 3.9, hair);
+  rect(c, hair[1], -6.6, -7, 4.45, 4.15);
+  rect(c, hair[0], -6.3, -6.7, 1.4, 2.5);
+  rect(c, hair[1], -6.27, -4, 1.6, 2.8);
+  rect(c, hair[0], -5.96, -2, 1.2, 1.45);
+  rect(c, hair[0], -2.72, -6.6, 1.25, 2.65);
+  block(c, -4.13, -3.8, 1.35, 1.95, .75, skin);
+  rect(c, '#c67c67', -3.95, -3.32, .77, .87);
+  rect(c, '#df9273', 1.92, -2.7, 1.1, .55);
+  rect(c, '#ffdbaf', 2.42, -3.04, .6, .4);
+  rect(c, '#9d5146', 1.28, -1.38, 2.32, .47);
+  rect(c, '#b36452', 3.6, -1.62, .46, .45);
   const blink = (t + .49) % 3.2 < .14;
-  for (const eye of [0, 4]) {
-    if (blink) rect(c, '#6d3c33', eye, -3.35, 2, .32);
+  for (const eye of [-1.05, 3.42]) {
+    rect(c, '#4a3432', eye, -4.85, 2.2, .45);
+    if (blink) rect(c, '#392930', eye, -3.35, 2.1, .32);
     else {
-      rect(c, '#fff6e3', eye, -4, 2, 1);
-      rect(c, '#44469a', eye + (eye === 0 ? 1 : 0), -4, 1, 1);
+      const iris = eye + (eye < 0 ? .78 : .46);
+      rect(c, '#fff9e9', eye, -3.93, 2.14, 1);
+      rect(c, '#2b2227', iris, -4, 1.18, 1.16);
+      rect(c, '#805441', iris, -3.17, 1.18, .33);
+      rect(c, '#fff7df', iris + .7, -3.96, .35, .34);
     }
   }
   c.restore();
@@ -96,9 +107,9 @@ function arm(c, x, y, handX, handY, bend = 1) {
   const elbow = Math.min(2.65, Math.sqrt(Math.max(0, 24 - length * length / 4))) * bend;
   const bx = x + dx * .5 - dy / length * elbow;
   const by = y + dy * .5 + dx / length * elbow;
-  bar(c, bx - (handX - bx) * .16, by - (handY - by) * .16, handX, handY, 3.65, skin);
-  bar(c, x - (bx - x) * .25, y - (by - y) * .25, bx, by, 4.15, sleeve);
-  block(c, handX - .75, handY - 1.8, 2.7, 3.55, 1, skin);
+  bar(c, x - (bx - x) * .25, y - (by - y) * .25, bx, by, 4.15, coat);
+  bar(c, bx - (handX - bx) * .16, by - (handY - by) * .16, handX, handY, 3.85, sleeve);
+  block(c, handX - .75, handY - 1.26, 2.6, 2.9, 1, skin);
 }
 
 function leg(c, x, y, footX, footY, bend = 0) {
@@ -114,13 +125,22 @@ function body(c, t, y, tilt, lean = 0) {
   c.save();
   c.translate(0, y);
   c.rotate(lean);
-  block(c, -2.55, -11.3, 7, 11.7, 2.3, shirt);
-  rect(c, '#009aa9', -2.55, -3, 2.7, 3.4);
-  rect(c, '#068a99', -2.55, -.6, 5, 1);
-  rect(c, '#08a4af', 2.45, -7, 1, 4);
-  rect(c, '#48dbd2', 3.45, -10, 1, 3);
-  rect(c, '#166d7b', -.55, -11.3, 4, 1.25);
-  rect(c, skin[1], .45, -11.3, 2, 1.3);
+  // Charcoal overcoat, waistcoat and cream collar from the Edinburgh photo.
+  block(c, -2.8, -11.3, 7.75, 13.7, 2.3, coat);
+  rect(c, '#252735', -.42, -10.7, 3.55, 11.9);
+  rect(c, '#191f2d', .9, -6.55, .86, 8.95);
+  rect(c, '#515868', -2.85, -11, 2.3, 2.25);
+  rect(c, '#555d69', 3.1, -11.15, 2.3, 2.2);
+  for (let i = 0; i < 3; i++) {
+    rect(c, '#444c5c', -1.85 + i * .55, -9 + i * 1.3, 1.6, 1.4);
+    rect(c, '#505866', 2.8 - i * .55, -9 + i * 1.3, 1.56, 1.4);
+    rect(c, '#c5996e', .07, -5.2 + i * 3, .6, .62);
+  }
+  rect(c, '#ebd0ad', -.45, -11.3, 3.56, 1.85);
+  rect(c, '#dfbe9b', .76, -10.2, 1.28, 2.95);
+  rect(c, '#fff1d5', -.1, -10.45, 1.24, 1.6);
+  rect(c, '#fff1d5', 1.71, -10.45, 1.13, 1.6);
+  rect(c, '#e8e4d8', 3.92, -10.1, .97, .48);
   head(c, t, 0, -11.05 + .13 * sin(t * 3.3), tilt);
   c.restore();
 }
@@ -181,7 +201,7 @@ function painting(c, t) {
   const hand = 5.65 + (x - 15.6) * .3;
   const palm = -17.2 + (y + 20) * .53;
   arm(c, -3.9 + .18 * (x - 14), -21.1, hand, palm);
-  bar(c, hand - 1.1, palm + .25, x, y, .9, hair);
+  bar(c, hand - 1.1, palm + .25, x, y, .9, leather);
   bar(c, x + .19 * (hand - x), y + .19 * (palm - y), x, y, 1.3, boot);
   rect(c, '#085e59', x - .4, y - .6, 1.45, 1.3);
 }
@@ -202,7 +222,7 @@ function hiking(c, t) {
   c.translate(-5, y + .27 * sin(stride * 2));
   c.rotate(.12);
   block(c, -3, -11, 5.2, 10, 3, wood);
-  block(c, -3, -11, 5.4, 3.4, 3.4, hair);
+  block(c, -3, -11, 5.4, 3.4, 3.4, leather);
   block(c, -5.6, -8, 2.2, 5.7, 1.7, wood);
   rect(c, '#ffe082', -5.3, -7, 1.25, 1.5);
   block(c, -4.4, -14, 6.7, 3.3, 2.1, ['#73984e', '#33594c', '#acc36e']);
@@ -213,7 +233,7 @@ function hiking(c, t) {
   const gripY = y - 3.7 - 1.7 * Math.max(0, -swing);
   arm(c, -2.8, y - 9.6, gripX, gripY);
   bar(c, gripX + 1.35, gripY - 3.4, gripX - .9 - 2.5 * swing, -.15 - 2.7 * far, 1.05, wood);
-  block(c, gripX + 1.1, gripY - 3.5, 1, 2.5, .7, hair);
+  block(c, gripX + 1.1, gripY - 3.5, 1, 2.5, .7, leather);
 }
 
 function cooking(c, t) {
@@ -257,7 +277,7 @@ function music(c, t) {
   c.save();
   c.translate(2, -13.4 + bob);
   c.rotate(-.4 + .035 * cos(beat * .5));
-  block(c, 3, -1.1, 13, 2.6, .85, hair);
+  block(c, 3, -1.1, 13, 2.6, .85, leather);
   for (let i = 0; i < 5; i++) rect(c, '#cc996e', 6 + i * 1.85, -1, .27, 2.3);
   block(c, 15.8, -1.65, 4, 3.65, .7, wood);
   for (let i = 0; i < 3; i++) {
@@ -350,10 +370,10 @@ function resting(c, t) {
     bar(c, -21, y - rise, -10, y, 4.3, pants);
     block(c, -22, y - rise - 2, 2.8, 4, 1, boot);
   }
-  block(c, -11.5, -5.6 - .19 * sin(t * 3), 12, 5.4, 2.2, shirt);
+  block(c, -12.5, -5.6 - .19 * sin(t * 3), 13, 5.4, 2.2, coat);
   head(c, t, 3.8, -.38 + .18 * sin(t * 3), -.03 - .075 * sin(t * 1.5));
-  bar(c, -13, -2.1, -2, -2, 3.8, skin);
-  bar(c, -6.1, -2, -1.7, -2, 4.15, sleeve);
+  block(c, -12, -3.2, 2.5, 3.1, 1, skin);
+  bar(c, -10, -2, -1.7, -2, 4, sleeve);
   c.restore();
 }
 

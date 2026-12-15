@@ -1,6 +1,6 @@
 import { drawAnimal } from './animals.js';
 import { drawPerson } from './people.js';
-import { drawBoat } from './transport.js';
+import { drawBoat } from './transport.js?v=2';
 
 // The globe is viewed along the equator. Its pole is the point the traveller
 // rests on. Store the polar cap in the plane perpendicular to the spin axis.
