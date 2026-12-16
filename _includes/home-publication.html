@@ -15,9 +15,9 @@
         <span class="pub-venue">{% if publication.venue contains 'arXiv' and publication.core_venue != 'Preprint' %}Under Review{% else %}{{ publication.venue | replace: 'IEEE Transactions on Network Science and Engineering,', 'IEEE TNSE' }}{% endif %}{% if publication.homepage_note %} <span class="pub-venue-note">({{ publication.homepage_note | escape }})</span>{% endif %}</span>
         <span class="pub-resource-links">{% for link in resource_links %}{% assign first_character = link.url | slice: 0 %}<a href="{% if first_character == '/' %}{{ link.url | relative_url }}{% else %}{{ link.url }}{% endif %}">{% if link.label == 'Tech Report' %}<span class="pub-tech-report">{{ link.label }}</span>{% else %}{{ link.label }}{% endif %}</a>{% endfor %}{% include publication-media-links.html links=publication.media_links %}</span>
       </div>
-      {% if publication.thumbnail and publication.homepage_tldr %}
-      <p class="pub-tldr" lang="en"><strong>TL;DR</strong> {{ publication.homepage_tldr | escape }}</p>
-      {% endif %}
     </div>
   </div>
+  {% if publication.thumbnail and publication.homepage_tldr %}
+  <p class="pub-tldr" lang="en"><strong>TL;DR</strong> {{ publication.homepage_tldr | escape }}</p>
+  {% endif %}
 </article>
