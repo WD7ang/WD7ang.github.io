@@ -565,6 +565,18 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
 .page__content .home-publications .pub-venue { display: inline; margin-right: 10px; color: #006cce; font-size: 14px; font-weight: 600; }
 .home-publications .pub-venue-note { white-space: nowrap; }
 .home-publications .pub-resource-links { display: inline; }
+.page__content .home-publications .pub-tldr {
+  margin: 4px 0 0;
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.home-publications .pub-tldr strong {
+  margin-right: 4px;
+  color: var(--home-accent);
+  font-weight: 650;
+}
 .home-publications :is(.accepted-venue a, .pub-card-title a, .pub-resource-links a):focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
 @media (min-width: 900px) {
   .page__content .home-publications .pub-card-title { white-space: nowrap; }
@@ -579,6 +591,7 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
   .page__content .publication-category-heading { font-size: 21px; gap: 5px; }
   .publication-category-heading > span { flex-basis: 100%; font-size: 13.5px; line-height: 1.5; }
   .home-publications .pub-card-meta { padding-right: 0; }
+  .page__content .home-publications .pub-tldr { margin-top: 0; }
   .home-publications .pub-keyword { position: static; float: right; margin: 0 0 4px 12px; font-size: 14.5px; }
   .page__content .home-publications .publication-row--text .pub-card-title { grid-column: 1 / -1; }
   .accepted-papers { padding: 12px 14px 6px; border-radius: 14px; }
