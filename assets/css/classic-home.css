@@ -13,8 +13,8 @@
   --home-font: "Outfit", "Helvetica Neue", Arial, sans-serif;
   --home-thumb-width: 124px;
   --home-portrait-size: 260px;
-  --home-row-logo-width: 72px;
-  --home-row-logo-height: 58px;
+  --home-row-logo-width: 52px;
+  --home-row-logo-height: 42px;
   --home-row-fill: linear-gradient(90deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .12));
   --home-body-size: 16px;
 }
@@ -190,26 +190,62 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   .research-topic { padding: 8px 9px; }
 }
 
-.page__content .award-list, .page__content .service-list { list-style: none; margin: 0; padding: 0; }
-.award-list .award-row, .service-list .service-row {
+/* Reports, awards and services share the same compact layout. */
+.page__content :is(#reports, #awards, #services) {
+  margin: 24px 0 10px;
+  padding-bottom: 8px;
+}
+.page__content :is(.report-list, .award-list, .service-list) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.report-list, .award-list, .service-list) > li {
   display: grid;
   grid-template-columns: var(--home-row-logo-width) minmax(0, 1fr) max-content;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 10px;
-  padding: 10px 12px;
+  align-content: start;
+  align-items: baseline;
+  column-gap: 9px;
+  margin: 0;
+  padding: 7px 9px;
   border-left: 3px solid #234864;
   background: var(--home-row-fill);
 }
-.report-date, .award-date, .service-date { color: var(--home-muted); font-size: 14px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
-.report-date, .award-date, .service-date { grid-column: 3; justify-self: end; text-align: right; white-space: nowrap; }
-.award-date time { white-space: nowrap; }
-.award-details, .service-details { min-width: 0; }
-.award-title, .service-title { display: block; color: var(--home-ink); font-size: 14px; font-weight: 500; line-height: 1.45; }
-.award-meta, .service-meta { display: block; color: var(--home-muted); font-size: 13px; line-height: 1.5; }
-.home-talks .talk-title { margin: 0; color: var(--home-ink); font-size: 16px; font-weight: 600; line-height: 1.45; }
-.page__content .report-list { list-style: none; margin: 0; padding: 0; }
-.report-list li { display: grid; grid-template-columns: var(--home-row-logo-width) minmax(0, 1fr) max-content; align-items: center; gap: 14px; margin-bottom: 10px; padding: 10px 12px; border-left: 3px solid #234864; background: var(--home-row-fill); }
+:is(.report-list, .award-list, .service-list) > li > :first-child {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+}
+.report-details, .award-details, .service-details { display: contents; }
+.report-title, .award-title, .service-title {
+  grid-column: 2;
+  margin-bottom: 1px;
+  color: var(--home-ink);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.report-date, .award-date, .service-date {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--home-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.report-meta, .award-meta, .service-meta {
+  grid-column: 2 / -1;
+  color: var(--home-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
 .page__content .report-logo, .page__content .award-logo, .page__content .service-logo { display: block; width: var(--home-row-logo-width); height: var(--home-row-logo-height); margin: 0; object-fit: contain; }
 .page__content .award-logo--byd { transform: scale(.75); }
 .page__content .service-logo-link { display: block; width: var(--home-row-logo-width); height: var(--home-row-logo-height); }
@@ -218,11 +254,19 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .report-logo-crop { display: block; width: 100%; height: var(--home-row-logo-height); overflow: hidden; }
 /* Keep the original logo pixels; display the left 2090px, before the blue badge. */
 .page__content .report-logo-crop .report-logo { width: 125.933%; max-width: none; height: 100%; }
-.report-details { min-width: 0; }
-.report-title { color: var(--home-accent); font-size: 14.5px; font-weight: 500; line-height: 1.6; overflow-wrap: anywhere; }
-.report-meta { display: block; margin-top: 3px; color: var(--home-muted); font-size: 14px; line-height: 1.5; }
+.report-title { color: var(--home-accent); font-weight: 500; }
+.report-meta { text-wrap: balance; }
 .report-list .report-featured { border-left-color: #9a4b55; }
 .report-featured .report-title { color: var(--home-highlight); font-weight: 700; }
+@container home-content (max-width: 719px) {
+  .page__content :is(.report-list, .award-list, .service-list) { grid-template-columns: minmax(0, 1fr); }
+}
+@container home-content (max-width: 340px) {
+  :is(.report-list, .award-list, .service-list) > li { grid-template-columns: var(--home-row-logo-width) minmax(0, 1fr); }
+  .report-date, .award-date, .service-date { grid-column: 2; grid-row: auto; margin-top: 2px; }
+}
+
+.home-talks .talk-title { margin: 0; color: var(--home-ink); font-size: 16px; font-weight: 600; line-height: 1.45; }
 
 /* Center a compact reading canvas while allowing narrower viewports to reflow. */
 #main > .page,
@@ -620,8 +664,8 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
     --home-gutter: 16px;
     --home-portrait-size: 152px;
     --home-thumb-width: 96px;
-    --home-row-logo-width: 64px;
-    --home-row-logo-height: 48px;
+    --home-row-logo-width: 46px;
+    --home-row-logo-height: 38px;
   }
   .page__content h2 { font-size: 23px; margin-top: 28px; margin-bottom: 14px; }
   .home-experience #experience { margin: 0; }
@@ -642,11 +686,6 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
   .profile-details > summary { display: flex; justify-content: center; }
   .profile-bio { font-size: 14.5px; }
   .profile-bio .profile-personal { font-size: 13px; }
-  .report-list li, .award-list .award-row, .service-list .service-row {
-    grid-template-columns: var(--home-row-logo-width) minmax(0, 1fr);
-    row-gap: 6px;
-  }
-  .report-date, .award-date, .service-date { grid-column: 2; grid-row: 2; }
   .page__content .publication-card,
   .page__content .project-card { padding: 12px 8px; }
   .page__content .publication-card > div,
@@ -663,7 +702,7 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
 }
 @media (max-width: 420px) {
   .home-publications { --home-thumb-width: 88px; }
-  :root { --home-thumb-width: 80px; --home-row-logo-width: 56px; --home-row-logo-height: 40px; }
+  :root { --home-thumb-width: 80px; }
 }
 @media print {
   .profile-orbit, .orbit-controls, .orbit-viewer { display: none; }
