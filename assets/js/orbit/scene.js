@@ -1,16 +1,13 @@
-import { createSky } from './sky.js?v=4';
-import { createEarth } from './earth.js?v=4';
-import { drawFlight } from './transport.js?v=3';
-import { drawTraveler, greeting, canGreet, ACTIVITY_COUNT, ACTIVITY_SECONDS } from './traveler.js?v=4';
-import { createReceiver, placeSignal, drawSignal } from './signal.js?v=4';
-import { setDialogue } from './dialogue.js';
-import { chartCourse, shipPosition } from './journey.js';
+import { createSky } from './sky.js?v=5';
+import { createEarth } from './earth.js?v=5';
+import { drawFlight } from './transport.js?v=4';
+import { createReceiver, placeSignal, drawSignal } from './signal.js?v=5';
 
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
 const point = (x, y, r) => ({ x, y, r });
 
 // The unobstructed view keeps the original panorama. For the page background,
-// place the character and the signal in the gutters when there is room.
+// place the visiting ship in a gutter when there is room.
 function compose(w, h, expanded) {
   const compact = w <= 680;
   const portrait = w < h * .86;
@@ -19,7 +16,7 @@ function compose(w, h, expanded) {
     return {
       compact, expanded,
       earth: point(w * (portrait ? .24 : .125), h - scale * (portrait ? .51 : .435), w * (portrait ? .81 : .425)),
-      actor: scale * (portrait ? .29 : .209),
+      horizonGap: scale * (portrait ? .29 : .209),
       saturn: point(w * (portrait ? .64 : .63), h * (portrait ? .37 : .46), scale * .122),
       blue: point(w * (portrait ? .25 : .865), h * .2, scale * .095),
       terra: point(w * (portrait ? .27 : .25), h * (portrait ? .48 : .365), scale * .026),
@@ -31,7 +28,7 @@ function compose(w, h, expanded) {
     return {
       compact,
       earth: point(w * .16, h - scale * .335, w * .725),
-      actor: Math.min(98, scale * .205),
+      horizonGap: Math.min(98, scale * .205),
       saturn: point(w * .84, Math.min(h * .345, 275), scale * .064),
       blue: point(w * .14, Math.min(h * .2, 162), scale * .061),
       galaxy: point(w * .81, h - scale * .29, w * .18),
@@ -44,14 +41,14 @@ function compose(w, h, expanded) {
   return {
     compact, wide,
     earth: point(wide ? inset : w * .14, h - scale * .40, w * .414),
-    actor: wide ? Math.min(scale * .225, clamp(margin * .56, 50, 186)) : Math.min(119, scale * .17),
+    horizonGap: wide ? Math.min(scale * .225, clamp(margin * .56, 50, 186)) : Math.min(119, scale * .17),
     saturn: point(w * .61, h * .5, scale * .126),
     blue: wide
       ? point(w - inset, h * .23, Math.min(scale * .086, Math.max(20, margin * .215)))
       : point(w * .597, Math.min(171, h * .21), scale * .056),
     terra: point(wide ? inset * 1.24 : w * .25, h * .312, scale * .024),
     galaxy: point(wide ? w - inset : w * .835, h * .715, w * .126),
-    unit: wide ? clamp((margin - 8) / 72, 1.25, 4) : 2.4
+    unit: wide ? clamp((margin - 8) / 40, 1.25, 4) : 2.4
   };
 }
 
@@ -78,66 +75,39 @@ function start(stage) {
   const pause = stage.querySelector('.orbit-pause');
   const expand = stage.querySelector('.orbit-expand');
   const globeControl = stage.querySelector('.orbit-earth');
-  const traveler = stage.querySelector('.orbit-traveler');
-  const signal = stage.querySelector('.orbit-signal');
-  const guest = signal.querySelector('span');
   const viewer = document.createElement('dialog');
   viewer.className = 'orbit-viewer';
   viewer.setAttribute('aria-label', stage.getAttribute('aria-label'));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let sky, earth;
-  const pose = 2.58;
   let paused = motion.matches;
-  let time = 0, activityTime = pose;
+  let time = 0;
   const receive = createReceiver();
   let visit, placement;
   let nextVisit = paused ? 0 : .65 + Math.random() * 1.15;
   let frame = 0, last = 0;
   let turn = 0, drag = null;
   let width, height, layout;
-  const activity = () => Math.floor(activityTime / ACTIVITY_SECONDS) % ACTIVITY_COUNT;
-
-  function positionGuest() {
-    placement = placeSignal(width, height, layout, visit, placement);
-    const { x, y, w, h } = placement;
-    target(guest, x, y, w, h);
-  }
-
-  function arrive() {
-    if (paused && !canGreet(activityTime)) {
-      activityTime = Math.round(activityTime / ACTIVITY_SECONDS) * ACTIVITY_SECONDS + pose;
-    }
-    const from = greeting(time, visit, placement, layout);
-    visit = receive(time, activity(), paused);
-    visit.from = from;
-    nextVisit = visit.end + 2.5 + Math.random() * 8;
-    positionGuest();
-  }
 
   function draw() {
     if (!layout || document.hidden) return;
     sky ??= createSky();
     earth ??= createEarth();
-    const { earth: globe, actor } = layout;
+    const { earth: globe, horizonGap } = layout;
     if (visit && time >= visit.end) visit = null;
-    if (!visit && time >= nextVisit && canGreet(activityTime)) arrive();
-    if (visit) {
-      placement.ship = shipPosition(time, visit, placement);
-      // The activity can change while the ship approaches or on a manual tap.
-      if (visit.activity !== activity()) setDialogue(visit, activity());
+    if (!visit && time >= nextVisit) {
+      visit = receive(time, paused);
+      placement = placeSignal(width, height, layout, visit, placement);
+      nextVisit = visit.end + 2.5 + Math.random() * 8;
     }
-    const docked = !!visit && time >= visit.dock && time < visit.leave;
-    if (guest.hidden === docked) guest.hidden = !docked;
     sky(ctx, time, width, height, layout);
     ctx.save();
     ctx.translate(globe.x, globe.y);
     const depth = height - globe.y;
-    drawFlight(ctx, time, globe.r, depth, actor);
+    drawFlight(ctx, time, globe.r, depth, horizonGap);
     earth(ctx, time, globe.radius, depth, globe.x, turn);
-    ctx.translate(-actor * .15, actor * .085);
-    drawTraveler(ctx, activityTime, actor, greeting(time, visit, placement, layout), time);
     ctx.restore();
-    if (visit) drawSignal(ctx, time, visit, placement, layout, activityTime);
+    if (visit) drawSignal(ctx, time, visit, placement, layout);
   }
 
   function resize() {
@@ -154,7 +124,7 @@ function start(stage) {
     ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
     layout = compose(width, height, viewer.open);
     layout.dpr = devicePixelRatio;
-    const { actor, earth, galaxy, unit } = layout;
+    const { earth } = layout;
     // Use the same circular cap for the terrain and the drag target.
     const depth = height - earth.y;
     earth.radius = (earth.r ** 2 + depth ** 2) / (2 * depth);
@@ -163,10 +133,7 @@ function start(stage) {
       target(globeControl, width / 2, earth.y + depth / 2, width, depth);
       globeControl.style.clipPath = `circle(${earth.radius}px at ${earth.x}px ${earth.radius}px)`;
     }
-    traveler.hidden = signal.hidden = !viewer.open && !layout.wide;
-    target(traveler, earth.x, earth.y - actor * .47, actor * 1.59, actor * 1.2);
-    target(signal, galaxy.x, galaxy.y, Math.min(64 * unit, 1.9 * (width - galaxy.x)), Math.max(44, 24 * unit));
-    if (visit) positionGuest();
+    if (visit) placement = placeSignal(width, height, layout, visit);
     draw();
   }
 
@@ -176,10 +143,7 @@ function start(stage) {
     const elapsed = now - last;
     if (elapsed < 1000 / (viewer.open ? 30 : 24) - .5) return;
     last = now;
-    const delta = Math.min(.1, elapsed / 1000);
-    time += delta;
-    const talking = visit && time >= visit.dock - .3 && time < visit.leave + .65;
-    if (!talking || !canGreet(activityTime)) activityTime += delta;
+    time += Math.min(.1, elapsed / 1000);
     draw();
   }
 
@@ -216,27 +180,6 @@ function start(stage) {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     turn += (event.key === 'ArrowLeft' ? -1 : 1) * Math.PI / 12;
-    draw();
-  });
-  traveler.title = traveler.getAttribute('aria-label');
-  signal.title = signal.getAttribute('aria-label');
-  traveler.addEventListener('click', () => {
-    const next = (Math.floor(activityTime / ACTIVITY_SECONDS) + 1) % ACTIVITY_COUNT;
-    activityTime = next * ACTIVITY_SECONDS + pose;
-    draw();
-  });
-  signal.addEventListener('click', () => {
-    if (paused || !visit) {
-      arrive();
-    } else if (time >= visit.dock) {
-      // A manual switch still lets the current pilot fly out first.
-      if (time < visit.leave) {
-        visit.leave = time;
-        visit.end = time + 1.18;
-        placement.course = chartCourse(width, height, layout, visit, placement.hover);
-      }
-      nextVisit = visit.end;
-    }
     draw();
   });
   pause.addEventListener('click', () => {

@@ -58,19 +58,18 @@ export function drawBoat(ctx, type, time, size) {
 }
 
 // Sampling the same path ahead of time keeps the pilot clear of visitors.
-export function flightAt(time, extent, depth, actor) {
+export function flightAt(time, extent, depth, horizonGap) {
   const phase = (.32 + time / 30) % 1;
   const u = 1.18 - phase * 1.93;
-  // Clear the traveler's speech bubble, including on narrow displays.
-  const altitude = Math.max(depth * .34, actor * 1.55 + Math.min(62, extent * .085));
+  const altitude = Math.max(depth * .34, horizonGap * 1.55 + Math.min(62, extent * .085));
   const rise = altitude + depth * .32;
   const y = t => rise * Math.max(t, 0) ** 2 - altitude;
   const size = Math.min(112, Math.max(40, extent * .135));
   return { phase, u, rise, size, y };
 }
 
-export function drawFlight(ctx, time, extent, depth, actor) {
-  const { phase, u, rise, size, y } = flightAt(time, extent, depth, actor);
+export function drawFlight(ctx, time, extent, depth, horizonGap) {
+  const { phase, u, rise, size, y } = flightAt(time, extent, depth, horizonGap);
   ctx.save();
   ctx.globalAlpha = Math.min(1, phase * 12, (1 - phase) * 12);
   // The trail is sampled from the preceding flight path, not rotated with the plane.

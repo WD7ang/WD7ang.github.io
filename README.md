@@ -56,7 +56,7 @@ bundle exec jekyll serve
 | 独立 CV 页面框架 | `_layouts/cv-reference.html` |
 | 下载版 CV（英文 / 中文） | `images/cv.pdf` / `images/cv-zh.pdf` |
 | 头像 | `images/wx.jpg` |
-| 首页全屏星空、地球、人物与外星消息 | `_includes/home-orbit.html` / `assets/js/orbit/` |
+| 首页全屏星空、地球与外星访客 | `_includes/home-orbit.html` / `assets/js/orbit/` |
 | InfRec 经历卡片 Logo（仅鸟形图案） | `images/InfRec.png` |
 | GitHub stars 缓存、Scholar citations | `_data/profile_stats.json` |
 | 独立统计徽章的指定显示值（CV 不显示徽章） | `_data/cv_stats.json` |
@@ -67,11 +67,11 @@ bundle exec jekyll serve
 
 照片在首页使用圆角头像框。CV 网页和下载版不显示个人照片。原始图片没有被裁剪或修改。
 
-首页的 Canvas 星空固定在整个视口，滚动页面或展开详细介绍时保持原位。导航栏可以暂停动画或单独欣赏星空，按 Esc 或点击右上角关闭按钮返回。宽屏下可点击方块版汤维栋切换活动，点击右侧星系召唤访客。交谈时点击飞船或星系，当前访客会先飞走，下一位再飞来。暂停时可以直接切换到下一位访客的静态对话。窄屏下请先打开独立星空视图，以免误触正文链接。
+首页的 Canvas 星空固定在整个视口，滚动页面或展开详细介绍时保持原位。导航栏可以暂停动画或单独欣赏星空，按 Esc 或点击右上角关闭按钮返回。外星访客会自动飞入，在飞船上方依次说三句话，然后飞走。点击星系或飞船不会切换访客。
 
-`assets/js/orbit/traveler.js` 参考首页照片绘制人物和六种活动。飞船接近时，人物会停下当前动作，望向驾驶舱并挥手。`dialogue.js` 为画画、徒步、做饭、弹琴、读书和观星各提供三组对话。双方轮流说四句或六句，人物会配合回复做动作，偶尔也会模仿访客的外星文字。访客离开后，人物从停下的位置继续活动。`scene.js` 分开计时，让交谈期间的炉火、蒸汽和星空保持运动。
+`assets/js/orbit/dialogue.js` 中的 `messages` 按 `visitors.js` 的访客顺序排列。每句在像素气泡中显示 2.2 秒。修改台词时请使用 `alphabet` 中已有的字符，或为新字符补充点阵。
 
-`sky.js` 控制行星自转、公转、卫星轨道和远处的旋涡星系。`visitors.js` 绘制八种外星访客，`starship.js` 绘制三款飞船。`journey.js` 规划从行星背后或画面边缘飞入、悬停和飞离的路线。`signal.js` 负责访客顺序、悬停位置和对话节奏。每轮八位访客各出现一次，相邻两轮交界处也会避免重复。访客悬停交谈约 7 至 11 秒，飞离后随机等待 2.5 至 10.5 秒再安排下一次来访。
+`sky.js` 控制行星自转、公转、卫星轨道和远处的旋涡星系。`visitors.js` 绘制八种外星访客，`starship.js` 绘制三款飞船。`journey.js` 规划从行星背后或画面边缘飞入、悬停和飞离的路线。`signal.js` 负责访客顺序、悬停位置和气泡节奏。每轮八位访客各出现一次，相邻两轮交界处也会避免重复。访客飞离后随机等待 2.5 至 10.5 秒再安排下一次来访。
 
 在独立星空视图中左右拖动地球可以查看不同地区。单击地球旋转 45°，聚焦地球后按左右方向键可微调 15°。暂停时也能转动。地形和居民的位置由 `assets/js/orbit/earth.js` 中的 `makeTerrain` 和 `sites` 定义，人物、动物和交通工具分别由 `people.js`、`animals.js` 和 `transport.js` 绘制。
 

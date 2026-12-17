@@ -1,9 +1,8 @@
 import { drawAnimal } from './animals.js';
 import { drawPerson } from './people.js';
-import { drawBoat } from './transport.js?v=3';
+import { drawBoat } from './transport.js?v=4';
 
-// The globe is viewed along the equator. Its pole is the point the traveller
-// rests on. Store the polar cap in the plane perpendicular to the spin axis.
+// View the globe along the equator and store its polar cap perpendicular to the spin axis.
 const SIZE = 256;
 const HALF = SIZE / 2;
 const TAU = 2 * Math.PI;
@@ -87,7 +86,7 @@ function makeTerrain() {
       continue;
     }
 
-    // The traveller's meadow stays level as the rest of the world rotates.
+    // The polar meadow stays level as the rest of the world rotates.
     const wild = clamp((d - 27) / 10);
     let peak = 0;
     if (wild) {

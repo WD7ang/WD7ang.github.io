@@ -1,4 +1,4 @@
-import { planetPositions } from './sky.js?v=4';
+import { planetPositions } from './sky.js?v=5';
 import { drawStarship } from './starship.js';
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -62,8 +62,8 @@ export function shipPosition(time, visit, placement) {
 }
 
 export function drawShip(ctx, time, visit, placement, layout, speaking) {
-  const { ship, course } = placement;
-  const { x, y, unit, tilt, thrust, leg, arriving, u } = ship;
+  const { course } = placement;
+  const { x, y, unit, tilt, thrust, leg, arriving, u } = shipPosition(time, visit, placement);
   ctx.save();
   if (u < 1 && leg.index != null) {
     // The pilot emerges from behind the moving planet, not on its surface.

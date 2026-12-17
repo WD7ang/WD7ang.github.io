@@ -310,8 +310,7 @@ export function planetPositions(time, width, height, layout) {
     };
   }
   const spread = wide ? (width - blue.x) * .48 : width * .047;
-  // In short portrait views the traveler and easel fill most of the lower
-  // left quadrant. Route the little planet down its far edge instead.
+  // Keep the small planet clear of the horizon in portrait views.
   const rings = { ...saturn }, ice = { ...blue };
   if (shortPortrait) {
     rings.x += width * .103;
@@ -331,7 +330,7 @@ export function planetPositions(time, width, height, layout) {
       path.x = width * .047;
       path.r *= .73;
     } else {
-      path.y = Math.min(path.y, layout.earth.y - layout.actor * 1.47 - height * .042 - terra.r * 1.2);
+      path.y = Math.min(path.y, layout.earth.y - layout.horizonGap * 1.47 - height * .042 - terra.r * 1.2);
     }
     rock = orbit(path, shortPortrait ? width * .01 : spread, height * .042,
       4.4 + time * TAU / 27, path.r * 1.08, path.r * 1.08);

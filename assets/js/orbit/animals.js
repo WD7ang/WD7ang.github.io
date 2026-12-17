@@ -1,4 +1,4 @@
-// Palettes are ordered like the traveler's blocks: front, left, top.
+// Block palettes are ordered front, left, top.
 const ink = ['#273044', '#171b2c', '#485168'];
 const white = ['#fff9ec', '#b6c4d3', '#ffffff'];
 const brown = ['#904420', '#542e29', '#c87530'];
