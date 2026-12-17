@@ -23,7 +23,14 @@ export function chartCourse(width, height, layout, visit, hover) {
       // Keep the first frame fully outside the viewport.
       const gap = 26 * hover.unit;
       if (seed < .34) origin = { x: width * (.1 + 2.3 * seed), y: -gap };
-      else origin = { x: hover.x < width / 2 ? width + gap : -gap, y: height * (.07 + (seed - .34) * .58) };
+      else {
+        const x = hover.x < width / 2 ? width + gap : -gap;
+        const y = height * (.07 + (seed - .34) * .58);
+        // A low approach from the left can cross the heart in landscape view.
+        const { earth } = layout;
+        const aboveCircle = earth.y - 54 * earth.circleUnit - 20 * hover.unit;
+        origin = { x, y: x < 0 ? Math.min(y, aboveCircle) : y };
+      }
     }
     const dx = hover.x - origin.x, dy = hover.y - origin.y;
     const curve = Math.min(.21 * height, .24 * Math.hypot(dx, dy));

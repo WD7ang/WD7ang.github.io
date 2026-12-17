@@ -73,7 +73,7 @@ bundle exec jekyll serve
 
 `sky.js` 控制行星自转、公转、卫星轨道和远处的旋涡星系。`visitors.js` 绘制八种外星访客，`starship.js` 绘制三款飞船。`journey.js` 规划从行星背后或画面边缘飞入、悬停和飞离的路线。`signal.js` 负责访客顺序、悬停位置和气泡节奏。每轮八位访客各出现一次，相邻两轮交界处也会避免重复。访客飞离后随机等待 2.5 至 10.5 秒再安排下一次来访。
 
-在独立星空视图中左右拖动地球可以查看不同地区。单击地球旋转 45°，聚焦地球后按左右方向键可微调 15°。暂停时也能转动。地形和居民的位置由 `assets/js/orbit/earth.js` 中的 `makeTerrain` 和 `sites` 定义，人物、动物和交通工具分别由 `people.js`、`animals.js` 和 `transport.js` 绘制。
+在独立星空视图中左右拖动地球可以查看不同地区。单击地球旋转 45°，聚焦地球后按左右方向键可微调 15°。暂停时也能转动。九位不同肤色和服饰的小人始终在地平线的草地上牵手围成一圈。可在 `assets/js/orbit/people.js` 中调整他们的外观与舞步。`earth.js` 中的 `makeTerrain` 和 `sites` 分别定义地形及动物、船只的位置，`animals.js` 和 `transport.js` 负责绘制动物和交通工具。
 
 在 `assets/css/classic-home.css` 中调整 `--home-background-opacity` 和 `--orbit-mask`，可以分别控制动画的整体不透明度和正文区域的淡化程度。独立视图显示原色。系统启用减少动态效果时默认暂停，打印时隐藏背景和控件。
 

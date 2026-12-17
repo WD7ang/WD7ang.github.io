@@ -1,5 +1,5 @@
 import { drawAnimal } from './animals.js';
-import { drawPerson } from './people.js';
+import { drawCircle } from './people.js?v=2';
 import { drawBoat } from './transport.js?v=4';
 
 // View the globe along the equator and store its polar cap perpendicular to the spin axis.
@@ -249,12 +249,51 @@ function render(view, land, clouds, angle, left) {
   view.ctx.putImageData(view.image, 0, 0);
 }
 
-function flowers(ctx, radius, extent) {
+// A shallow rise brings the far side of the circle above the horizon.
+// Fade the near edge into the rotating terrain and keep the flowers on its slope.
+function meadow(ctx, unit) {
+  ctx.save();
+  ctx.scale(unit, unit);
+  ctx.beginPath();
+  ctx.moveTo(-100, 22);
+  ctx.quadraticCurveTo(0, -48, 100, 22);
+  ctx.lineTo(100, 39);
+  ctx.lineTo(-100, 39);
+  ctx.closePath();
+  ctx.save();
+  ctx.scale(1, .4);
+  const grass = ctx.createRadialGradient(0, 6, 0, 0, 6, 90);
+  grass.addColorStop(0, '#b4d87e');
+  grass.addColorStop(.57, '#a4c777');
+  grass.addColorStop(.68, '#a2c77ccc');
+  grass.addColorStop(1, '#a6c58000');
+  ctx.fillStyle = grass;
+  ctx.fill();
+  ctx.restore();
+  const sun = ctx.createLinearGradient(0, -13, 0, -3);
+  sun.addColorStop(0, '#f9ffd496');
+  sun.addColorStop(1, '#f9ffd400');
+  ctx.fillStyle = sun;
+  ctx.fill();
+  const rand = randomSource(72);
+  for (let i = 0; i < 240; i++) {
+    const x = (rand() - .5) * 146, y = (rand() - .5) * 42 + 8;
+    if (y < .0035 * x * x - 12 || (x / 74) ** 2 + ((y - 4) / 24) ** 2 >= 1) continue;
+    ctx.fillStyle = i % 3 ? '#f3ffaa50' : '#53866047';
+    ctx.fillRect(x, y, 1 + rand() * 2, 1.2);
+  }
+  ctx.restore();
+}
+
+function flowers(ctx, radius, extent, circleUnit) {
   const rand = randomSource(135);
   const size = Math.min(2.5, extent / 184);
-  for (let i = 0; i < 40; i++) {
-    const x = (i % 2 ? 1 : -1) * (extent * (.157 + rand() * .18));
-    const y = radius - Math.sqrt(radius * radius - x * x);
+  for (let i = 0; i < 50; i++) {
+    const near = i < 10;
+    const x = (i % 2 ? 1 : -1) * (near ? (34 + rand() * 16) * circleUnit
+      : Math.max(extent * .157, 61 * circleUnit) + extent * rand() * .16);
+    const rim = radius - Math.sqrt(radius * radius - x * x);
+    const y = near ? (9 + rand() * 10) * circleUnit : Math.min(rim, .0035 * x * x / circleUnit - 11 * circleUnit);
     ctx.save();
     ctx.translate(x, y + size * 1.6);
     ctx.rotate(Math.asin(x / radius));
@@ -277,28 +316,27 @@ function flowers(ctx, radius, extent) {
 }
 
 // Locations in the same polar grid as the terrain. The last two fields are
-// size in blocks and facing direction. Numbers identify the six human poses.
+// size in blocks and facing direction.
 const sites = [
   // River valley, grasslands and the eastern islands.
-  [-7, 43, 'elephant', 5.6], [8, 45, 'giraffe', 7.9, -1], [21, 40, 'zebra', 5.4],
-  [2, 71, 0, 7.6], [12, 71, 1, 7.5, -1], [19, 65, 2, 5.9],
+  [2, 71, 'elephant', 5.9], [12, 71, 'giraffe', 8.4, -1], [19, 65, 'zebra', 5.4, -1],
   [-17, 66, 'panda', 5.6], [19, 87, 'sheep', 5.4, -1],
-  [38, 47, 'sail', 10.3], [34, 79, 'whale', 4.4], [77, 32, 'camel', 7.3, -1],
+  [40, 50, 'sail', 10.3], [34, 79, 'whale', 4.4], [77, 32, 'camel', 7.3, -1],
   // Canyon and west coast.
-  [-22, 38, 3, 7.1], [-33, 44, 5, 7, -1], [-43, 62, 'camel', 7.7],
-  [-61, 28, 4, 7.8], [-37, 79, 'ship', 12], [-77, 30, 'whale', 4.5],
-  [-43, -6, 'zebra', 6.3], [-50, 7, 'giraffe', 9.4, -1],
+  [-43, 62, 'camel', 7.7], [-61, 28, 'camel', 6.2, -1],
+  [-37, 79, 'ship', 12], [-77, 30, 'whale', 4.5],
+  [-60, 1, 'zebra', 5.3], [-59, 12, 'giraffe', 7.9, -1],
   // Ice floes and a strait below the mountains.
   [-69, -6, 'penguin', 5], [-74, -10, 'penguin', 3.5, -1],
-  [-70, -46, 1, 7.6], [-62, -43, 0, 7.1, -1], [-37, -64, 'penguin', 5.7],
-  [-19, -51, 'sail', 10.4, -1], [-2, -80, 'sheep', 5.7], [23, -78, 'whale', 4.4],
+  [-70, -46, 'penguin', 5.5], [-62, -43, 'penguin', 4, -1], [-37, -64, 'penguin', 5.7],
+  [-18, -61, 'sail', 10.4, -1], [-2, -80, 'sheep', 5.7], [23, -78, 'whale', 4.4],
   // Forest, southern trail and harbour.
-  [15, -45, 4, 7.4], [40, -28, 'elephant', 6.5],
-  [51, -49, 3, 7.2], [56, -41, 2, 6.3, -1], [45, -70, 5, 7.4],
-  [71, -35, 'panda', 6.1], [84, -10, 'ship', 12.7, -1], [56, 14, 4, 7.2]
+  [56, -24, 'elephant', 6.5], [51, -49, 'sheep', 4.6], [56, -41, 'sheep', 3.8, -1],
+  [71, -35, 'panda', 6.1], [84, -10, 'ship', 12.7, -1], [56, 14, 'camel', 6, -1]
 ];
 
-function drawLife(ctx, time, land, angle, radius, cell, left) {
+function drawLife(ctx, time, land, angle, globe, cell) {
+  const { radius, x: left, circleUnit } = globe;
   const c = Math.cos(angle), s = Math.sin(angle);
   const visible = [];
   for (const [u, v, kind, size, facing = 1] of sites) {
@@ -316,7 +354,10 @@ function drawLife(ctx, time, land, angle, radius, cell, left) {
     const y = radius - vertical + (1 - ground) * cell * clamp(z * .072);
     // A figure turns with the local surface normal and recedes at the limb.
     const tilt = Math.atan2(x, vertical);
-    const height = Math.min(y * .71, Math.min(cell, 9) * size * (.74 + .26 * clamp(z / 36)));
+    // Keep tall sails and animals clear of the front row on shallow globes.
+    const clearance = 26 * circleUnit * clamp(2 - Math.abs(x) / (42 * circleUnit));
+    const height = Math.min(y - clearance, y * .71, Math.min(cell, 9) * size * (.74 + .26 * clamp(z / 36)));
+    if (height <= 0) continue;
     visible.push({ x, y, z, tilt, height, kind, boat, facing, t });
   }
   visible.sort((a, b) => a.z - b.z);
@@ -327,7 +368,6 @@ function drawLife(ctx, time, land, angle, radius, cell, left) {
     ctx.scale(facing, 1);
     ctx.globalAlpha = clamp((z - 3) / 11);
     if (boat) drawBoat(ctx, kind, t, height);
-    else if (typeof kind === 'number') drawPerson(ctx, kind, t, height);
     else drawAnimal(ctx, kind, t, height);
     ctx.restore();
   }
@@ -336,7 +376,8 @@ function drawLife(ctx, time, land, angle, radius, cell, left) {
 export function createEarth() {
   const land = makeTerrain(), clouds = makeClouds();
   let view;
-  return function drawEarth(ctx, time, radius, depth, left = radius, turn = 0) {
+  return function drawEarth(ctx, time, globe, depth, turn = 0) {
+    const { radius, x: left, r: extent, circleUnit } = globe;
     if (!view || view.radius !== radius || view.depth !== depth) {
       view = Object.assign(makeView(radius, depth), { radius, depth });
     }
@@ -347,7 +388,6 @@ export function createEarth() {
       view.left = left;
     }
     const { scale, canvas, half, pad } = view;
-    const extent = Math.sqrt(depth * (2 * radius - depth));
     const rim = depth / (depth + 14);
     const glow = ctx.createRadialGradient(0, radius, radius - depth, 0, radius, radius + 14);
     glow.addColorStop(0, 'rgba(231,247,255,.02)');
@@ -361,7 +401,9 @@ export function createEarth() {
     ctx.fillStyle = glow;
     ctx.fillRect(-radius - 14, -16, 2 * (radius + 14), depth + 16);
     ctx.restore();
-    flowers(ctx, radius, extent);
-    drawLife(ctx, time, land, angle, radius, view.cell / scale, left);
+    meadow(ctx, circleUnit);
+    flowers(ctx, radius, extent, circleUnit);
+    drawLife(ctx, time, land, angle, globe, view.cell / scale);
+    drawCircle(ctx, time, circleUnit);
   };
 }

@@ -1,7 +1,7 @@
 import { createSky } from './sky.js?v=5';
-import { createEarth } from './earth.js?v=5';
+import { createEarth } from './earth.js?v=6';
 import { drawFlight } from './transport.js?v=4';
-import { createReceiver, placeSignal, drawSignal } from './signal.js?v=5';
+import { createReceiver, placeSignal, drawSignal } from './signal.js?v=6';
 
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
 const point = (x, y, r) => ({ x, y, r });
@@ -105,7 +105,7 @@ function start(stage) {
     ctx.translate(globe.x, globe.y);
     const depth = height - globe.y;
     drawFlight(ctx, time, globe.r, depth, horizonGap);
-    earth(ctx, time, globe.radius, depth, globe.x, turn);
+    earth(ctx, time, globe, depth, turn);
     ctx.restore();
     if (visit) drawSignal(ctx, time, visit, placement, layout);
   }
@@ -128,6 +128,8 @@ function start(stage) {
     // Use the same circular cap for the terrain and the drag target.
     const depth = height - earth.y;
     earth.radius = (earth.r ** 2 + depth ** 2) / (2 * depth);
+    // Fit the whole circle in the left gutter, even in the narrow desktop layout.
+    earth.circleUnit = Math.min(3.4, earth.r / 264, earth.x / 62, depth / 108);
     globeControl.hidden = !viewer.open;
     if (viewer.open) {
       target(globeControl, width / 2, earth.y + depth / 2, width, depth);

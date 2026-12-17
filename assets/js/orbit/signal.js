@@ -2,7 +2,7 @@ import { planetPositions } from './sky.js?v=5';
 import { flightAt } from './transport.js?v=4';
 import { VISITOR_COUNT } from './visitors.js';
 import { messages, drawSpeech } from './dialogue.js?v=2';
-import { chartCourse, drawShip } from './journey.js?v=2';
+import { chartCourse, drawShip } from './journey.js?v=3';
 
 const accents = ['#c23573', '#217ea9', '#26785d', '#b2462d',
   '#7051ab', '#995d15', '#136c77', '#69429b'];
@@ -40,6 +40,11 @@ function obstaclesFor(width, height, layout, visit) {
     { x: earth.x, y: earth.y + earth.radius, r: earth.radius + 10 },
     { x: width - 54, y: 25, r: 62 }
   ];
+  // Leave the skyline above the dancers and the little heart clear.
+  const unit = earth.circleUnit;
+  for (const x of [-40, 0, 40]) {
+    obstacles.push({ x: earth.x + x * unit, y: earth.y - 16 * unit, r: (x ? 26 : 37) * unit });
+  }
   for (let i = 0; i < 5; i++) {
     const t = visit.dock + (visit.leave - visit.dock) * i / 4;
     const { saturn, blue, terra, distant } = planetPositions(t, width, height, layout);
