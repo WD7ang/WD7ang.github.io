@@ -257,7 +257,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
 .report-title { color: var(--home-accent); font-weight: 500; }
 .report-meta { text-wrap: balance; }
 .report-list .report-featured { border-left-color: #9a4b55; }
-.report-featured .report-title { color: var(--home-highlight); font-weight: 700; }
+.report-featured .report-title { color: var(--home-highlight); font-weight: 700; letter-spacing: -.03em; }
 @container home-content (max-width: 719px) {
   .page__content :is(.report-list, .award-list, .service-list) { grid-template-columns: minmax(0, 1fr); }
 }

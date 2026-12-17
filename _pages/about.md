@@ -350,7 +350,7 @@ Projects
         <img class="report-logo" src="images/qilu-evening-news-logo.png" alt="Qilu Evening News logo" width="108" height="60" loading="lazy" decoding="async">
       </span>
       <div class="report-details">
-        <a class="report-title" lang="zh" href="https://m.ql1d.com/new/general/28245962" target="_blank" rel="noopener noreferrer">从科研博主到AI公司首席科学家：一名西电00后人工智能逐梦路</a>
+        <a class="report-title" lang="zh" href="https://m.ql1d.com/new/general/28245962" target="_blank" rel="noopener noreferrer" title="从科研博主到AI公司首席科学家：一名西电00后人工智能逐梦路">从科研博主到AI公司首席科学家</a>
         <span class="report-meta" lang="en">Interview by Qilu Evening News, a Shandong Provincial Media Outlet</span>
       </div>
       <time class="report-date" datetime="2026-10-25">25/10/2026</time>
@@ -391,7 +391,7 @@ Awards
       <span class="award-title">Academic Scholarship</span>
       <span class="award-meta">Xidian University</span>
     </div>
-    <span class="award-date">2024 &amp; 2025 &amp; 2026</span>
+    <span class="award-date">2024–2026</span>
   </li>
 </ul>
 
