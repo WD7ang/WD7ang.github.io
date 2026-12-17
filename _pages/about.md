@@ -351,7 +351,7 @@ Projects
       </span>
       <div class="report-details">
         <a class="report-title" lang="zh" href="https://m.ql1d.com/new/general/28245962" target="_blank" rel="noopener noreferrer" title="从科研博主到AI公司首席科学家：一名西电00后人工智能逐梦路">从科研博主到AI公司首席科学家</a>
-        <span class="report-meta" lang="en">Interview by Qilu Evening News, a Shandong Provincial Media Outlet</span>
+        <span class="report-meta" lang="en">Interview by Qilu Evening News, a provincial paper in Shandong</span>
       </div>
       <time class="report-date" datetime="2026-10-25">25/10/2026</time>
     </li>
