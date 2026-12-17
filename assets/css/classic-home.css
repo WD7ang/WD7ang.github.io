@@ -203,6 +203,7 @@ a.timeline-org-badge:hover { color: var(--period-color); }
   padding: 0;
   list-style: none;
 }
+.report-list { grid-auto-rows: 1fr; }
 :is(.report-list, .award-list, .service-list) > li {
   display: grid;
   grid-template-columns: var(--home-row-logo-width) minmax(0, 1fr) max-content;

@@ -359,7 +359,7 @@ Projects
       <img class="report-logo" src="images/next-star-logo.png" alt="Next Star logo" width="108" height="60" loading="lazy" decoding="async">
       <div class="report-details">
         <a class="report-title" lang="zh" href="https://mp.weixin.qq.com/s/K679PCKWRSvY5e1kvBp9_g" target="_blank" rel="noopener noreferrer">2026“创业之星”Next Star 一等奖</a>
-        <span class="report-meta" lang="en">InfRec Wins First Prize in the Domestic Industry Semifinals and Advances to the Global Finals</span>
+        <span class="report-meta" lang="en">InfRec Wins First Prize, Reaches Global Finals</span>
       </div>
       <time class="report-date" datetime="2026-11-04">04/11/2026</time>
     </li>
