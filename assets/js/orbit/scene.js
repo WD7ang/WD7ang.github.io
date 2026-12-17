@@ -1,5 +1,5 @@
 import { createSky } from './sky.js?v=5';
-import { createEarth } from './earth.js?v=6';
+import { createEarth } from './earth.js?v=7';
 import { drawFlight } from './transport.js?v=4';
 import { createReceiver, placeSignal, drawSignal } from './signal.js?v=6';
 

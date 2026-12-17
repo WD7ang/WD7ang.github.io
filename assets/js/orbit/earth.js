@@ -1,5 +1,5 @@
 import { drawAnimal } from './animals.js';
-import { drawCircle } from './people.js?v=2';
+import { drawCircle } from './people.js?v=3';
 import { drawBoat } from './transport.js?v=4';
 
 // View the globe along the equator and store its polar cap perpendicular to the spin axis.
