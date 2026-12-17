@@ -381,8 +381,7 @@ Awards
     <img class="award-logo award-logo--byd" src="{{ '/images/byd-logo.png' | relative_url }}" alt="BYD logo" width="108" height="60" loading="lazy" decoding="async">
     <div class="award-details">
       <span class="award-title">BYD Scholarship</span>
-      <span class="award-meta">Xidian University · Sponsored by BYD</span>
-      <span class="award-meta">I donated my scholarship funds to support left-behind children in impoverished rural areas.</span>
+      <span class="award-meta">I donated the funds to help left-behind children in poor villages.</span>
     </div>
     <span class="award-date">2026</span>
   </li>
