@@ -463,8 +463,8 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
   object-fit: cover;
   object-position: 50% 75%;
   margin: 0;
-  transform: scale(1.4);
-  transform-origin: 70% 50%;
+  transform: scale(1.85);
+  transform-origin: 62% 50%;
 }
 .home-profile .profile-motto { margin: 10px 0 0; color: var(--home-accent); font-family: "Kaiti SC", STKaiti, KaiTi, serif; font-size: 15.5px; line-height: 1.65; letter-spacing: .02em; text-align: center; }
 .profile-motto span { display: inline-block; white-space: nowrap; }
