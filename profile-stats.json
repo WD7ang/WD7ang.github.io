@@ -1,6 +1,6 @@
 {
   "github_stars": 225,
-  "github_checked_on": "2026-12-18",
+  "github_checked_on": "2026-12-19",
   "github_user": "WD7ang",
   "github_scope": "owned-and-research",
   "github_repositories": [
@@ -14,6 +14,12 @@
       "name": "WD7ang/The-Trinity",
       "stars": 3,
       "url": "https://github.com/WD7ang/The-Trinity",
+      "kind": "owned"
+    },
+    {
+      "name": "WD7ang/trinity-rsi.github.io",
+      "stars": 0,
+      "url": "https://github.com/WD7ang/trinity-rsi.github.io",
       "kind": "owned"
     },
     {
