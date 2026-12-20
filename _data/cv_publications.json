@@ -402,5 +402,29 @@
     "research_category": "evaluation",
     "author_position": 7,
     "keyword": "AI for Geoscience"
+  },
+  {
+    "title": "Spec2Repo: Benchmarking Repository Construction against Behavioral Specifications",
+    "title_url": "https://openenvision.org/Spec2Repo/",
+    "authors_html": "C. Xiao<sup>‡</sup>, Z. Jiao<sup>‡</sup>, Y. Cheng, J. Tian, W. Xu, B. He, H. Xian, Z. Chen, C. Cui, R. Huang, J. Hou, Z. Li, J. Liu, T. Chen, Y. Tang, Y. Zhou, J. Ni, Y. Li, Y. Zhou, C. Liu, Z. Zhou, K. Zhang, <strong>W. Tang</strong>, X. Yan, Q. Wang, T. Pu, L. Jing, B. Zhu, Z. Zhang, T. Jiang, B. Wang, H. Fan, F. Cui, Q. Xie, D. Hua, C. Zhang, J. Shen, H. Li, M. Luo, S. Rong, W. Li, Z. Guo, M. Chen, Q. Wang, J. Zhang, W. Wang, &amp; B. Zhao<sup>†</sup>.",
+    "venue": "Preprint 2026",
+    "notes": null,
+    "links": [
+      {
+        "label": "Paper",
+        "url": "https://openenvision.org/Spec2Repo/Spec2Repo.pdf"
+      },
+      {
+        "label": "Project Page",
+        "url": "https://openenvision.org/Spec2Repo/"
+      }
+    ],
+    "group": "Collaborative",
+    "id": "spec2repo",
+    "short_title": "Spec2Repo",
+    "research_category": "evaluation",
+    "author_position": 23,
+    "homepage_authors_html": "Chuan Xiao<sup>‡</sup>, Zhengbo Jiao<sup>‡</sup>, Yiming Cheng, Juanxi Tian, Weiwei Xu, Bingxiang He, Hongyu Xian, Zhikang Chen, Chenhang Cui, Rui Huang, Jiadong Hou, Zhiqian Li, Junming Liu, Tailai Chen, Yuxin Tang, Yanghao Zhou, Jiahao Ni, Yangfu Li, Yanhan Zhou, Chenyu Liu, Zijian Zhou, Kaijie Zhang, <strong>Weidong Tang</strong>, Xin Yan, Qinglong Wang, Tianle Pu, Lingxiao Jing, Bofan Zhu, Zifan Zhang, Tianyi Jiang, Baojie Wang, Haizhao Fan, Fushun Cui, Qinlei Xie, De Hua, Chenxu Zhang, Jianghan Shen, Haitian Li, Mingyu Luo, Shanyu Rong, Wanhua Li, Zhijiang Guo, Mouxiang Chen, Qi Wang, Jingyuan Zhang, Wei Wang, &amp; Bing Zhao<sup>†</sup>.",
+    "keyword": "Coding Agents"
   }
 ]
