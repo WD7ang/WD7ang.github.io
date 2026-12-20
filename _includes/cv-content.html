@@ -19,6 +19,7 @@
           <a class="cv-contact-item" href="https://wd7ang.github.io/">{% include cv-icon.svg name='globe' %}wd7ang.github.io</a>
           <a class="cv-contact-item" href="https://github.com/WD7ang">{% include cv-icon.svg name='github' %}GitHub</a>
           <a class="cv-contact-item" href="https://scholar.google.com/citations?user=NH9USaYAAAAJ">{% include cv-icon.svg name='scholar' %}Google Scholar</a>
+          {% if site.author.linkedin %}<a class="cv-contact-item" href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">{% include cv-icon.svg name='linkedin' %}LinkedIn</a>{% endif %}
           <a class="cv-contact-item" href="{{ '/images/vx.jpg' | relative_url }}">{% include cv-icon.svg name='chat' %}{{ cv.wechat }}: d7ang0705</a>
         </div>
       </div>
