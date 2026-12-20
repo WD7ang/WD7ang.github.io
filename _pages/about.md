@@ -356,14 +356,6 @@ Projects
       <time class="report-date" datetime="2026-10-25">25/10/2026</time>
     </li>
     <li>
-      <img class="report-logo" src="images/next-star-logo.png" alt="Next Star logo" width="108" height="60" loading="lazy" decoding="async">
-      <div class="report-details">
-        <a class="report-title" lang="zh" href="https://mp.weixin.qq.com/s/K679PCKWRSvY5e1kvBp9_g" target="_blank" rel="noopener noreferrer">2026“创业之星”Next Star 一等奖</a>
-        <span class="report-meta" lang="en">InfRec Wins First Prize, Reaches Global Finals</span>
-      </div>
-      <time class="report-date" datetime="2026-11-04">04/11/2026</time>
-    </li>
-    <li>
       <img class="report-logo" src="images/271-education-logo.png" alt="271 Education Group logo" width="108" height="60" loading="lazy" decoding="async">
       <div class="report-details">
         <a class="report-title" lang="zh" href="https://mp.weixin.qq.com/s/brsPcjyKhElxAOQiW70RpQ" target="_blank" rel="noopener noreferrer">昌乐二中|271教育  汤维栋：纵有疾风起，人生不言弃</a>
@@ -377,6 +369,14 @@ Projects
 Awards
 --------
 <ul class="award-list">
+  <li class="award-row">
+    <img class="award-logo" src="{{ '/images/next-star-logo.png' | relative_url }}" alt="Next Star logo" width="108" height="60" loading="lazy" decoding="async">
+    <div class="award-details">
+      <a class="award-title" lang="zh" href="https://mp.weixin.qq.com/s/K679PCKWRSvY5e1kvBp9_g" target="_blank" rel="noopener noreferrer">2026“创业之星”Next Star 一等奖</a>
+      <span class="award-meta" lang="en">InfRec Wins First Prize, Reaches Global Finals</span>
+    </div>
+    <time class="award-date" datetime="2026-11-04">04/11/2026</time>
+  </li>
   <li class="award-row">
     <img class="award-logo award-logo--byd" src="{{ '/images/byd-logo.png' | relative_url }}" alt="BYD logo" width="108" height="60" loading="lazy" decoding="async">
     <div class="award-details">

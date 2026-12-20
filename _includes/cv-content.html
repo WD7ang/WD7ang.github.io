@@ -97,16 +97,6 @@
         </div>
       </li>
       <li class="cv-report-entry">
-        <span class="cv-report-logo"><img src="{{ '/images/next-star-logo.png' | relative_url }}" alt="{{ cv.nextstar_logo }}" width="80" height="48"></span>
-        <div class="cv-entry-heading cv-entry-heading--centered">
-          <div>
-            <a class="cv-report-title" lang="zh" href="https://mp.weixin.qq.com/s/K679PCKWRSvY5e1kvBp9_g">2026“创业之星”Next Star 一等奖</a>
-            <p class="cv-report-source" lang="{{ page.lang | default: 'en' }}">{{ cv.nextstar_source }}</p>
-          </div>
-          <time class="cv-date" datetime="2026-11-04">{% include cv-date.html value='2026-11-04' %}</time>
-        </div>
-      </li>
-      <li class="cv-report-entry">
         <span class="cv-report-logo"><img src="{{ '/images/271-education-logo.png' | relative_url }}" alt="{{ cv.alumnus_logo }}" width="80" height="48"></span>
         <div class="cv-entry-heading cv-entry-heading--centered">
           <div>
@@ -123,6 +113,11 @@
     <section aria-labelledby="cv-awards">
       <h2 class="cv-section-title" id="cv-awards">{{ cv.awards }}</h2>
       <ul class="cv-compact-list">
+        <li class="cv-compact-row">
+          <img class="cv-compact-logo" src="{{ '/images/next-star-logo.png' | relative_url }}" alt="" width="20" height="20">
+          <a class="cv-compact-label" href="https://mp.weixin.qq.com/s/K679PCKWRSvY5e1kvBp9_g" title="{{ cv.nextstar_full | escape }}">{{ cv.nextstar_award }}</a>
+          <time class="cv-date" datetime="2026-11-04" title="{% include cv-date.html value='2026-11-04' %}">2026</time>
+        </li>
         <li class="cv-compact-row"><img class="cv-compact-logo" src="{{ '/images/byd-logo.png' | relative_url }}" alt="" width="20" height="20"><span class="cv-compact-label">{{ cv.byd_scholarship }}</span><span class="cv-date">2026</span></li>
         <li class="cv-compact-row"><img class="cv-compact-logo" src="{{ '/images/XDU.png' | relative_url }}" alt="" width="20" height="20"><span class="cv-compact-label" title="{{ cv.scholarship_full }}">{{ cv.scholarship }}</span><span class="cv-date">2024-2026</span></li>
       </ul>
