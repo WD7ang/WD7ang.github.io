@@ -23,21 +23,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .4em .75em;
-  margin-top: .45em;
-  font-size: .9em;
+  gap: 2px 8px;
+  margin-top: 4px;
+  color: var(--cv-link, var(--home-muted, #3f4d60));
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.4;
 }
 .talk-organizers {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 7px 3px 10px;
-  border: 1px solid #aebfce;
-  border-radius: 8px;
   white-space: nowrap;
 }
-.talk-organizers-label { margin-right: 4px; font-weight: 600; }
+.talk-organizers-label { margin-right: 4px; }
 .talk-organizer {
   display: grid;
   place-items: center;
@@ -61,28 +60,33 @@
 .talk-links {
   display: inline-flex;
   align-items: center;
-  gap: .45em;
+  gap: 6px;
 }
 .talk-links a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  color: var(--cv-venue, #005eaf);
-  font-weight: 500;
+  color: inherit;
   white-space: nowrap;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  /* The homepage clears link decorations with !important. */
+  text-decoration: underline var(--cv-pale-blue, #aab9c7) 1px !important;
+  text-underline-offset: 2px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
 }
-.talk-links a:hover { text-decoration-thickness: 2px; }
+.talk-links a:is(:hover, :focus-visible) {
+  color: var(--cv-venue, #006cce);
+  text-decoration: underline currentColor 2px !important;
+}
 .talk-actions a:focus-visible { outline: 2px solid #204967; outline-offset: 2px; }
 @media screen and (max-width: 560px) {
   .talk-entry { flex-direction: column; align-items: stretch; row-gap: 5px; }
-  .talk-actions { font-size: 13px; gap: 6px 9px; }
-  .talk-organizers { gap: 2px; padding-inline: 8px 5px; }
+  .talk-actions { font-size: 12px; }
+  .talk-organizers { gap: 2px; }
 }
 @media print {
   .talk-entry { padding-block: 5px; }
-  .talk-organizers { gap: 5px; padding: 3px 7px; border-radius: 5px; }
+  .talk-actions { font-size: 11px; margin-top: 3px; }
+  .talk-organizers, .talk-links { gap: 5px; }
   .talk-organizer, .talk-entry .talk-organizer img { width: 1.5em; height: 1.5em; }
   .talk-links a { min-height: 0; }
 }
