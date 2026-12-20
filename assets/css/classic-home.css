@@ -477,8 +477,8 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
 .home-profile :is(.profile-intro, .profile-bio) strong { color: #101010; font-weight: 700; }
 .home-profile :is(.profile-intro, .profile-bio) a { color: var(--profile-link); }
 .home-profile :is(.profile-intro, .profile-bio) a:is(:hover, :focus-visible) { color: var(--profile-link-hover); text-decoration: underline !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
-.profile-links { grid-area: links; display: flex; flex-wrap: wrap; gap: 2px 18px; }
-.profile-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--home-ink); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.profile-links { grid-area: links; text-wrap: balance; word-spacing: 14px; }
+.profile-links a { display: inline-flex; align-items: center; vertical-align: middle; gap: 6px; min-height: 44px; color: var(--home-ink); font-size: 14px; font-weight: 500; white-space: nowrap; word-spacing: normal; }
 .profile-links .profile-icon {
   display: inline-grid;
   place-items: center;
@@ -494,6 +494,7 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
 .profile-icon.fa-envelope { background: #0075a9; }
 .profile-icon.fa-google-scholar { background: #386cdb; }
 .profile-icon.fa-github { background: #654493; }
+.profile-icon.fa-linkedin-in { background: #0a66c2; }
 .profile-icon--rednote { padding: 2px; background: #e72749; }
 .profile-icon.fa-weixin { background: #11834c; }
 .home-profile a:hover { text-decoration: underline !important; text-underline-offset: .18em; }
@@ -693,7 +694,7 @@ html:has(.orbit-viewer[open]) { overflow: hidden; }
   .profile-roles > div { padding: 0 8px; }
   .profile-roles > div + div { padding-left: 8px; }
   .home-profile .profile-intro { font-size: 15.5px; line-height: 1.75; text-align: center; }
-  .profile-links { justify-content: center; gap: 0 14px; }
+  .profile-links { text-align: center; word-spacing: clamp(4px, 10vw - 28px, 10px); }
   .profile-links .profile-icon { width: 15px; height: 15px; font-size: 10px; border-radius: 4px; }
   .profile-details > summary { display: flex; justify-content: center; }
   .profile-bio { font-size: 14.5px; }
