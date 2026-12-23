@@ -3,7 +3,7 @@
   {% assign core_papers = site.data.cv_publications | where_exp: 'paper', 'paper.core_venue' %}
   <section class="accepted-papers" aria-labelledby="core-papers-heading">
     <div class="accepted-papers-heading">
-      <h3 id="core-papers-heading">Core Papers</h3>
+      <h3 class="publication-category-heading" id="core-papers-heading">Core Papers</h3>
       <span>{{ core_papers.size }} papers</span>
     </div>
     <dl class="accepted-papers-grid">

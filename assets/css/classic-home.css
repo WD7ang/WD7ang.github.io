@@ -460,8 +460,8 @@ body { color: var(--home-ink); padding-top: 0; }
 
 /* Core papers and publications grouped by research direction. */
 .home-publications { --home-thumb-width: 136px; }
-.accepted-papers-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 7px; border-bottom: 1px solid #dfe6ec; }
-.page__content .accepted-papers-heading h3 { margin: 0; color: var(--home-muted); font-size: 12.5px; font-weight: 500; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.accepted-papers-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.page__content .accepted-papers-heading h3 { flex: 1; margin: 0; }
 .accepted-papers-heading > span { color: var(--home-muted); font-size: 13px; white-space: nowrap; }
 .page__content .accepted-papers-grid { display: grid; grid-auto-flow: column; column-gap: 24px; margin: 0; }
 .accepted-venue { min-width: 0; padding: 10px 0; }
