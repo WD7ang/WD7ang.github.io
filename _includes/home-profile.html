@@ -1,41 +1,25 @@
 {% assign profile = site.author %}
-{% capture profile_background_en %}an undergraduate student at <a href="https://www.xidian.edu.cn/">Xidian University</a> and an incoming Ph.D. student at <a href="https://hkust.edu.hk/">HKUST</a>, where I will be advised by <a href="https://cse.hkust.edu.hk/~songguo/">Prof. Song Guo</a>. I'm also a <strong>founding member and Chief Research Officer (CRO)</strong> of <a href="https://www.cardinal-agi.com/">InfRec</a>.{% endcapture %}
-{% capture profile_research_en %}My research focuses on <strong>multimodal intelligence and AI agents</strong>.{% endcapture %}
 <section class="home-profile" id="about" aria-labelledby="profile-name">
   <div class="profile-overview">
-    <h1 id="profile-name">{{ profile.name_lines[0] }} <span lang="zh-CN">({{ profile.name_lines[1] }})</span></h1>
-    <div class="profile-roles">
-      <div><span>Incoming Ph.D. Student</span><a href="https://www.hkpeilab.com/">PEILab@HKUST</a></div>
-      <div><span>Chief Research Officer</span><a href="https://www.cardinal-agi.com/">InfRec · Cardinal AI Lab</a></div>
-    </div>
-    <p class="profile-intro">I'm {{ profile_background_en }} {{ profile_research_en }}</p>
-    <nav class="profile-links" aria-label="Contact and social profiles">
-      {% if profile.email %}<a href="mailto:{{ profile.email }}"><i class="profile-icon fas fa-envelope" aria-hidden="true"></i>Email</a>{% endif %}
-      {% if profile.googlescholar %}<a href="{{ profile.googlescholar }}"><i class="profile-icon fab fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>{% endif %}
-      {% if profile.github %}<a href="https://github.com/{{ profile.github }}"><i class="profile-icon fab fa-github" aria-hidden="true"></i>GitHub</a>{% endif %}
-      {% if profile.linkedin %}<a href="https://www.linkedin.com/in/{{ profile.linkedin }}/"><i class="profile-icon fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>{% endif %}
-      {% if profile.twitter %}<a href="https://x.com/{{ profile.twitter }}"><img class="profile-icon" src="{{ '/images/x.svg' | relative_url }}" alt="" width="18" height="18">X</a>{% endif %}
-      {% if profile.XiaoHongShu %}<a href="{{ profile.XiaoHongShu }}"><img class="profile-icon profile-icon--rednote" src="{{ '/images/rednote.svg' | relative_url }}" alt="" width="22" height="22">RedNote</a>{% endif %}
-      {% if profile.WeChat %}<a href="{{ profile.WeChat | prepend: '/images/' | relative_url }}"><i class="profile-icon fab fa-weixin" aria-hidden="true"></i>WeChat</a>{% endif %}
-    </nav>
     <figure class="profile-photo">
-      <span class="profile-portrait-frame">
-        <img class="profile-portrait" src="{{ profile.avatar | prepend: '/images/' | relative_url }}" width="1440" height="2160" alt="Weidong TANG in Edinburgh" fetchpriority="high">
-      </span>
-      <figcaption class="profile-motto" lang="zh-CN"><span>无穷的远方，</span><span>无数的人们，</span><span>都与我有关</span></figcaption>
+      <img class="profile-portrait" src="{{ profile.avatar | prepend: '/images/' | relative_url }}" width="1440" height="2160" alt="Weidong TANG in Edinburgh" fetchpriority="high">
     </figure>
-  </div>
-  <details class="profile-details">
-    <summary>Detailed profile <span lang="zh-CN">（详细个人介绍）</span></summary>
-    <div class="profile-bio">
+    <h1 id="profile-name">{{ profile.name_lines[0] }} <span lang="zh-CN">({{ profile.name_lines[1] }})</span></h1>
+    <div class="profile-meta">
+      <div class="profile-roles">
+        <div><span>Incoming Ph.D. Student</span><a href="https://www.hkpeilab.com/">PEILab@HKUST</a></div>
+        <div><span>Chief Research Officer</span><a href="https://www.cardinal-agi.com/">InfRec · Cardinal AI Lab</a></div>
+      </div>
       <div class="profile-language-tabs" role="tablist" aria-label="Profile language / 介绍语言" hidden>
         <button class="profile-language-tab" id="profile-language-en" type="button" role="tab" aria-selected="true" aria-controls="profile-bio-en" tabindex="0" lang="en">English</button>
         <button class="profile-language-tab" id="profile-language-zh" type="button" role="tab" aria-selected="false" aria-controls="profile-bio-zh" tabindex="-1" lang="zh-CN">中文</button>
       </div>
+    </div>
+    <div class="profile-bio">
       <section class="profile-language-panel" id="profile-bio-en" role="tabpanel" aria-labelledby="profile-language-en" tabindex="0" lang="en">
         <h4 class="profile-language-heading">English</h4>
-        <p>I'm <strong>Weidong Tang</strong>, {{ profile_background_en }}</p>
-        <p>{{ profile_research_en }} I'm particularly interested in how models perceive the world, understand human behavior, and continuously learn through interaction with their environment.</p>
+        <p>I'm <strong>Weidong Tang</strong>, an undergraduate student at <a href="https://www.xidian.edu.cn/">Xidian University</a> and an incoming Ph.D. student at <a href="https://hkust.edu.hk/">HKUST</a>, where I will be advised by <a href="https://cse.hkust.edu.hk/~songguo/">Prof. Song Guo</a>. I'm also a <strong>founding member and Chief Research Officer (CRO)</strong> of <a href="https://www.cardinal-agi.com/">InfRec</a>.</p>
+        <p>My research focuses on <strong>multimodal intelligence and AI agents</strong>. I'm particularly interested in how models perceive the world, understand human behavior, and continuously learn through interaction with their environment.</p>
         <p>Currently, I study how intelligence emerges in large models, with a focus on <strong>training data, model architectures, and capability evaluation</strong>. In the long run, I hope to explore the connections between machine intelligence and human cognition, with the goal of building AI that better understands human emotions and offers meaningful support and companionship.</p>
         <p>Outside of research, I enjoy cooking, reading, organizing charitable initiatives, and occasionally writing about life. I'm always happy to <a href="mailto:{{ profile.email }}">exchange ideas</a> or simply chat about life.</p>
       </section>
@@ -47,6 +31,15 @@
         <p>科研之外，我喜欢做饭、阅读，也热衷于组织公益项目，偶尔写一些关于生活的随笔。欢迎<a href="mailto:{{ profile.email }}">交流有趣的想法</a>，或是单纯聊聊生活。</p>
       </section>
     </div>
-  </details>
+    <nav class="profile-links" aria-label="Contact and social profiles">
+      {% if profile.email %}<a href="mailto:{{ profile.email }}"><i class="profile-icon fas fa-envelope" aria-hidden="true"></i>Email</a>{% endif %}
+      {% if profile.googlescholar %}<a href="{{ profile.googlescholar }}"><i class="profile-icon fab fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>{% endif %}
+      {% if profile.github %}<a href="https://github.com/{{ profile.github }}"><i class="profile-icon fab fa-github" aria-hidden="true"></i>GitHub</a>{% endif %}
+      {% if profile.linkedin %}<a href="https://www.linkedin.com/in/{{ profile.linkedin }}/"><i class="profile-icon fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>{% endif %}
+      {% if profile.twitter %}<a href="https://x.com/{{ profile.twitter }}"><img class="profile-icon" src="{{ '/images/x.svg' | relative_url }}" alt="" width="18" height="18">X</a>{% endif %}
+      {% if profile.XiaoHongShu %}<a href="{{ profile.XiaoHongShu }}"><img class="profile-icon profile-icon--rednote" src="{{ '/images/rednote.svg' | relative_url }}" alt="" width="22" height="22">RedNote</a>{% endif %}
+      {% if profile.WeChat %}<a href="{{ profile.WeChat | prepend: '/images/' | relative_url }}"><i class="profile-icon fab fa-weixin" aria-hidden="true"></i>WeChat</a>{% endif %}
+    </nav>
+  </div>
 </section>
 <script src="{{ '/assets/js/profile-languages.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

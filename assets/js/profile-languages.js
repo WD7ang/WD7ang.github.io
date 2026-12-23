@@ -1,12 +1,12 @@
 (function () {
-  const details = document.querySelector('details.profile-details');
-  if (!details) return;
+  const profile = document.querySelector('.home-profile');
+  if (!profile) return;
 
-  const tablist = details.querySelector('.profile-language-tabs');
+  const tablist = profile.querySelector('.profile-language-tabs');
   if (!tablist) return;
 
   const tabs = Array.from(tablist.querySelectorAll('.profile-language-tab'));
-  const panels = Array.from(details.querySelectorAll('.profile-language-panel'));
+  const panels = Array.from(profile.querySelectorAll('.profile-language-panel'));
   if (!tabs.length || !panels.length) return;
 
   function selectTab(tab, focus) {
@@ -41,5 +41,5 @@
 
   selectTab(tabs.find(function (tab) { return tab.id === 'profile-language-en'; }) || tabs[0], false);
   tablist.hidden = false;
-  details.dataset.languageReady = 'true';
+  profile.dataset.languageReady = 'true';
 })();
