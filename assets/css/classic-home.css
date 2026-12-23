@@ -131,7 +131,7 @@ body { color: var(--home-ink); padding-top: 0; }
 .news-list li + li { padding-top: 7px; }
 .news-date { color: var(--home-accent); font-size: 13px; line-height: 1.67; font-variant-numeric: tabular-nums; }
 
-/* Education and experience share a card, with dates aligned to each role. */
+/* Education and experience share a card, with dates on each entry's last line. */
 .page__content > .home-experience {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -179,23 +179,19 @@ body { color: var(--home-ink); padding-top: 0; }
 .experience-role, .experience-date { color: var(--home-ink); font-size: 13.5px; }
 .experience-role { grid-area: role; }
 .experience-date { grid-area: date; justify-self: end; font-style: italic; font-variant-numeric: tabular-nums; white-space: nowrap; }
-/* Span the advisor row and reserve its 16px without moving the name or degree. */
-#education .experience-list > li { grid-template-rows: auto auto minmax(16px, max-content); }
-#education .experience-logo { grid-row: 1 / -1; margin-block: 9px 7px; }
-.experience-advisor { grid-column: 2 / -1; font-size: 13px; line-height: 16px; color: var(--home-muted); }
-/* Use the gap between rows for the advisor so both columns stay aligned. */
-@media (min-width: 992px) {
-  #education .experience-list { row-gap: 0; }
+#education .experience-list > li {
+  grid-template-areas: "logo name name" "logo role role" "logo advisor date";
+  align-items: baseline;
+  padding-block: 5px;
 }
-@container experience-column (min-width: 471px) {
-  .experience-advisor { margin-block: -4px 4px; }
-}
+.experience-advisor { grid-area: advisor; font-size: 13px; color: var(--home-muted); }
 .home-experience a:is(:hover, :focus-visible) { color: #004eae; text-decoration: underline !important; }
 @media (max-width: 991px) {
   .page__content > .home-experience { grid-template-columns: minmax(0, 1fr); padding: 20px var(--home-inset); }
 }
 @container experience-column (max-width: 470px) {
   .experience-list > li { grid-template-columns: 48px minmax(0, 1fr) max-content; column-gap: 9px; }
+  #education .experience-list > li { padding-block: 2px; }
   #timeline-hkust { letter-spacing: -.01em; }
   .experience-role, .experience-date { font-size: 13px; }
   .page__content .experience-logo { height: 44px; }
@@ -207,9 +203,10 @@ body { color: var(--home-ink); padding-top: 0; }
     column-gap: 12px;
   }
   .experience-name, .experience-role { text-wrap: balance; }
-  #education .experience-list > li { grid-template-rows: repeat(4, auto); }
-  #education .experience-logo { margin-block: 0; }
-  .experience-advisor { line-height: 1.4; }
+  #education .experience-list > li {
+    grid-template-areas: "logo name" "logo role" "logo advisor" "logo date";
+    padding-block: 0;
+  }
   .experience-date { justify-self: start; color: var(--home-muted); }
 }
 
@@ -473,7 +470,7 @@ body { color: var(--home-ink); padding-top: 0; }
 .page__content .publication-author-key { margin: 12px 0 22px; color: var(--home-muted); font-size: 12.5px; line-height: 1.5; }
 .publication-category { margin: 0 0 26px; }
 .publication-category:last-child { margin-bottom: 0; }
-.page__content :is(.publication-category-heading, .home-blog-group-heading) {
+.page__content .publication-category-heading {
   display: flex;
   align-items: center;
   gap: .6em;
@@ -485,7 +482,7 @@ body { color: var(--home-ink); padding-top: 0; }
   letter-spacing: -.02em;
   scroll-margin-top: var(--home-nav-offset);
 }
-:is(.publication-category-heading, .home-blog-group-heading)::after {
+.publication-category-heading::after {
   content: "";
   flex: 1;
   border-top: 1px solid var(--home-line);
