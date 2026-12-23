@@ -1,0 +1,32 @@
+<section class="home-experience" id="experience" aria-labelledby="education-heading experience-heading">
+  <section id="education" aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <ul class="experience-list" role="list">
+      <li id="experience-phd">
+        <img class="experience-logo" src="{{ '/images/HKUST.png' | relative_url }}" alt="" width="66" height="52" loading="lazy">
+        <a class="experience-name" id="timeline-hkust" href="https://hkust.edu.hk/">Hong Kong University of Science and Technology</a>
+        <a class="experience-role" href="https://ece.hkust.edu.hk/" title="Department of Electronic and Computer Engineering">Incoming Ph.D. Student in ECE</a>
+        <span class="experience-date"><time datetime="2027">2027</time> – <time datetime="2032">2032</time></span>
+      </li>
+      <li id="experience-undergraduate">
+        <img class="experience-logo" src="{{ '/images/XDU.png' | relative_url }}" alt="" width="66" height="52" loading="lazy">
+        <a class="experience-name" id="timeline-xidian" href="https://www.xidian.edu.cn/">Xidian University</a>
+        <a class="experience-role" href="https://ste.xidian.edu.cn/">B.E., School of Telecommunication Engineering</a>
+        <span class="experience-date"><time datetime="2023">2023</time> – <time datetime="2027">2027</time></span>
+      </li>
+    </ul>
+  </section>
+  <section aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Experience</h2>
+    <ul class="experience-list" role="list">
+      {% for job in site.data.cv_experience %}
+      <li>
+        <img class="experience-logo experience-logo--{{ job.id }}" src="{{ job.logo | relative_url }}" alt="" width="66" height="52" loading="lazy">
+        <a class="experience-name" href="{{ job.affiliation_url | default: job.url }}">{% case job.id %}{% when 'teleai' %}TeleAI · China Telecom{% when 'nus' %}NUS · {{ job.affiliation }}{% else %}{{ job.organization }}{% endcase %}</a>
+        <span class="experience-role">{{ job.role }}</span>
+        <span class="experience-date">{{ job.date_start }} – {{ job.date_end }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</section>

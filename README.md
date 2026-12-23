@@ -4,11 +4,9 @@ Jekyll / GitHub Pages 个人主页。首页恢复原有 AcademicPages `single` �
 
 主页导航和个人介绍中的 **CV** 均打开 `/cv/` 英文网页，顶部可切换至 `/cv/zh/` 中文版。两种语言共享 `_includes/cv-content.html` 和同一组内容数据，中文译文保存在数据的 `_zh` 字段，界面文案在 `_data/cv_i18n.json`。在线 CV 是主要入口，各语言另有对应的 PDF 下载／打印选项；PDF 在修改内容后重新导出。
 
-主页将教育与工作、研究经历合并为 **Experience** 时间线。西电学业为主节点，在校期间的 Cardinal AI Lab / InfRec、Alibaba、TeleAI 和 NUS 经历按时间倒序显示在学业节点下；日期使用 `YYYY.MM`。导航仅保留 Experience，旧 `/#education` 链接仍可定位到西电条目。
+主页的 **Education** 和 **Experience** 共用一个白色分区，左栏显示教育背景，右栏按时间倒序显示工作与研究经历。窗口宽度小于 992px 时改为上下排列。导航中的 `/#experience` 指向整个分区，`/#education` 指向教育栏。
 
-时间线单独使用自托管 Roboto 字体，避免继承主页圆体。字体来自 Google Fonts，文件与 SIL Open Font License 位于 `assets/fonts/roboto-latin-variable.woff2` 和 `assets/fonts/Roboto-OFL.txt`；主轨为与主页强调色一致的渐隐 3px 蓝线，研究分支为无圆点的 2px 蓝灰虚线。日期与说明使用较深的蓝灰色，角色及说明使用常规字重以提高云层背景上的可读性。
-
-主页正文、导航和页脚共享居中的 1280px 最大宽度，桌面正文约 984px，参考 ziyuguo99.github.io 的阅读宽度；基础字号保持 15px，宽屏保留两侧留白。窗口变窄时容器随可用宽度收缩，侧栏在 925px 以下移至顶部，音乐播放器同步收起。论文卡片根据正文容器宽度在 740px 切换为单列，Blog 封面与时间线在各自可用宽度不足 600px 时切换为窄屏布局。
+教育条目和院系链接在 `_includes/home-experience.html` 中维护。工作经历与 CV 共用 `_data/cv_experience.json`，主页仅展示机构标志、名称、职位和时间。
 
 CV 网页顶部提供 `English / 中文` 切换，其下纵向放置打印和 PDF 下载入口，页脚仅显示版权。顶部操作区和页脚均不出现在打印版中。中英文 CV 的论文标题均只使用英文原题，作者列表保留原文，便于检索。主页 Services 保留 Reviewer，并列出 2026 年西电升学经验分享群负责人经历。CV 的 Services 不显示 Reviewer。
 
@@ -42,7 +40,7 @@ bundle exec jekyll serve
 | 内容 | 文件 |
 | --- | --- |
 | 首页简介、论文卡片、项目、奖项、服务 | `_pages/about.md` |
-| 首页 Experience 时间线（教育、工作与研究经历） | `_includes/experience-timeline.html` |
+| 首页 Education 与 Experience 双栏 | `_includes/home-experience.html`、`_data/cv_experience.json` |
 | 导航 | `_data/navigation.yml` |
 | 新闻，按新到旧排列 | `_data/news.json` |
 | 重设计版经历备份 | `_data/experience.json` |

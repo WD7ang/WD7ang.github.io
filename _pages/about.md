@@ -266,7 +266,7 @@ redirect_from:
   </div>
 </section>
 
-{% include experience-timeline.html %}
+{% include home-experience.html %}
 
 {% include home-publications.html %}
 <script src="assets/js/pub_media_rotator.js"></script>
