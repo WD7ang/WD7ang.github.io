@@ -159,7 +159,15 @@ body { color: var(--home-ink); padding-top: 0; }
   height: 52px;
   object-fit: contain;
 }
-.experience-logo--teleai { width: 52px; clip-path: polygon(2.5% 0%, 95.5% 0%, 95.5% 56.75%, 93.5% 70.75%, 91% 75.75%, 91% 77.25%, 85% 84.75%, 80.5% 88.25%, 59.5% 100%, 38.5% 100%, 25% 92.75%, 14% 85.75%, 9% 80.25%, 5% 72.25%, 3.5% 67.25%, 2.5% 57.25%); }
+/* Align the visible edges at 38px on desktop, accounting for transparent margins. */
+.experience-logo--infrec, .experience-logo--alibaba,
+.experience-logo--teleai, .experience-logo--nus { width: auto; aspect-ratio: 1; }
+.experience-logo--infrec, .experience-logo--teleai { scale: .785; translate: 1% 0; }
+.experience-logo--alibaba { scale: .73; }
+.experience-logo--nus { scale: .95; }
+.experience-logo--teleai {
+  clip-path: polygon(2.5% 0%, 95.5% 0%, 95.5% 56.75%, 93.5% 70.75%, 91% 75.75%, 91% 77.25%, 85% 84.75%, 80.5% 88.25%, 59.5% 100%, 38.5% 100%, 25% 92.75%, 14% 85.75%, 9% 80.25%, 5% 72.25%, 3.5% 67.25%, 2.5% 57.25%);
+}
 .experience-name {
   grid-area: name;
   align-self: end;
