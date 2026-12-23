@@ -179,6 +179,9 @@ body { color: var(--home-ink); padding-top: 0; }
 .experience-role, .experience-date { color: var(--home-ink); font-size: 13.5px; }
 .experience-role { grid-area: role; }
 .experience-date { grid-area: date; justify-self: end; font-style: italic; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Span the advisor row and reserve its 16px without moving the name or degree. */
+#education .experience-list > li { grid-template-rows: auto auto minmax(16px, max-content); }
+#education .experience-logo { grid-row: 1 / -1; margin-block: 9px 7px; }
 .experience-advisor { grid-column: 2 / -1; font-size: 13px; line-height: 16px; color: var(--home-muted); }
 /* Use the gap between rows for the advisor so both columns stay aligned. */
 @media (min-width: 992px) {
@@ -203,6 +206,8 @@ body { color: var(--home-ink); padding-top: 0; }
     column-gap: 12px;
   }
   .experience-name, .experience-role { text-wrap: balance; }
+  #education .experience-list > li { grid-template-rows: repeat(4, auto); }
+  #education .experience-logo { margin-block: 0; }
   .experience-advisor { line-height: 1.4; }
   .experience-date { justify-self: start; color: var(--home-muted); }
 }
