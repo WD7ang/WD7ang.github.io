@@ -8,47 +8,6 @@ redirect_from:
   - /about.html
 ---
 <style>
-    #news,
-    #education,
-    #experience,
-    #publications,
-    #projects,
-    #blog,
-    #talks,
-    #reports,
-    #awards,
-    #services {
-        scroll-margin-top: var(--home-nav-offset, 80px);
-    }
-
-      /* ===== News Scroll Box ===== */
-    .news-box {
-      max-height: 220px;
-      overflow-y: auto;
-      padding: 10px 14px;
-      background: #f7f9fb;
-      border-radius: 10px;
-      margin-bottom: 20px;
-    }
-
-    .news-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .news-list li {
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .news-date {
-      display: inline-block;
-      min-width: 70px;
-      font-weight: 400;        /* 不加粗 */
-      color: var(--home-accent);          /* 蓝色强调 */
-    }
-
     .publication-card {
         display: flex;
         align-items: center;
@@ -298,13 +257,14 @@ redirect_from:
 
 {% include home-profile.html %}
 
-News
----------------
-<div class="news-box">
-  <ul class="news-list">
-    {% for item in site.data.news %}<li><span class="news-date"><em>{{ item.date }}</em></span> {{ item.text }}</li>{% endfor %}
-  </ul>
-</div>
+<section class="home-news" id="news" aria-labelledby="news-heading">
+  <h2 id="news-heading">News</h2>
+  <div class="news-box" tabindex="0" role="region" aria-labelledby="news-heading">
+    <ul class="news-list">
+      {% for item in site.data.news %}<li><span class="news-date">{{ item.date }}</span> <span>{{ item.text }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
 
 {% include experience-timeline.html %}
 
@@ -312,8 +272,8 @@ News
 <script src="assets/js/pub_media_rotator.js"></script>
 
 
-Projects
---------
+<section class="home-projects" id="projects" aria-labelledby="projects-heading">
+<h2 id="projects-heading">Projects</h2>
 <div class="project-card" data-category="project">
   <div style="display: flex; align-items: center;">
     <div class="pub-media-rotator" data-interval="4000" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
@@ -333,17 +293,17 @@ Projects
     </div>
   </div>
 </div>
-
+</section>
 
 {% include blog-bookshelf.html %}
 
-<section class="home-talks" aria-labelledby="talks">
-  <h2 id="talks">Talks</h2>
+<section class="home-talks" id="talks" aria-labelledby="talks-heading">
+  <h2 id="talks-heading">Talks</h2>
   {% include talk-list.html %}
 </section>
 
-<section class="home-reports" aria-labelledby="reports">
-  <h2 id="reports">Reports</h2>
+<section class="home-reports" id="reports" aria-labelledby="reports-heading">
+  <h2 id="reports-heading">Reports</h2>
   <ul class="report-list" role="list">
     <li class="report-featured">
       <span class="report-logo-crop">
@@ -366,8 +326,8 @@ Projects
   </ul>
 </section>
 
-Awards
---------
+<section class="home-awards" id="awards" aria-labelledby="awards-heading">
+<h2 id="awards-heading">Awards</h2>
 <ul class="award-list">
   <li class="award-row">
     <img class="award-logo" src="{{ '/images/next-star-logo.png' | relative_url }}" alt="Next Star logo" width="108" height="60" loading="lazy" decoding="async">
@@ -394,9 +354,10 @@ Awards
     <span class="award-date">2024–2026</span>
   </li>
 </ul>
+</section>
 
-Services
---------
+<section class="home-services" id="services" aria-labelledby="services-heading">
+<h2 id="services-heading">Services</h2>
 <ul class="service-list" role="list">
   <li class="service-row">
     <img class="service-logo" src="{{ '/images/xidian-admissions-group.png' | relative_url }}" alt="Xidian admissions group logo" width="108" height="60" loading="lazy" decoding="async">
@@ -425,3 +386,4 @@ Services
     <span class="service-date">Present</span>
   </li>
 </ul>
+</section>

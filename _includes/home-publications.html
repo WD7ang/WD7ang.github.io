@@ -1,5 +1,5 @@
-<section class="home-publications" aria-labelledby="publications">
-  <h2 id="publications">Publications</h2>
+<section class="home-publications" id="publications" aria-labelledby="publications-heading">
+  <h2 id="publications-heading">Publications</h2>
   {% assign core_papers = site.data.cv_publications | where_exp: 'paper', 'paper.core_venue' %}
   <section class="accepted-papers" aria-labelledby="core-papers-heading">
     <div class="accepted-papers-heading">
