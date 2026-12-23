@@ -196,6 +196,7 @@ body { color: var(--home-ink); padding-top: 0; }
 }
 @container experience-column (max-width: 470px) {
   .experience-list > li { grid-template-columns: 48px minmax(0, 1fr) max-content; column-gap: 9px; }
+  #timeline-hkust { letter-spacing: -.01em; }
   .experience-role, .experience-date { font-size: 13px; }
   .page__content .experience-logo { height: 44px; }
 }
