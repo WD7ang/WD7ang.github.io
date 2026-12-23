@@ -179,6 +179,14 @@ body { color: var(--home-ink); padding-top: 0; }
 .experience-role, .experience-date { color: var(--home-ink); font-size: 13.5px; }
 .experience-role { grid-area: role; }
 .experience-date { grid-area: date; justify-self: end; font-style: italic; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.experience-advisor { grid-column: 2 / -1; font-size: 13px; line-height: 16px; color: var(--home-muted); }
+/* Use the gap between rows for the advisor so both columns stay aligned. */
+@media (min-width: 992px) {
+  #education .experience-list { row-gap: 0; }
+}
+@container experience-column (min-width: 471px) {
+  .experience-advisor { margin-block: -4px 4px; }
+}
 .home-experience a:is(:hover, :focus-visible) { color: #004eae; text-decoration: underline !important; }
 @media (max-width: 991px) {
   .page__content > .home-experience { grid-template-columns: minmax(0, 1fr); padding: 20px var(--home-inset); }
@@ -195,6 +203,7 @@ body { color: var(--home-ink); padding-top: 0; }
     column-gap: 12px;
   }
   .experience-name, .experience-role { text-wrap: balance; }
+  .experience-advisor { line-height: 1.4; }
   .experience-date { justify-self: start; color: var(--home-muted); }
 }
 
