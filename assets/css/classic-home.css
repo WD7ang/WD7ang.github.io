@@ -38,7 +38,7 @@ strong, b { font-weight: 600; }
 .page__footer { font-size: 13.5px; }
 .page__footer-copyright,
 .page__footer-follow li { font-family: var(--home-font); font-size: 13.5px; line-height: 1.65; }
-html, body { background: #fff; }
+html, body { background: #f8f9fa; }
 body { color: var(--home-ink); padding-top: 0; }
 /* The theme's sticky footer script already reserves the footer height. */
 .js body { padding-bottom: 0; }
