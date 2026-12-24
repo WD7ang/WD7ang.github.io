@@ -290,7 +290,10 @@ body { color: var(--home-ink); padding-top: 0; }
   .report-date, .award-date, .service-date { grid-column: 2; grid-row: auto; margin-top: 2px; }
 }
 
-.home-talks .talk-title { margin: 0; color: var(--home-ink); font-size: 16px; font-weight: 600; line-height: 1.45; }
+/* Match a single-line report row while allowing longer talks to wrap. */
+.home-talks .talk-entry { padding: 6px 9px; }
+.home-talks .talk-title { margin: 0; color: var(--home-ink); font-size: 16px; font-weight: 600; line-height: 1.25; }
+.home-talks .talk-actions { margin-top: 0; }
 
 /* Center a compact reading canvas while allowing narrower viewports to reflow. */
 #main,
