@@ -184,6 +184,9 @@ body { color: var(--home-ink); padding-top: 0; }
   align-items: baseline;
   padding-block: 5px;
 }
+/* Balance italic 1 and 7. The 3px padding offsets four digits of 0.75px tracking difference. */
+#education .experience-date time:last-child[datetime$="1"] { letter-spacing: .375px; }
+#education .experience-date time:last-child[datetime$="7"] { letter-spacing: -.375px; padding-inline-end: 3px; }
 .experience-advisor { grid-area: advisor; font-size: 13px; color: var(--home-muted); }
 .home-experience a:is(:hover, :focus-visible) { color: #004eae; text-decoration: underline !important; }
 @media (max-width: 991px) {
