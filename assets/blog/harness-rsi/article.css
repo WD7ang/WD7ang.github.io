@@ -164,7 +164,9 @@ strong { font-weight: 650; }
 blockquote { margin: 1.4em 0 1.65em; padding: 15px 20px; border: 1px solid var(--edge); border-left: 4px solid var(--accent); background: var(--tint); border-radius: 0 10px 10px 0; }
 blockquote p { margin: 0; }
 blockquote strong { color: var(--rose); }
-.position h3 { margin: 0 0 6px; font: 650 15px/1.5 var(--mono); letter-spacing: .035em; color: var(--rose); scroll-margin-top: 16px; }
+.position h3, .position > strong { display: block; margin: 0 0 6px; font: 650 15px/1.5 var(--mono); letter-spacing: .035em; color: var(--rose); scroll-margin-top: 16px; text-wrap: balance; }
+.position > strong > span { display: inline-block; }
+.position p + p { margin-top: .8em; }
 .position { break-inside: avoid; }
 #short-loop h2, #long-loop h2 { text-wrap: balance; }
 h2 > span { display: inline-block; max-width: 100%; }
