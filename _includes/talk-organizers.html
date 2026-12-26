@@ -19,9 +19,10 @@
   {% if include.talk.link %}
     <span class="talk-links">
       <a class="talk-replay" href="{{ include.talk.link | escape }}">{% include cv-field.html record=include.talk key='link_label' %}</a>
-      {% if include.talk.reflections and page.url != include.talk.url %}
+      {% if include.talk.reflections %}
+        {% capture reflection_url %}{% include cv-field.html record=include.talk key='reflections' %}{% endcapture %}
         <span aria-hidden="true">·</span>
-        <a class="talk-reflections" href="{{ include.talk.url | absolute_url }}#reflections{% if page.cv_language == 'zh' %}-zh{% endif %}">{% if page.cv_language == 'zh' %}交流随想{% else %}Reflections{% endif %}</a>
+        <a class="talk-reflections" href="{{ reflection_url | absolute_url }}">{% if page.cv_language == 'zh' %}交流随想{% else %}Reflections{% endif %}</a>
       {% endif %}
     </span>
   {% endif %}

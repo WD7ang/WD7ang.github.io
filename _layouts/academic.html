@@ -27,10 +27,7 @@
         {% for item in site.data.navigation.main %}
         {% assign navigation_url = item.url %}
         {% assign navigation_current = false %}
-        {% if item.title == 'Blog' %}
-          {% assign navigation_url = '/blog/' %}
-          {% if page.url contains '/blog/' %}{% assign navigation_current = true %}{% endif %}
-        {% elsif page.url == item.url %}
+        {% if page.url == item.url %}
           {% assign navigation_current = true %}
         {% endif %}
         <a href="{{ navigation_url | relative_url }}"{% if navigation_current %} aria-current="page"{% endif %}{% if item.title == 'CV' %} class="nav-cv"{% endif %}>{{ item.title }}</a>

@@ -28,11 +28,15 @@
 {% if page.homepage_palette == 'classic-blue' or page.url == '/talks/' or page.layout == 'talk' %}
 <link rel="stylesheet" href="{{ '/assets/css/talk-organizers.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% endif %}
-{% if page.reflection_post == 'harness-rsi' %}
-<link rel="stylesheet" href="/assets/blog/harness-rsi/evolution.css">
-<link rel="stylesheet" href="/assets/blog/harness-rsi/reflections.css">
-<script src="/assets/blog/harness-rsi/resize-demo.js" defer></script>
-<noscript><style>.talk-reading iframe {display:none} .talk-reading .wide .poster {display:block}</style></noscript>
+{% if page.layout == 'talk' and page.reflections %}
+<script>
+  function openReflection() {
+    if (location.hash === '#reflections') location.replace({{ page.reflections | relative_url | jsonify }});
+    if (location.hash === '#reflections-zh') location.replace({{ page.reflections_zh | default: page.reflections | relative_url | jsonify }});
+  }
+  openReflection();
+  window.addEventListener('hashchange', openReflection);
+</script>
 {% endif %}
 
 

@@ -21,8 +21,8 @@ organizers:
 link: https://weixin.qq.com/sph/AmiuvWglmY
 link_label: Replay
 link_label_zh: 回放
-reflections: true
-reflection_post: harness-rsi
+reflections: /blog/harness-rsi/en/
+reflections_zh: /blog/harness-rsi/
 excerpt: "A discussion of recursive self-improvement (RSI) in AI agents."
 ---
 
@@ -32,10 +32,7 @@ I joined a discussion of what recursive self-improvement (RSI) can achieve in ag
 
 Suppose an agent fixes a bug after four hints. Did it get better at debugging, or did we get better at giving hints? I’d look at the first test it writes in a different project. If an empty input tripped it up last time, does it now check for that case without being asked?
 
-{% include harness-rsi/reflection.html lang="en" %}
-
 <section lang="zh-CN">
   <h2 id="reflections-zh">交流随想</h2>
   <p>假设我们给了智能体四次提示，它终于修好了一个 bug。是它更会调试了，还是我们更会给提示了？我更想看看它换个项目后写的第一个测试。如果上次是空输入让它栽了跟头，这次不用人提醒，它会不会先拿空输入试一试？</p>
-  {% include harness-rsi/reflection.html lang="zh-CN" %}
 </section>

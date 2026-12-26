@@ -14,7 +14,7 @@ main:
     url: "/#projects"
 
   - title: "Blog"
-    url: "/#blog"
+    url: "/blog/harness-rsi/en/"
 
   - title: "Talks"
     url: "/#talks"

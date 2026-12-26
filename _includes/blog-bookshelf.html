@@ -1,10 +1,13 @@
-{% assign latest_post = site.posts | first %}
-{% if latest_post %}
-<section class="home-blog" id="blog" aria-labelledby="blog-heading" lang="{{ latest_post.lang | default: 'zh-CN' }}">
+{% if site.posts.size > 0 %}
+<section class="home-blog" id="blog" aria-labelledby="blog-heading">
   <h2 id="blog-heading" lang="en">
     Blog
     {% if site.posts.size > 1 %}<a class="blog-all" href="{{ '/blog/' | relative_url }}">All posts →</a>{% endif %}
   </h2>
-  {% include blog-post-card.html post=latest_post heading_level=3 compact=true %}
+  <div class="home-blog-posts">
+    {% for post in site.posts %}
+      {% include blog-post-card.html post=post heading_level=3 compact=true %}
+    {% endfor %}
+  </div>
 </section>
 {% endif %}

@@ -1,24 +1,24 @@
-<section id="{{ include.prefix }}intro">
+<section id="intro">
   <h2>Prologue</h2>
   <p>I recently read <a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/rsi_as_infrastructure.html?lang=en" target="_blank" rel="noopener noreferrer">Why Treat RSI as Infrastructure?</a> by Ruofeng Yang, who was ahead of me at school. I learned a lot from it.</p>
   <p>Around the same time, a friend told me that a few teams had already started using <a href="https://trinity-rsi.github.io/" target="_blank" rel="noopener noreferrer">The Trinity</a> for internal development. I felt quite honored to hear that, and it gave me a good excuse to share a few more thoughts on Harness RSI.</p>
 </section>
 
-<section id="{{ include.prefix }}why">
+<section id="why">
   <h2>1. Why Harness RSI?</h2>
   <p>The idea behind recursive self-improvement (RSI) is to get AI to improve itself. Usually, what we have in mind is an improvement in its general capabilities. That still looks pretty hard to pull off today. Just imagine the infrastructure it would take. It might be feasible with enough resources, but you’d have to figure out how to generate each type of data, how to design verifiers, how to set up evaluations, and on and on. For most organizations, that route is out of reach. The practical compromise is to build a generator for one class of data. What you end up with is an automated data pipeline. Once the model overfits to one set of problems, you swap in another. At least you can start building up a sizable dataset.</p>
   <p>Meanwhile, how well today’s large language models perform depends heavily on the harness around them. For many tasks, the model is already smart enough to do a good job with a little guidance. So I started wondering whether we could get the harness itself to evolve. Could it work better for us the more we use it? From a business perspective, a certain amount of overfitting is acceptable. In fact, specializing in the work your business does can be a perfectly reasonable goal in its own right.</p>
   <p>Suppose you work on a particular application, like game generation, or in a field like math or physics. Can an agent get better at that kind of work by doing it? As long as we haven’t introduced any new interfaces, all the execution traces we collect along the way should, in principle, be usable for training. We could use them to train the base model, or we could put them to work improving our product first. For a product team, that second option offers a very short feedback loop.</p>
   <blockquote class="position">
-    <h3 id="{{ include.prefix }}position">Position</h3>
+    <h3 id="position">Position</h3>
     <p>We can achieve RSI in an application before we achieve it in the base model. By continually refining its own harness as it works, an agent can keep getting better at the tasks a business needs it to do, even if the model’s parameters stay fixed. Over the longer term, the harness and the base model can evolve together by learning from the same execution traces.</p>
   </blockquote>
 </section>
 
-<section id="{{ include.prefix }}stages">
+<section id="stages">
   <h2>2. From Model Intelligence to Harness RSI</h2>
   <p>From a business perspective, I think of this process in three stages.</p>
-  <figure id="{{ include.prefix }}figure-1" class="wide">
+  <figure id="figure-1" class="wide">
     <a class="diagram" href="/assets/blog/harness-rsi/Harness-RSI-Growth-Pruning-en.png" target="_blank" rel="noopener noreferrer">
       <img src="/assets/blog/harness-rsi/Harness-RSI-Growth-Pruning-en.png" alt="Three stages lead from model intelligence to an expert-built harness and then to Harness RSI. In the short loop, the model uses execution traces and feedback to improve the Harness Tree. In the long loop, a new base model learns from validated traces, and evaluation shows which steps can be pruned." width="1369" height="1149" loading="lazy">
       <span class="magnify" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></svg></span>
@@ -29,26 +29,26 @@
     </figcaption>
   </figure>
 
-  <h3 id="{{ include.prefix }}intelligence">Stage 1 · Model Intelligence</h3>
+  <h3 id="intelligence">Stage 1 · Model Intelligence</h3>
   <p>By learning from vast amounts of data, a model acquires a fairly general set of capabilities. It can understand requirements, write programs, and reason. At this stage, let’s set aside any harness we might build for a particular application.</p>
 
-  <h3 id="{{ include.prefix }}prior-harness">Stage 2 · A Harness Built on Prior Knowledge</h3>
+  <h3 id="prior-harness">Stage 2 · A Harness Built on Prior Knowledge</h3>
   <p>Once the model has those basic capabilities, we can start applying it to a specific line of work. The usual starting point is to draw on human experience to piece together a workflow. We have a rough idea of the steps involved, what to watch out for at each step, where to bring in tools, and where to put a verifier. We organize that knowledge into a harness and let the model follow it. At this stage, what we already know about the work largely determines how well the model does it.</p>
   <p>Meanwhile, we can collect traces from day-to-day work. Once we have permission to use them and have screened and validated them, we can turn them into training data for the next generation of base models. This is already a fairly common practice.</p>
 
-  <h3 id="{{ include.prefix }}harness-rsi">Stage 3 · Harness RSI</h3>
+  <h3 id="harness-rsi">Stage 3 · Harness RSI</h3>
   <p>A handful of harnesses can’t cover the full range of work a business might take on. Even within game generation, different genres call for very different pipelines, attention to different details, and different verifiers. In a platformer, we care about how far a character can jump and whether the player can get from one platform to the next. In a tower defense game, we might care more about pathfinding, game balance, and whether the levels are playable. And you can mix and match genres however you like. Imagine how many possibilities that opens up.</p>
   <p>As we explore new use cases, we ask more and more of the harness in terms of cost, performance, and latency. It gets expensive to have people spot each issue, distill the lessons, and adapt the harness by hand, one change at a time. That’s when we start wondering whether the harness could improve itself recursively.</p>
   <p>Think about how we usually go about improving a harness. We look through an agent’s execution trace and work out why it struggled at a particular step. Drawing on our domain experience, we tweak a prompt, add a skill, or introduce a verifier at that step. Then we run an evaluation to see how the change worked out. A large language model can already do a good share of that work.</p>
   <p><strong>At this point, the logic of harness design changes.</strong> We used to start with a desired outcome and rely on our own experience to work backward to the process that would produce it. In a sense, we were reverse engineering the workflow. Now we can work forward. As we explore new use cases, we design what we need as the need arises.</p>
 </section>
 
-<section id="{{ include.prefix }}evolution">
+<section id="evolution">
   <h2>3. How Can a Harness Evolve?</h2>
   <p>So how do we design that forward process? In The Trinity, we use a structure we call a Harness Tree.</p>
   <p>To my mind, getting a harness to evolve comes down to three questions.</p>
-  <nav class="evolution-map" aria-label="How the harness evolves" aria-describedby="{{ include.prefix }}evolution-summary">
-    <a href="#{{ include.prefix }}structure" class="concept structure">
+  <nav class="evolution-map" aria-label="How the harness evolves" aria-describedby="evolution-summary">
+    <a href="#structure" class="concept structure">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1.2"/><path d="M12 7.5V16m-8 0v-4.3h16V16"/><rect x="1.4" y="16" width="5.2" height="5.2" rx="1"/><rect x="9.4" y="16" width="5.2" height="5.2" rx="1"/><rect x="17.4" y="16" width="5.2" height="5.2" rx="1"/></svg>
       <span class="role"><span aria-hidden="true">01</span>Structure</span>
       <strong>Harness Tree</strong>
@@ -57,7 +57,7 @@
       <span class="arrow">Traces and feedback</span>
       <span class="arrow reverse update">Validated updates</span>
     </div>
-    <a href="#{{ include.prefix }}direction" class="concept direction">
+    <a href="#direction" class="concept direction">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16.9 7.1-3.1 6.7-6.7 3.1 3.1-6.7Z"/><path d="m10.2 10.2 3.6 3.6"/></svg>
       <span class="role"><span aria-hidden="true">02</span>Direction</span>
       <strong>LLM analysis</strong>
@@ -65,20 +65,20 @@
     <div class="connections" aria-hidden="true">
       <span class="arrow reverse">Rules, tools and criteria</span>
     </div>
-    <a href="#{{ include.prefix }}space" class="concept space">
+    <a href="#space" class="concept space">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
       <span class="role"><span aria-hidden="true">03</span>Scope</span>
       <strong>Human expertise</strong>
     </a>
-    <span class="evolution-summary" id="{{ include.prefix }}evolution-summary">The model uses traces and feedback to propose changes within the rules, tools and criteria set by experts. Only changes that pass evaluation enter the Harness Tree.</span>
+    <span class="evolution-summary" id="evolution-summary">The model uses traces and feedback to propose changes within the rules, tools and criteria set by experts. Only changes that pass evaluation enter the Harness Tree.</span>
   </nav>
 
-  <h3 id="{{ include.prefix }}structure">What Evolves? The Harness Tree</h3>
+  <h3 id="structure">What Evolves? The Harness Tree</h3>
   <p>Different use cases have a lot in common, and each has its own quirks. We don’t need to design a whole new harness for every request. Nor do we need to pack everything we’ve learned into a single harness. Context is precious, too. A tree is a natural way to organize that knowledge. The closer we get to the root, the more general the capabilities. The closer we get to the leaves, the more specialized they become.</p>
   <p>Take game generation again. Different genres might share a workflow for analyzing requirements, generating code, and running tests. When it comes to implementing and verifying the actual game mechanics, the workflow can branch by genre. If a new genre comes along, we can reuse the parts we already have and grow a new branch just for what makes that genre distinctive. We can leave it to the Router to decide which parts to use and when.</p>
 
   <p>Let’s look at an example from our work on The Trinity.</p>
-  <figure id="{{ include.prefix }}figure-2" class="wide">
+  <figure id="figure-2" class="wide">
     <iframe src="/assets/blog/harness-rsi/trinity/" title="Explore four iterations of the Harness Tree in The Trinity" loading="lazy"></iframe>
     <img class="poster" src="/assets/blog/harness-rsi/trinity-preview.webp" width="1356" height="765" loading="lazy" alt="Explore four iterations of the Harness Tree in The Trinity">
     <figcaption>
@@ -91,20 +91,20 @@
   <p>What I find particularly interesting is that <strong>a lesson learned on a single task can benefit an entire class of tasks.</strong> If a lesson applies broadly enough, we can consider moving it to a node higher up the tree so more child nodes can reuse it.</p>
   <p>Of course, in this experiment with The Trinity, we kept the structure of the tree fixed and let only the modules at each node evolve. In a business where new requests keep coming in, I think the structure itself should evolve, too. As we explore new use cases, the tree can grow and branch, and we may even merge or prune some branches.</p>
 
-  <h3 id="{{ include.prefix }}direction">What Guides Its Evolution? Model Analysis</h3>
+  <h3 id="direction">What Guides Its Evolution? Model Analysis</h3>
   <p>That raises a few natural questions. Which node should a new lesson go to? Should we revise an existing module or replace it? When does a new class of tasks warrant a branch of its own?</p>
   <p>We can ask a large language model to work through all of these questions.</p>
   <p>Agents produce a wealth of execution traces as they work. We can analyze those traces to see where agents keep making the same mistakes, which steps are redundant, which tools they call repeatedly, and what lessons might carry over to other tasks.</p>
   <p>Suppose a model generating platformers often places two platforms farther apart than the character can jump. By analyzing the traces of those failures, a language model can spot a gap in the current pipeline. Nothing checks whether the player can actually reach the next platform. We can take that analysis a step further. Does this issue affect every game, or just platformers? Should we change a node higher up the tree or add a verifier to a particular branch? The answers tell us which way the Harness Tree should evolve.</p>
   <p>Of course, evolution doesn’t always mean adding something. Could a task that used to take five model calls now be done in three? Do two branches have something in common that we could factor out? Those questions are worth exploring, too.</p>
 
-  <h3 id="{{ include.prefix }}space">What Defines the Space of Possible Changes? Human Expertise</h3>
+  <h3 id="space">What Defines the Space of Possible Changes? Human Expertise</h3>
   <p>Once the model knows which direction to take, how should it go about making the change? This is where I think human expertise still matters a great deal. An experienced game developer might know exactly how to design games in different genres, where things tend to go wrong, what tools can catch those problems, and what makes a good game. We can distill all that expertise.</p>
   <p>We can turn what domain experts know into business rules, problem-solving methods, a set of available tools, and criteria for evaluating the results. Together, these define the space in which the harness can evolve. Drawing on that knowledge, the model can design, adjust, and combine prompts, skills, modules, verifiers, and more at different levels of the harness.</p>
   <p>There’s a shift here that I find particularly interesting. We used to need an expert to design a whole collection of harnesses by hand. Now the expert can define a rich enough space of possibilities and let the model explore it to find harnesses suited to different needs. And as we gain more experience in the domain, that space can keep expanding, too.</p>
 </section>
 
-<section id="{{ include.prefix }}short-loop">
+<section id="short-loop">
   <h2>4. The Short Loop — How the Harness Improves Itself</h2>
   <p>Put those three pieces together and we have a feedback loop that lets the harness improve itself. Given a request, the Router selects the appropriate branch of the Harness Tree. The agent runs the task along that branch, producing an execution trace. The model analyzes the traces and evaluation feedback to decide what to improve. It then revises the Harness Tree within the space defined by human expertise.</p>
   <p>We need to evaluate the revised harness again. Does the change improve performance on similar tasks while preserving what the harness could already do? And, of course, what happens to cost, latency, and so on? <strong>One successful task alone doesn’t tell us whether the harness has improved.</strong> What we want the agent to learn is how to solve a whole class of problems. If the change passes evaluation, we update the Harness Tree and use it for the next round of tasks. Those tasks produce fresh traces that feed into the next round of improvements.</p>
@@ -115,7 +115,7 @@
   <p>So will the tree just keep getting bigger?</p>
 </section>
 
-<section id="{{ include.prefix }}long-loop">
+<section id="long-loop">
   <h2>5. The Long Loop — Pruning the Harness as the Base Model Evolves</h2>
   <p>In the short run, I think it will. But once we factor in improvements to the base model, things might look a little different.</p>
   <p>Remember those execution traces? Each generation of the Harness Tree produces a large collection of traces as it runs. Once we have permission to use them and have screened and validated them, they can serve as training data for the next generation of base models.</p>
@@ -126,7 +126,7 @@
   <p>We pair the pruned Harness Tree with the new base model and keep exploring new use cases. That work produces fresh traces for the next generation of models to learn from. And that gives us a much longer feedback loop.</p>
 </section>
 
-<section id="{{ include.prefix }}co-evolution">
+<section id="co-evolution">
   <h2>6. How the Harness and the Base Model Evolve Together</h2>
   <p>So the way I see it, we have two loops running on different timescales.</p>
   <ul class="loops">
