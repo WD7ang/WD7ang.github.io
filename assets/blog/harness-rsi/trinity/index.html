@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Trinity · Harness Tree</title>
+  <link rel="stylesheet" href="tree.css">
+  <script defer src="data.js"></script>
+  <script defer src="tree.js"></script>
+</head>
+<body>
+  <main id="player" aria-label="The Trinity Harness Tree, four iterations">
+    <header>
+      <button type="button" id="toggle">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path id="pauseIcon" d="M4 3v10M12 3v10" stroke-width="2.6"/>
+          <path id="playIcon" d="M3 2l10 6-10 6Z"/>
+          <path id="replayIcon" d="M2 8a6 6 0 1 0 2-4M2 1v5h5"/>
+        </svg>
+        <span>Pause</span>
+      </button>
+      <button type="button" id="step" title="Advance one node">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l9 6-9 6ZM14 2v12"/></svg>
+        Step
+      </button>
+      <nav aria-label="Show the tree after an iteration">
+        <button type="button" aria-label="Iteration 1">1</button>
+        <button type="button" aria-label="Iteration 2">2</button>
+        <button type="button" aria-label="Iteration 3">3</button>
+        <button type="button" aria-label="Iteration 4">4</button>
+      </nav>
+      <div id="means" title="Mean scores after each completed iteration · 28 Train and 18 Unseen settings">
+        <i aria-label="Fixed base model">ƒ<sub>θ</sub>
+          <svg viewBox="0 0 14 14" aria-hidden="true">
+            <rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4a2 2 0 0 1 4 0v2M7 8v1"/>
+          </svg>
+        </i>
+        <div>Iteration <div><b id="round">1</b> / 4</div></div>
+        <div>Train <b id="train">39.06</b></div>
+        <div>Unseen <b id="unseen">37.45</b></div>
+      </div>
+    </header>
+    <div class="scene">
+      <div id="tree" aria-label="Harnesses by capability">
+        <svg id="links" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="levels" aria-label="Creator's levels"></div>
+        <span class="base">Base Harness H₀ · no learned module</span>
+      </div>
+      <aside id="detail" aria-label="Node details"></aside>
+    </div>
+    <input id="timeline" aria-label="Animation progress" type="range" min="0" max="44" step="0.01" value="0">
+    <footer>
+      <span><i></i>learned at the node</span>
+      <span><i></i>inherited from its parent</span>
+      <span><b>v2</b>revised</span>
+      <span class="source">
+        <a href="https://arxiv.org/html/2610.36077v1" target="_blank" rel="noopener">The Trinity Research Team · Appendix E.2 &amp; Table 8</a>
+        · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      </span>
+    </footer>
+  </main>
+  <noscript><a href="https://trinity-rsi.github.io/">Explore the Harness Tree at The Trinity</a></noscript>
+</body>
+</html>

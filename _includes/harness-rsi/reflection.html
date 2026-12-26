@@ -1,0 +1,22 @@
+{% if include.lang == 'en' %}
+  {% assign essay = site.pages | where: 'url', '/blog/harness-rsi/en/' | first %}
+{% else %}
+  {% assign essay = site.posts | where: 'url', '/blog/harness-rsi/' | first %}
+{% endif %}
+<div class="talk-reading" lang="{{ include.lang }}" markdown="0">
+  <a class="reading-link" href="{{ essay.url | relative_url }}" hreflang="{{ include.lang }}">
+    <img src="{{ essay.cover | relative_url }}" width="1964" height="801" alt="">
+    <span>
+      <time datetime="{{ essay.date | date: '%Y-%m-%d' }}">{{ essay.date | date: '%d/%m/%Y' }}</time>
+      <strong>{{ essay.title | escape }} <span aria-hidden="true">↗</span></strong>
+    </span>
+  </a>
+  <details>
+    <summary>{% if include.lang == 'en' %}Read the full essay here{% else %}在本页阅读全文{% endif %}</summary>
+    {% if include.lang == 'en' %}
+      {% include harness-rsi/en.html prefix="en-" %}
+    {% else %}
+      {% include harness-rsi/zh.html prefix="zh-" %}
+    {% endif %}
+  </details>
+</div>

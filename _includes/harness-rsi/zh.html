@@ -1,0 +1,140 @@
+<section id="{{ include.prefix }}intro">
+  <h2>引子</h2>
+  <p>最近读了学长写的这篇 blog《<a href="https://wanshuiyin.github.io/ARIS-in-AI-Offer/blogs/rsi_as_infrastructure.html?lang=zh" target="_blank" rel="noopener noreferrer">Why Treat RSI as Infrastructure? · Ruofeng Yang</a>》，学到很多。</p>
+  <p>恰好最近有朋友告诉我，已经有一些团队将 <a href="https://trinity-rsi.github.io/" target="_blank" rel="noopener noreferrer">The Trinity</a> 用于内部开发了。听到这个消息我还挺荣幸的，也想借这个机会，继续聊聊我对 Harness RSI 的想法。</p>
+</section>
+
+<section id="{{ include.prefix }}why">
+  <h2>一、为什么是 Harness RSI？</h2>
+  <p>RSI（Recursive Self-Improvement）的提出是想实现让 AI 自己提升自己，这个提升一般指代的是通用能力的提升。现在看来，当下想要实现这件事情还是比较难的。这个基建可想而知有多庞大（资源管够或许可以），需要考虑的问题包括但不限于每种类型数据的生成、verifier 的设计、evaluation 的设计等等等等。这条路对于大多数机构来说是走不通的，只能折中实现针对某一类数据的生成器，最后变成一个自动生成数据的数据管线（拟合了就换一套题，先实现一个量的积累）。</p>
+  <p>恰逢当前大模型的能力表现与 Harness 有着极高的相关性（大模型的智慧已经达标了，只需要一定的引导就可以很好地完成一些任务），我们自然而然地想到，能不能让 Harness 自己实现进化，做到一个越用越顺手？而且从业务视角来看，一定程度的过拟合是可以接受的，甚至业务特化本身就是一个合理的目标。</p>
+  <p>如果手上有一类业务（游戏生成）or 一个领域（Math、Physics 等等），能不能让 Agent 在做这类事情的过程中，自己越做越好？在这个过程中攒下来的轨迹数据（在没有引入新接口的情况下，这些数据原则上都是可以用于训练的），可以拿去训基模，也可以先拿来迭代自己的产品。对于业务团队来说，后者有着一个非常短的反馈周期。</p>
+  <blockquote class="position">
+    <h3 id="{{ include.prefix }}position">Position</h3>
+    <p>业务侧的 RSI 可以先于基模的 RSI 实现。通过让 Agent 在业务实践中不断迭代自己的 Harness，即使不更新模型参数，也可以实现业务能力的持续提升。在更长的时间尺度下，Harness 与基模通过业务轨迹实现协同进化。</p>
+  </blockquote>
+</section>
+
+<section id="{{ include.prefix }}stages">
+  <h2>二、从模型智慧到 Harness RSI</h2>
+  <p>从业务视角出发，我把这个过程简单地分为了三个 Stage。</p>
+  <figure id="{{ include.prefix }}figure-1" class="wide">
+    <a class="diagram" href="/assets/blog/harness-rsi/Harness-RSI-Growth-Pruning.png" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/blog/harness-rsi/Harness-RSI-Growth-Pruning.png" alt="Harness RSI 的三个阶段与两个闭环。短周期内，模型分析轨迹并在专家经验界定的范围内调整 Harness，通过评估后更新树。长周期内，基模从优质轨迹中学习，经复评后剪去冗余流程。" width="3280" height="2752" loading="lazy">
+      <span class="magnify" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></svg></span>
+    </a>
+    <figcaption>
+      <span><strong>图 1</strong>业务拓展时，Harness Tree 如何生长？基模升级后，哪些分支可以剪去？</span>
+      <a href="/assets/blog/harness-rsi/Harness-RSI-Growth-Pruning.png" target="_blank" rel="noopener noreferrer">查看原图 ↗</a>
+    </figcaption>
+  </figure>
+
+  <h3 id="{{ include.prefix }}intelligence">Stage 1：模型智慧</h3>
+  <p>模型从海量数据中学会了理解需求、编写程序和推理，拥有了一套相对通用的能力。这个阶段我们先不考虑具体业务的 Harness。</p>
+
+  <h3 id="{{ include.prefix }}prior-harness">Stage 2：先验 Harness</h3>
+  <p>模型拥有基础能力后，开始落地于具体业务，常规的做法是先用人的经验把流程串起来。我们知道完成一件事情大概需要哪些步骤，每个步骤需要注意什么，在哪里引入工具，在哪里设置 verifier，最后把这些经验组织成一套 Harness，交给模型去执行。这个阶段人的先验很大程度上决定了模型在这类业务上的能力表现。</p>
+  <p>与此同时，业务运行过程中积累下来的轨迹，经过授权、筛选和验证后，可以整理成下一代基模的训练数据。这也是目前比较常见的一种模式。</p>
+
+  <h3 id="{{ include.prefix }}harness-rsi">Stage 3：Harness RSI</h3>
+  <p>业务空间不是只有几套 Harness 就可以彻底覆盖的，单独拿游戏生成来举例子，不同类型游戏的生成管线、需要注意的细节以及对应的 verifier 都大相径庭。比如一个平台跳跃游戏，我们需要关注角色的跳跃距离、平台之间的可达性；一个塔防游戏，我们可能更关注寻路、数值平衡以及关卡的可玩性。更何况游戏的类型本身就可以随意组合，这个业务空间可想而知有多大。</p>
+  <p>随着业务空间的探索，对 Harness 的适配要求也会不断提升（cost、performance、latency）。此时再依靠人为地逐个发现问题、总结经验、迭代适配，成本就很高了。我们天然地就会想到，让 Harness 实现一个 RSI。</p>
+  <p>仔细想一下，人平时是怎么迭代一套 Harness 的？看一下 Agent 的执行轨迹，分析一下为什么这个地方做得不好，凭借自己的业务经验修改一下 prompt，增加一个 skill，或者在某个环节引入一个 verifier，最后跑一遍 evaluation，看看效果怎么样。这个过程中，其实已经有相当一部分工作是大模型可以完成的了。</p>
+  <p><strong>此时 Harness 的设计逻辑发生了转变</strong>，以往是依靠人工先验设计，从一个期望的结果出发，反推完成这件事情需要什么样的流程，某种程度上是一个逆向工程。现在变成了一个正向的，伴随着业务空间的探索，需要什么就怎么设计的过程。</p>
+</section>
+
+<section id="{{ include.prefix }}evolution">
+  <h2>三、Harness 如何实现进化？</h2>
+  <p>那这个正向的过程如何设计？我们在 The Trinity 中采用了 Harness Tree 的结构。</p>
+  <p>我个人认为，想要让 Harness 实现进化，需要考虑三个问题。</p>
+  <nav class="evolution-map" aria-label="Harness 进化的三个要素" aria-describedby="{{ include.prefix }}evolution-summary">
+    <a href="#{{ include.prefix }}structure" class="concept structure">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1.2"/><path d="M12 7.5V16m-8 0v-4.3h16V16"/><rect x="1.4" y="16" width="5.2" height="5.2" rx="1"/><rect x="9.4" y="16" width="5.2" height="5.2" rx="1"/><rect x="17.4" y="16" width="5.2" height="5.2" rx="1"/></svg>
+      <span class="role"><span aria-hidden="true">01</span>进化结构</span>
+      <strong>Harness Tree</strong>
+    </a>
+    <div class="connections" aria-hidden="true">
+      <span class="arrow">轨迹与评估反馈</span>
+      <span class="arrow reverse update">评估通过后更新</span>
+    </div>
+    <a href="#{{ include.prefix }}direction" class="concept direction">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16.9 7.1-3.1 6.7-6.7 3.1 3.1-6.7Z"/><path d="m10.2 10.2 3.6 3.6"/></svg>
+      <span class="role"><span aria-hidden="true">02</span>进化方向</span>
+      <strong>大模型分析</strong>
+    </a>
+    <div class="connections" aria-hidden="true">
+      <span class="arrow reverse">规则、工具与标准</span>
+    </div>
+    <a href="#{{ include.prefix }}space" class="concept space">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
+      <span class="role"><span aria-hidden="true">03</span>进化空间</span>
+      <strong><span>人类专家</span>经验</strong>
+    </a>
+    <span class="evolution-summary" id="{{ include.prefix }}evolution-summary">大模型分析执行轨迹和评估反馈，依据专家提供的规则、工具和标准提出改动。评估通过后再更新 Harness Tree。</span>
+  </nav>
+
+  <h3 id="{{ include.prefix }}structure">进化结构——Harness Tree</h3>
+  <p>不同的业务需求之间，既有共性，也有各自的特性。我们没有必要为每一种业务需求重新设计一套完整的 Harness，也没有必要把所有的业务经验都塞进同一套 Harness 里（context 也是很宝贵的）。很自然地，我们可以将这些经验组织成一棵树，越靠近根节点的部分承担越通用的能力，越靠近叶子节点的部分承担越特化的能力。</p>
+  <p>还是拿游戏生成来举例子，不同类型的游戏可能共享一套需求分析、代码生成、运行测试的流程，但到了具体的玩法实现和验证环节，就可以根据不同的游戏类型进行分叉。未来如果又出现了一类新的游戏，我们可以复用已有的部分，只需要针对这类游戏的特性生长出新的分支即可。至于在什么情况下需要调用哪一部分，交给 Router 就好了。</p>
+  <p>这里可以看一下我们在 The Trinity 中的一个例子。</p>
+  <figure id="{{ include.prefix }}figure-2" class="wide">
+    <iframe src="/assets/blog/harness-rsi/trinity/" title="The Trinity 交互演示，逐步查看 Harness Tree 的四轮迭代" loading="lazy"></iframe>
+    <img class="poster" src="/assets/blog/harness-rsi/trinity-preview.webp" width="1356" height="765" loading="lazy" alt="The Trinity 交互演示，逐步查看 Harness Tree 的四轮迭代">
+    <figcaption>
+      <span><strong>图 2</strong><em><a href="https://trinity-rsi.github.io/">The Trinity</a> 中 Harness Tree 在四轮迭代过程中的变化。实心色块表示当前节点学习到的 module，空心色块表示从父节点继承的 module，v2 表示经过修订的 module。</em></span>
+      <a href="/assets/blog/harness-rsi/trinity/" target="_blank" rel="noopener noreferrer">单独打开 ↗</a>
+    </figcaption>
+  </figure>
+  <p>在 The Trinity 中，我们先固定了树的结构，观察大模型在多轮迭代的过程中是如何学习、继承和修订这些 module 的。可以看到，子节点可以直接继承父节点已经学习到的经验，同时又可以根据自己所面对的任务，对继承下来的 module 进行修改，或者学习一些新的 module。</p>
+  <p>比如图中的 M17，在 Evidence-Gated Commitment 这个节点上学习到之后，可以被 Exploration &amp; Routing 和 Hypothesis Tracking &amp; Probing 这两个子节点继承。对于这两个子节点来说，它们共享了一部分解决问题的经验，同时又拥有各自特化的部分。</p>
+  <p>这里我觉得比较有意思的一点是，<strong>一次任务中学习到的经验，有可能让一整类任务都从中受益。</strong> 如果一条经验具有足够的通用性，我们就可以考虑将它放到更上层的节点，让更多的子节点去复用它。</p>
+  <p>当然，在 The Trinity 的这个实验中，我们暂时固定了树的结构，只让节点上的 module 进行进化。如果放到一个不断有新需求涌入的业务环境中，我认为树的结构本身也应该参与进化，伴随着业务空间的探索不断地生长、分叉，甚至合并和剪枝。</p>
+
+  <h3 id="{{ include.prefix }}direction">进化方向——大模型分析</h3>
+  <p>那这里就有几个很自然的问题了，一条新的经验应该被放在哪个节点？一个已有的 module 应该被修改还是被替换？什么时候我们需要为一类新的业务单独生长出一个分支？</p>
+  <p>这些问题其实都可以交给大模型去分析。</p>
+  <p>Agent 在完成任务的过程中会产生大量的轨迹数据，哪些地方反复犯错，哪些步骤是冗余的，哪些工具被重复调用，哪些经验可以复用，其实都可以从这些轨迹中分析出来。</p>
+  <p>比如模型在生成平台跳跃游戏的时候，经常出现两个平台之间的距离超过角色跳跃极限的情况。大模型通过分析这些失败轨迹，可以发现当前的生成流程中缺少了对平台可达性的检查。再进一步，这个问题是所有游戏都会遇到的，还是只有平台跳跃游戏才会遇到的？应该修改一个上层节点，还是在某个分支下增加一个 verifier？这就决定了 Harness Tree 的进化方向。</p>
+  <p>当然，进化也不一定是做加法。一个原本需要调用五次模型才能完成的任务，有没有可能调用三次就可以完成？两个不同的分支之间有没有可以抽象出来的共性？这些都是可以探索的方向。</p>
+
+  <h3 id="{{ include.prefix }}space">进化空间——人类专家经验</h3>
+  <p>那大模型知道了往哪里进化之后，应该怎么进化？这里我认为人类专家的经验依然是非常重要的。一个游戏开发专家可能非常清楚，不同类型的游戏应该如何设计，哪些地方容易出现问题，需要用什么样的工具去检查，以及一个好的游戏应该满足什么样的标准。这些经验都是可以被蒸馏出来的。</p>
+  <p>我们可以将业务专家的经验整理成业务规则、解决问题的方法、可用的工具以及相应的评价标准，作为 Harness 的进化空间。让大模型依靠这些经验，在这个空间里去设计、调整和组合各种层面的 prompt、skill、module、verifier 等等。</p>
+  <p>这里有一个我觉得比较有意思的变化，以往我们需要一个专家亲自去设计很多套 Harness，现在我们可以让专家去定义一个足够好的进化空间，让大模型在这个空间里自己探索适合不同业务需求的 Harness。当然，这个进化空间本身也可以伴随着业务经验的积累不断地向外拓展。</p>
+</section>
+
+<section id="{{ include.prefix }}short-loop">
+  <h2>四、短周期的 Loop——<span>Harness 的自进化</span></h2>
+  <p>把上面三个点串起来，其实就形成了一个 Harness 自我进化的闭环。Router 根据业务需求，在 Harness Tree 中选择相应的分支去执行任务，产生执行轨迹。大模型通过分析执行轨迹以及 evaluation 的反馈，确定进化方向，在人类专家经验定义的进化空间里，对 Harness Tree 进行迭代。</p>
+  <p>修改后的 Harness 需要重新经过 evaluation，验证这次修改能不能让同一类任务做得更好，同时又不会影响原有的能力（当然还有 cost、latency 等等）。这里需要注意的一点是，<strong>一次任务的成功并不意味着一次有效的进化</strong>，毕竟我们希望沉淀下来的是解决一类问题的能力。通过验证后，更新 Harness Tree，参与下一轮任务的执行，产生新的轨迹数据，再用于下一轮 Harness 的迭代。</p>
+  <p>在这个 loop 中，我们甚至不需要更新基模的任何一个参数。</p>
+  <p>回到前面提到的游戏生成业务，假设一个 Agent 已经生成了 100 个游戏，那它在生成第 101 个游戏的时候，有没有可能用上前面 100 个游戏里攒下来的经验，甚至避免掉之前踩过的一些坑？如果可以的话，哪怕这 101 个游戏用的是同一个基模，从业务视角来看，这个 Agent 的能力也已经发生了提升。</p>
+  <p>假设我们最开始的业务只能生成一些简单的平台跳跃游戏，后来慢慢地开始生成塔防游戏、赛车游戏、策略游戏……每探索一部分新的业务空间，都有可能沉淀下来一些新的业务经验，这些经验又可以被后续的任务复用。</p>
+  <p><strong>在基模能力保持不变的情况下，伴随着业务空间的探索，Harness Tree 会不断地生长、分叉。</strong></p>
+  <p>那这里就有一个问题了，这棵树会不会越来越庞大？</p>
+</section>
+
+<section id="{{ include.prefix }}long-loop">
+  <h2>五、长周期的 Loop——<span>基模的进化与 Harness 的剪枝</span></h2>
+  <p>短期来看，我觉得是的。但如果把基模能力的提升也考虑进来，事情可能就不太一样了。</p>
+  <p>还记得前面提到的轨迹数据吗？每一代 Harness Tree 在运行的过程中，都会产生大量的轨迹数据，这些数据经过授权、筛选和验证后，可以作为下一代基模的训练数据。</p>
+  <p>这里有一个很有意思的地方，我们费了很大的力气设计了一套 Harness，通过各种各样的引导，让一个原本不能很好地完成某类任务的模型，能够很好地完成这类任务。而模型在这套 Harness 下完成任务的过程，本身就可以作为下一代模型学习如何完成这类任务的数据。</p>
+  <p>随着这些经验逐渐被下一代基模吸收，上一代模型需要通过一套复杂的 Harness 才能完成的事情，下一代模型可能只需要一个简单的 prompt 就可以完成了。此时我们再拿着原来的 Harness Tree 跑一遍 evaluation，可能就会发现，之前为了弥补模型能力不足而设计的一些节点、流程和 skill，已经没有存在的必要了。</p>
+  <p>比如之前为了让模型正确地生成一个平台跳跃游戏，我们可能需要显式地引导模型去计算角色的跳跃距离，再根据跳跃距离去设计平台的布局。当模型本身已经拥有了这部分经验，我们就可以尝试去掉中间的一些引导步骤，保留必要的 verifier，看看 performance 有没有发生变化。如果效果没有下降，甚至 cost 和 latency 还有所降低，那这部分 Harness 就可以被剪掉了。</p>
+  <p><strong>对于同样的业务空间，伴随着基模能力的提升，Harness Tree 也可以相应地进行剪枝，变得越来越轻薄。</strong></p>
+  <p>剪枝后的 Harness Tree 搭配新一代基模，继续参与业务空间的探索，产生新的轨迹数据，再被下一代基模吸收。这就形成了一个更长周期的 loop。</p>
+</section>
+
+<section id="{{ include.prefix }}co-evolution">
+  <h2>六、Harness 与基模的协同进化</h2>
+  <p>所以在我看来，这里其实存在两个不同时间尺度的 loop。</p>
+  <ul class="loops">
+    <li><strong>短周期，业务空间的探索驱动 Harness Tree 的生长与分叉。</strong></li>
+    <li><strong>长周期，基模能力的提升驱动 Harness Tree 的剪枝与轻量化。</strong></li>
+  </ul>
+  <p>而连接这两个 loop 的，恰好是业务运行过程中不断积累下来的轨迹数据。同一份轨迹数据，短期内可以用来迭代当前的 Harness，长期来看又可以用来训练下一代基模。</p>
+  <p>当然这两个过程是可以同时发生的。一边是新的业务需求不断涌入，Harness Tree 在新的业务空间里不断生长、分叉；另一边是基模不断吸收已有的业务经验，Harness Tree 在已经探索过的业务空间里不断剪枝。在这个过程中，Harness 本身也伴随着业务需求和基模能力的变化去协同进化。</p>
+  <p>这也是我觉得 Harness RSI 比较有意思的地方。</p>
+  <p>至于这棵树最终会长到多大，我觉得不太好说，毕竟业务空间本身也在不断地向外探索。但对于同样的业务空间，我个人倾向于认为，随着模型能力的提升，Harness 会变得越来越轻薄。</p>
+  <p><strong>而 Harness 所能覆盖的业务空间，会变得越来越大。</strong></p>
+</section>

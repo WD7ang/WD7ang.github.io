@@ -1,0 +1,63 @@
+.talk-reading {
+  --blue: #315d80;
+  --ink: #39454a;
+  --rose: #94505a;
+  --paper: #fff;
+  --mono: Consolas, monospace;
+  margin: 1em 0 2em;
+  border: 1px solid #dfe6ee;
+  border-radius: 10px;
+  background: white;
+}
+.talk-reading .reading-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  color: #204967;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.talk-reading .reading-link img {
+  width: 28%;
+  max-width: 175px;
+  height: auto;
+  margin: 0;
+  box-shadow: none;
+}
+.reading-link time { display: block; font-size: .77em; color: #647485; margin-bottom: 4px; }
+.reading-link:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.talk-reading summary {
+  display: list-item;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-top: 1px solid #e1e5e9;
+  background: #f6f9fc;
+  border-radius: 0 0 10px 10px;
+  color: var(--blue);
+  font-size: .86em;
+}
+.talk-reading details > section { margin: 1.8em 3%; line-height: 1.8; }
+.talk-reading details :is(h2, h3) { scroll-margin-top: 5rem; line-height: 1.45; }
+.talk-reading details p { max-width: none; }
+.talk-reading .position { padding: 1em; margin: 1.4em 0; background: #fcf6f6; font-style: normal; }
+.talk-reading .position h3 { margin-top: 0; color: var(--rose); }
+.talk-reading .wide { display: block; margin: 1.5em 0; }
+.talk-reading .wide :is(iframe, img) { width: 100%; border: 0; margin: 0; display: block; }
+.talk-reading .wide iframe { aspect-ratio: 16/9; }
+.talk-reading .wide img { height: auto; }
+.talk-reading .wide .poster, .talk-reading .magnify { display: none; }
+.talk-reading figcaption { margin-top: .75em; line-height: 1.5; }
+.talk-reading figcaption strong { margin-right: .6em; }
+.talk-reading figcaption > a { display: block; margin-top: .4em; }
+.talk-reading .concept { text-decoration: none; font-family: "Segoe UI", sans-serif; }
+.talk-reading .concept svg { fill: none; stroke: currentColor; }
+.talk-reading .concept strong { font-size: clamp(13px, 2vw, 17px); }
+.talk-reading .concept .role { white-space: normal; }
+@media (max-width: 470px) {
+  .talk-reading .concept .role span { display: none; }
+}
+@media (max-width: 560px) {
+  .talk-reading .reading-link { padding: 12px; gap: 10px; font-size: .94em; }
+  .talk-reading .wide iframe { min-height: 530px; }
+}

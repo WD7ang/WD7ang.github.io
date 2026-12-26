@@ -1,0 +1,109 @@
+{% assign zh_url = '/blog/harness-rsi/' | absolute_url %}
+{% assign en_url = '/blog/harness-rsi/en/' | absolute_url %}
+{% if page.lang == 'en' %}{% assign english = true %}{% else %}{% assign english = false %}{% endif %}
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · The Trinity</title>
+  <meta name="description" content="{{ page.excerpt | strip_html | strip | escape }}">
+  <meta name="author" content="Weidong Tang">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.excerpt | strip_html | strip | escape }}">
+  <meta property="og:image" content="{{ page.cover | absolute_url }}">
+  <meta property="og:image:alt" content="{% if english %}RSI——Harness, Recursive Self-Improvement, Vol. 01.{% else %}RSI——Harness，Recursive Self-Improvement 系列第 01 期。{% endif %}">
+  <link rel="alternate" hreflang="zh-CN" href="{{ zh_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_url }}">
+  <link rel="icon" href="/assets/blog/harness-rsi/branch.svg" type="image/svg+xml">
+  <script>
+    try {
+      if (localStorage.getItem('reading-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/blog/harness-rsi/article.css">
+  <link rel="stylesheet" href="/assets/blog/harness-rsi/evolution.css">
+  <script src="/assets/blog/harness-rsi/resize-demo.js" defer></script>
+  <script src="/assets/blog/harness-rsi/article.js" defer></script>
+  <noscript><style>.theme, iframe {display:none} .poster {display:block}</style></noscript>
+</head>
+<body id="top">
+  <header class="masthead">
+    <nav aria-label="{% if english %}Main navigation{% else %}主导航{% endif %}">
+      <a class="brand" href="#top"><img src="/assets/blog/harness-rsi/branch.svg" alt="" width="26" height="26">The Trinity</a>
+      <a class="contents" href="#contents">{% if english %}Contents{% else %}文章目录{% endif %}</a>
+      <a href="#figure-2">{% if english %}Demo{% else %}交互演示{% endif %}</a>
+      <a class="paper" href="https://arxiv.org/abs/2610.36077" target="_blank" rel="noopener noreferrer">{% if english %}Paper{% else %}论文{% endif %} <span aria-hidden="true">↗</span></a>
+      <a class="project" href="https://trinity-rsi.github.io/" target="_blank" rel="noopener noreferrer">{% if english %}Project{% else %}项目主页{% endif %} <span aria-hidden="true">↗</span></a>
+      <button class="theme" type="button" aria-pressed="false" aria-label="{% if english %}Dark mode{% else %}深色模式{% endif %}" title="{% if english %}Switch theme{% else %}切换明暗主题{% endif %}">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 14.3a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <article>
+      <header class="post-header">
+        <img class="cover" src="{{ page.cover | relative_url }}" width="1964" height="801" fetchpriority="high" alt="{% if english %}RSI——Harness, Recursive Self-Improvement, Vol. 01.{% else %}RSI——Harness，Recursive Self-Improvement 系列第 01 期。{% endif %}">
+        <div class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time><span>{% if english %}13 min read{% else %}约 12 分钟{% endif %}</span></div>
+        <h1>{{ page.title | escape }}</h1>
+        <div class="tags"><a href="{{ '/#blog' | relative_url }}">← Blog</a><span>{% if english %}Essay{% else %}随笔{% endif %}</span><span>#Research</span><span>#HarnessRSI</span></div>
+      </header>
+
+      <div id="contents">
+        <div class="note-heading">
+          <span>Research Note</span>
+          <nav class="languages" aria-label="{% if english %}Language{% else %}语言{% endif %}">
+            <a href="{{ en_url }}" lang="en" hreflang="en"{% if english %} aria-current="page"{% endif %}>EN</a>
+            <a href="{{ zh_url }}" lang="zh-CN" hreflang="zh-CN"{% unless english %} aria-current="page"{% endunless %}>中文</a>
+          </nav>
+        </div>
+        <nav class="chapters" aria-label="{% if english %}Contents{% else %}文章目录{% endif %}">
+          <a href="#intro" aria-current="location"><span>01</span>{% if english %}Prologue{% else %}引子{% endif %}</a>
+          <a href="#why"><span>02</span>{% if english %}Why Harness RSI?{% else %}为什么是 Harness RSI{% endif %}</a>
+          <a href="#stages"><span>03</span>{% if english %}Three stages{% else %}三个阶段{% endif %}</a>
+          <a href="#evolution"><span>04</span>{% if english %}Evolution{% else %}进化机制{% endif %}</a>
+          <a href="#short-loop"><span>05</span>{% if english %}Short loop{% else %}短周期{% endif %}</a>
+          <a href="#long-loop"><span>06</span>{% if english %}Long loop{% else %}长周期{% endif %}</a>
+          <a href="#co-evolution"><span>07</span>{% if english %}Co-evolution{% else %}协同进化{% endif %}</a>
+        </nav>
+        <div class="repository">
+          <span>Code</span>
+          <a href="https://github.com/InfRec-Cardinal/The-Trinity" target="_blank" rel="noopener noreferrer">github.com/InfRec-Cardinal/The-Trinity</a>
+        </div>
+      </div>
+
+      {{ content }}
+    </article>
+
+    <footer>
+      <a href="https://trinity-rsi.github.io/" target="_blank" rel="noopener noreferrer">The Trinity ↗</a>
+      <a href="https://arxiv.org/abs/2610.36077" target="_blank" rel="noopener noreferrer">{% if english %}Paper{% else %}论文{% endif %} ↗</a>
+      <a href="https://github.com/InfRec-Cardinal/The-Trinity" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="back" href="#top">{% if english %}Back to top{% else %}回到顶部{% endif %} ↑</a>
+    </footer>
+  </main>
+
+  <dialog class="drawer" aria-labelledby="drawer-title">
+    <div class="dialog-bar">
+      <strong id="drawer-title">{% if english %}Contents{% else %}文章目录{% endif %}</strong>
+      <button class="close" type="button" aria-label="{% if english %}Close{% else %}关闭{% endif %}">×</button>
+    </div>
+    <nav aria-label="{% if english %}Contents{% else %}文章目录{% endif %}"></nav>
+    <a class="translation" {% if english %}href="{{ zh_url }}" lang="zh-CN">阅读中文版 →{% else %}href="{{ en_url }}" lang="en">Read in English →{% endif %}</a>
+  </dialog>
+  <dialog class="viewer" aria-label="{% if english %}Fig. 1{% else %}图 1{% endif %}">
+    <div class="dialog-bar">
+      <a href="/assets/blog/harness-rsi/Harness-RSI-Growth-Pruning{% if english %}-en{% endif %}.png" target="_blank" rel="noopener noreferrer">{% if english %}Full resolution{% else %}查看原图{% endif %} ↗</a>
+      <button class="zoom" type="button" data-fit="{% if english %}Fit{% else %}适应窗口{% endif %}" data-zoom="{% if english %}Zoom in{% else %}放大{% endif %}">{% if english %}Zoom in{% else %}放大{% endif %}</button>
+      <button class="close" type="button" aria-label="{% if english %}Close{% else %}关闭{% endif %}">×</button>
+    </div>
+    <div class="canvas" tabindex="0"><img alt=""></div>
+  </dialog>
+</body>
+</html>
