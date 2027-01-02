@@ -1,18 +1,18 @@
 {
-  "github_stars": 237,
-  "github_checked_on": "2027-01-01",
+  "github_stars": 231,
+  "github_checked_on": "2027-01-02",
   "github_user": "WD7ang",
   "github_scope": "owned-and-research",
   "github_repositories": [
     {
       "name": "InfRec-Cardinal/The-Trinity",
-      "stars": 163,
+      "stars": 162,
       "url": "https://github.com/InfRec-Cardinal/The-Trinity",
       "kind": "research"
     },
     {
       "name": "WD7ang/The-Trinity",
-      "stars": 3,
+      "stars": 2,
       "url": "https://github.com/WD7ang/The-Trinity",
       "kind": "owned"
     },
@@ -24,25 +24,25 @@
     },
     {
       "name": "WD7ang/VAR-Scaling",
-      "stars": 7,
+      "stars": 6,
       "url": "https://github.com/WD7ang/VAR-Scaling",
       "kind": "owned"
     },
     {
       "name": "WD7ang/WD7ang-old.github.io",
-      "stars": 2,
+      "stars": 1,
       "url": "https://github.com/WD7ang/WD7ang-old.github.io",
       "kind": "owned"
     },
     {
       "name": "WD7ang/WD7ang.github.io",
-      "stars": 3,
+      "stars": 2,
       "url": "https://github.com/WD7ang/WD7ang.github.io",
       "kind": "owned"
     },
     {
       "name": "WD7ang/WowPage",
-      "stars": 32,
+      "stars": 31,
       "url": "https://github.com/WD7ang/WowPage",
       "kind": "owned"
     },
